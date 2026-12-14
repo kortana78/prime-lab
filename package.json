@@ -8,7 +8,8 @@
     "build": "next build",
     "start": "next start",
     "typecheck": "tsc --noEmit",
-    "experiments": "node scripts/run-experiments.mjs"
+    "experiments": "node scripts/run-experiments.mjs",
+    "research": "node scripts/run-research-session-2.mjs"
   },
   "dependencies": {
     "katex": "^0.16.11",

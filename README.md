@@ -29,6 +29,7 @@ npm run build      # production build
 npm start          # serve the production build
 npm run typecheck  # tsc --noEmit
 npm run experiments
+npm run research   # session 02 experiments (E-013..E-015)
 ```
 
 The experiment script is dependency-free Node (18+). It re-runs all recorded experiments and rewrites `research/experiment-results.json` and `research/experiment-summary.md`.
@@ -47,16 +48,17 @@ app/
   api/export/route.ts      JSON / Markdown export for every record type
 components/                UI primitives, KaTeX renderer, record layout
 content/                   Research records (typed)
-  programmes.ts            Programme metadata and long-form notes A1, A3, A5, B1–B6
-  tasks.ts                 20 tasks
-  conjectures.ts           9 conjectures
-  experiments.ts           12 experiment records
-  proofs.ts                9 proof records
+  programmes.ts            Programme metadata and long-form notes A1, A3, A5, A6, B1–B8
+  tasks.ts                 24 tasks
+  conjectures.ts           10 conjectures
+  experiments.ts           15 experiment records
+  proofs.ts                15 proof records
   library.ts               32 library entries
   activity.ts              Research activity feed
 lib/types.ts               Record schema
-scripts/run-experiments.mjs Reproducible computational suite
-research/                  Generated experiment output (JSON + Markdown)
+scripts/run-experiments.mjs        Reproducible suite E-001..E-012
+scripts/run-research-session-2.mjs Reproducible suite E-013..E-015
+research/                  Generated experiment output, session notes and Lean file
 ```
 
 ## Research records
@@ -98,26 +100,26 @@ Available kinds: `tasks`, `conjectures`, `experiments`, `proofs`, `library`, `ac
 
 Recorded hardware: Intel Core i5-8250U @ 1.60 GHz · Windows 10.0.26200 · Node 22.20.0. Wall-clock numbers are machine-specific; modular-multiplication counts are not.
 
+`scripts/run-research-session-2.mjs` adds:
+
+- N−1/N+1 certificate experiments (Pocklington, Lucas N+1, a proved combined criterion);
+- fixed-divisor and covering-system classification of centered palindrome classes;
+- the Euclid–Mullin prime process.
+
+Research artifacts live under `research/`: the master index, changelog, session notes, registers, raw datasets and the Lean file. See `research/INDEX.md`.
+
 ## Deployment
 
-No GitHub or Vercel credentials were available in the build environment, so nothing was pushed or deployed. The app is Vercel-compatible as-is.
+The site is deployed:
 
-To publish:
+- Production: <https://prime-lab-gules.vercel.app>
+- Repository: <https://github.com/kortana78/prime-lab>
 
-```bash
-git init
-git add .
-git commit -m "PRIME LAB: research site and initial investigations"
-git branch -M main
-git remote add origin https://github.com/<owner>/<repo>.git
-git push -u origin main
-```
-
-Then import the repository at <https://vercel.com/new>. No environment variables are required. Alternatively deploy with `npx vercel`.
+The Vercel project is linked to the GitHub repository, so pushes to `main` can deploy automatically. No environment variables are required. Manual redeploy: `vercel --prod`.
 
 ## Honest limitations
 
 - No energy measurements: this Windows host exposes no CPU package-energy counter and no external meter is attached. The methodology is documented; no joules are claimed.
-- No formal verification: no proof assistant was available. The proofs are informal and hand-checked; the site never claims Lean verification.
+- Formal verification is partial: Lean 4.15 is installed but Mathlib is not. `research/formal/PrimeLab.lean` compiles with core-only lemmas (proper-divisor certificates, a conditional repdigit result, four-digit palindrome divisibility). The main theorems are informal and hand-checked, not formally verified.
 - Probable primes are labelled as such. A Miller–Rabin pass is a filter, not a proof. Only Lucas/Proth/Lucas–Lehmer certificates in the experiment suite are deterministic.
 - The 1,000,000,000-digit target is a long-term objective, not a result. The EFF rules require a deterministic proof of a specific prime, a peer-reviewed paper and full disclosure; no construction here qualifies.

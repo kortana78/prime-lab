@@ -27,6 +27,10 @@ export const conjectures: Conjecture[] = [
     status: "Computationally supported",
     history: [
       { date: "2026-12-14", note: "Registered from the foundations audit. Not original to PRIME LAB." },
+      {
+        date: "2026-12-14",
+        note: "Base-2 pseudoprime baselines computed: 245 Fermat and 46 strong pseudoprimes below 10^6 (E-012); smallest strong pseudoprimes 2047 and 1373653 (E-003).",
+      },
     ],
     origin: "established",
     references: [
@@ -139,7 +143,9 @@ export const conjectures: Conjecture[] = [
       },
     ],
     status: "Under investigation",
-    history: [{ date: "2026-12-14", note: "Registered; F_5 factorisation verified computationally." }],
+    history: [
+      { date: "2026-12-14", note: "Registered; F_5 factorisation verified computationally." },
+    ],
     origin: "established",
     references: ["Fermat number factorisations are maintained by the Prime Pages and distributed factoring projects."],
   },
@@ -147,13 +153,13 @@ export const conjectures: Conjecture[] = [
     id: "C-B-004",
     title: "Admissible centered palindrome classes are infinite",
     statement:
-      "For every digit pair (a,b) with 2a+b not divisible by 3 and with no 11 obstruction for either parity of k, the number P(a,b,k) = a·10^{2k}+b·10^k+a is prime for infinitely many k.",
+      "For every digit pair (a,b) not covered by the proven obstructions of PL-P-014, the number P(a,b,k) = a·10^{2k}+b·10^k+a is prime for infinitely many k.",
     programme: "B",
     definitions: [
       "a ∈ {1,...,9}, b ∈ {0,...,9}, k ≥ 1.",
       "P has 2k+1 digits.",
-      "3 | P iff 2a+b ≡ 0 (mod 3).",
-      "11 | P iff 2a+b ≡ 0 (mod 11) for even k, or 2a−b ≡ 0 (mod 11) for odd k.",
+      "Proven obstructions (PL-P-014): a even or a = 5; 2a+b ≡ 0 (mod 3); the five algebraic factorisations; 7 | gcd(a,b); and the covering system {7,11,13} for (9,4).",
+      "These cover 67 of the 90 classes; the conjecture concerns the remaining 23.",
     ],
     examples: [
       "(a,b) = (1,8): 181, 1008001, and 9 probable primes over k ≤ 100 (E-008).",
@@ -172,6 +178,10 @@ export const conjectures: Conjecture[] = [
     status: "Computationally supported",
     history: [
       { date: "2026-12-14", note: "Proposed; 90 classes searched to k = 100 with five MR bases." },
+      {
+        date: "2026-12-14",
+        note: "E-014 proved exactly 67 classes barren; the 67 classes with no observed probable prime were exactly those, and 23 classes survive with at least one probable prime. The conjecture is now restricted to the 23.",
+      },
     ],
     origin: "prime-lab",
     references: ["Own construction; the heuristic is the standard Bateman–Horn-type model."],
@@ -199,7 +209,9 @@ export const conjectures: Conjecture[] = [
       },
     ],
     status: "Under investigation",
-    history: [{ date: "2026-12-14", note: "135 members proven prime for n ≤ 1500." }],
+    history: [
+      { date: "2026-12-14", note: "135 members proven prime for n ≤ 1500." },
+    ],
     origin: "prime-lab",
     references: ["Bateman–Horn heuristic; Proth's theorem (1878)."],
   },
@@ -254,6 +266,35 @@ export const conjectures: Conjecture[] = [
     history: [{ date: "2026-12-14", note: "15 Mersenne primes reproduced below 2000." }],
     origin: "established",
     references: ["Crandall, R.; Pomerance, C. (2005). Prime Numbers: A Computational Perspective. Springer."],
+  },
+  {
+    id: "C-B-008",
+    title: "No covering system for the surviving centered palindrome classes",
+    statement:
+      "For each of the 23 centered palindrome classes not covered by the obstructions of PL-P-014, there is no finite set S of primes such that every member P(a,b,k) is divisible by some p ∈ S.",
+    programme: "B",
+    definitions: [
+      "A covering system for P(a,b,k) is a finite set of primes S such that for every k ≥ 1 some p ∈ S divides P(a,b,k).",
+      "If a covering system exists, the class is provably barren, independently of any primality conjecture.",
+    ],
+    examples: [
+      "For (9,4), S = {7,11,13} is a covering system: 11 covers even k, 7 covers k ≡ 3 mod 6, 13 covers k ≡ 1,5 mod 6 (proved in PL-P-014).",
+      "For (1,2), the algebraic factorisation (y+1)² covers the class without a prime covering system.",
+    ],
+    counterexamples: [
+      "None; the search up to primes 2000 and periods L ≤ 360 found no covering system for the survivors.",
+    ],
+    proofAttempts: [
+      {
+        date: "2026-12-14",
+        approach: "Exhaustive covering check for L ∈ {12,60,120,360} and p ≤ 2000.",
+        outcome: "No covering system found for the 23 survivors. This is not a proof of their infinitude.",
+      },
+    ],
+    status: "Under investigation",
+    history: [{ date: "2026-12-14", note: "Registered from the E-014 covering search." }],
+    origin: "prime-lab",
+    references: ["Own construction; covering-systems terminology follows Erdős."],
   },
 ];
 

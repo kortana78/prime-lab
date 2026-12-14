@@ -1,0 +1,1638 @@
+{
+  "source": "E-014",
+  "definition": "P(a,b,k) = a y^2 + b y + a with y = 10^k, k >= 1",
+  "provenBarrenClasses": 67,
+  "observedZeroPrimeClasses": 67,
+  "classes": 90,
+  "rows": [
+    {
+      "a": 1,
+      "b": 0,
+      "algebraic": null,
+      "fixedPrimes": [],
+      "coveringSets": {},
+      "proofReasons": [],
+      "proven": false,
+      "observedProbablePrimes": 1
+    },
+    {
+      "a": 1,
+      "b": 1,
+      "algebraic": null,
+      "fixedPrimes": [
+        3
+      ],
+      "coveringSets": {
+        "12": [
+          3
+        ],
+        "60": [
+          3
+        ],
+        "120": [
+          3
+        ],
+        "360": [
+          3
+        ]
+      },
+      "proofReasons": [
+        "fixed:3"
+      ],
+      "proven": true,
+      "observedProbablePrimes": 0
+    },
+    {
+      "a": 1,
+      "b": 2,
+      "algebraic": "(y+1)^2",
+      "fixedPrimes": [],
+      "coveringSets": {},
+      "proofReasons": [
+        "algebraic:(y+1)^2"
+      ],
+      "proven": true,
+      "observedProbablePrimes": 0
+    },
+    {
+      "a": 1,
+      "b": 3,
+      "algebraic": null,
+      "fixedPrimes": [],
+      "coveringSets": {},
+      "proofReasons": [],
+      "proven": false,
+      "observedProbablePrimes": 8
+    },
+    {
+      "a": 1,
+      "b": 4,
+      "algebraic": null,
+      "fixedPrimes": [
+        3
+      ],
+      "coveringSets": {
+        "12": [
+          3
+        ],
+        "60": [
+          3
+        ],
+        "120": [
+          3
+        ],
+        "360": [
+          3
+        ]
+      },
+      "proofReasons": [
+        "fixed:3"
+      ],
+      "proven": true,
+      "observedProbablePrimes": 0
+    },
+    {
+      "a": 1,
+      "b": 5,
+      "algebraic": null,
+      "fixedPrimes": [],
+      "coveringSets": {},
+      "proofReasons": [],
+      "proven": false,
+      "observedProbablePrimes": 6
+    },
+    {
+      "a": 1,
+      "b": 6,
+      "algebraic": null,
+      "fixedPrimes": [],
+      "coveringSets": {},
+      "proofReasons": [],
+      "proven": false,
+      "observedProbablePrimes": 7
+    },
+    {
+      "a": 1,
+      "b": 7,
+      "algebraic": null,
+      "fixedPrimes": [
+        3
+      ],
+      "coveringSets": {
+        "12": [
+          3
+        ],
+        "60": [
+          3
+        ],
+        "120": [
+          3
+        ],
+        "360": [
+          3
+        ]
+      },
+      "proofReasons": [
+        "fixed:3"
+      ],
+      "proven": true,
+      "observedProbablePrimes": 0
+    },
+    {
+      "a": 1,
+      "b": 8,
+      "algebraic": null,
+      "fixedPrimes": [],
+      "coveringSets": {},
+      "proofReasons": [],
+      "proven": false,
+      "observedProbablePrimes": 9
+    },
+    {
+      "a": 1,
+      "b": 9,
+      "algebraic": null,
+      "fixedPrimes": [],
+      "coveringSets": {},
+      "proofReasons": [],
+      "proven": false,
+      "observedProbablePrimes": 3
+    },
+    {
+      "a": 2,
+      "b": 0,
+      "algebraic": null,
+      "fixedPrimes": [
+        2
+      ],
+      "coveringSets": {},
+      "proofReasons": [
+        "fixed:2"
+      ],
+      "proven": true,
+      "observedProbablePrimes": 0
+    },
+    {
+      "a": 2,
+      "b": 1,
+      "algebraic": null,
+      "fixedPrimes": [
+        2
+      ],
+      "coveringSets": {},
+      "proofReasons": [
+        "fixed:2"
+      ],
+      "proven": true,
+      "observedProbablePrimes": 0
+    },
+    {
+      "a": 2,
+      "b": 2,
+      "algebraic": null,
+      "fixedPrimes": [
+        2,
+        3
+      ],
+      "coveringSets": {
+        "12": [
+          3
+        ],
+        "60": [
+          3
+        ],
+        "120": [
+          3
+        ],
+        "360": [
+          3
+        ]
+      },
+      "proofReasons": [
+        "fixed:2",
+        "fixed:3"
+      ],
+      "proven": true,
+      "observedProbablePrimes": 0
+    },
+    {
+      "a": 2,
+      "b": 3,
+      "algebraic": null,
+      "fixedPrimes": [
+        2
+      ],
+      "coveringSets": {},
+      "proofReasons": [
+        "fixed:2"
+      ],
+      "proven": true,
+      "observedProbablePrimes": 0
+    },
+    {
+      "a": 2,
+      "b": 4,
+      "algebraic": "2(y+1)^2",
+      "fixedPrimes": [
+        2
+      ],
+      "coveringSets": {},
+      "proofReasons": [
+        "algebraic:2(y+1)^2",
+        "fixed:2"
+      ],
+      "proven": true,
+      "observedProbablePrimes": 0
+    },
+    {
+      "a": 2,
+      "b": 5,
+      "algebraic": "(y+2)(2y+1)",
+      "fixedPrimes": [
+        2,
+        3
+      ],
+      "coveringSets": {
+        "12": [
+          3
+        ],
+        "60": [
+          3
+        ],
+        "120": [
+          3
+        ],
+        "360": [
+          3
+        ]
+      },
+      "proofReasons": [
+        "algebraic:(y+2)(2y+1)",
+        "fixed:2",
+        "fixed:3"
+      ],
+      "proven": true,
+      "observedProbablePrimes": 0
+    },
+    {
+      "a": 2,
+      "b": 6,
+      "algebraic": null,
+      "fixedPrimes": [
+        2
+      ],
+      "coveringSets": {},
+      "proofReasons": [
+        "fixed:2"
+      ],
+      "proven": true,
+      "observedProbablePrimes": 0
+    },
+    {
+      "a": 2,
+      "b": 7,
+      "algebraic": null,
+      "fixedPrimes": [
+        2
+      ],
+      "coveringSets": {},
+      "proofReasons": [
+        "fixed:2"
+      ],
+      "proven": true,
+      "observedProbablePrimes": 0
+    },
+    {
+      "a": 2,
+      "b": 8,
+      "algebraic": null,
+      "fixedPrimes": [
+        2,
+        3
+      ],
+      "coveringSets": {
+        "12": [
+          3
+        ],
+        "60": [
+          3
+        ],
+        "120": [
+          3
+        ],
+        "360": [
+          3
+        ]
+      },
+      "proofReasons": [
+        "fixed:2",
+        "fixed:3"
+      ],
+      "proven": true,
+      "observedProbablePrimes": 0
+    },
+    {
+      "a": 2,
+      "b": 9,
+      "algebraic": null,
+      "fixedPrimes": [
+        2
+      ],
+      "coveringSets": {},
+      "proofReasons": [
+        "fixed:2"
+      ],
+      "proven": true,
+      "observedProbablePrimes": 0
+    },
+    {
+      "a": 3,
+      "b": 0,
+      "algebraic": null,
+      "fixedPrimes": [
+        3
+      ],
+      "coveringSets": {
+        "12": [
+          3
+        ],
+        "60": [
+          3
+        ],
+        "120": [
+          3
+        ],
+        "360": [
+          3
+        ]
+      },
+      "proofReasons": [
+        "fixed:3"
+      ],
+      "proven": true,
+      "observedProbablePrimes": 0
+    },
+    {
+      "a": 3,
+      "b": 1,
+      "algebraic": null,
+      "fixedPrimes": [],
+      "coveringSets": {},
+      "proofReasons": [],
+      "proven": false,
+      "observedProbablePrimes": 6
+    },
+    {
+      "a": 3,
+      "b": 2,
+      "algebraic": null,
+      "fixedPrimes": [],
+      "coveringSets": {},
+      "proofReasons": [],
+      "proven": false,
+      "observedProbablePrimes": 7
+    },
+    {
+      "a": 3,
+      "b": 3,
+      "algebraic": null,
+      "fixedPrimes": [
+        3
+      ],
+      "coveringSets": {
+        "12": [
+          3
+        ],
+        "60": [
+          3
+        ],
+        "120": [
+          3
+        ],
+        "360": [
+          3
+        ]
+      },
+      "proofReasons": [
+        "fixed:3"
+      ],
+      "proven": true,
+      "observedProbablePrimes": 0
+    },
+    {
+      "a": 3,
+      "b": 4,
+      "algebraic": null,
+      "fixedPrimes": [],
+      "coveringSets": {},
+      "proofReasons": [],
+      "proven": false,
+      "observedProbablePrimes": 3
+    },
+    {
+      "a": 3,
+      "b": 5,
+      "algebraic": null,
+      "fixedPrimes": [],
+      "coveringSets": {},
+      "proofReasons": [],
+      "proven": false,
+      "observedProbablePrimes": 5
+    },
+    {
+      "a": 3,
+      "b": 6,
+      "algebraic": "3(y+1)^2",
+      "fixedPrimes": [
+        3
+      ],
+      "coveringSets": {
+        "12": [
+          3
+        ],
+        "60": [
+          3
+        ],
+        "120": [
+          3
+        ],
+        "360": [
+          3
+        ]
+      },
+      "proofReasons": [
+        "algebraic:3(y+1)^2",
+        "fixed:3"
+      ],
+      "proven": true,
+      "observedProbablePrimes": 0
+    },
+    {
+      "a": 3,
+      "b": 7,
+      "algebraic": null,
+      "fixedPrimes": [],
+      "coveringSets": {},
+      "proofReasons": [],
+      "proven": false,
+      "observedProbablePrimes": 7
+    },
+    {
+      "a": 3,
+      "b": 8,
+      "algebraic": null,
+      "fixedPrimes": [],
+      "coveringSets": {},
+      "proofReasons": [],
+      "proven": false,
+      "observedProbablePrimes": 5
+    },
+    {
+      "a": 3,
+      "b": 9,
+      "algebraic": null,
+      "fixedPrimes": [
+        3
+      ],
+      "coveringSets": {
+        "12": [
+          3
+        ],
+        "60": [
+          3
+        ],
+        "120": [
+          3
+        ],
+        "360": [
+          3
+        ]
+      },
+      "proofReasons": [
+        "fixed:3"
+      ],
+      "proven": true,
+      "observedProbablePrimes": 0
+    },
+    {
+      "a": 4,
+      "b": 0,
+      "algebraic": null,
+      "fixedPrimes": [
+        2
+      ],
+      "coveringSets": {},
+      "proofReasons": [
+        "fixed:2"
+      ],
+      "proven": true,
+      "observedProbablePrimes": 0
+    },
+    {
+      "a": 4,
+      "b": 1,
+      "algebraic": null,
+      "fixedPrimes": [
+        2,
+        3
+      ],
+      "coveringSets": {
+        "12": [
+          3
+        ],
+        "60": [
+          3
+        ],
+        "120": [
+          3
+        ],
+        "360": [
+          3
+        ]
+      },
+      "proofReasons": [
+        "fixed:2",
+        "fixed:3"
+      ],
+      "proven": true,
+      "observedProbablePrimes": 0
+    },
+    {
+      "a": 4,
+      "b": 2,
+      "algebraic": null,
+      "fixedPrimes": [
+        2
+      ],
+      "coveringSets": {},
+      "proofReasons": [
+        "fixed:2"
+      ],
+      "proven": true,
+      "observedProbablePrimes": 0
+    },
+    {
+      "a": 4,
+      "b": 3,
+      "algebraic": null,
+      "fixedPrimes": [
+        2
+      ],
+      "coveringSets": {},
+      "proofReasons": [
+        "fixed:2"
+      ],
+      "proven": true,
+      "observedProbablePrimes": 0
+    },
+    {
+      "a": 4,
+      "b": 4,
+      "algebraic": null,
+      "fixedPrimes": [
+        2,
+        3
+      ],
+      "coveringSets": {
+        "12": [
+          3
+        ],
+        "60": [
+          3
+        ],
+        "120": [
+          3
+        ],
+        "360": [
+          3
+        ]
+      },
+      "proofReasons": [
+        "fixed:2",
+        "fixed:3"
+      ],
+      "proven": true,
+      "observedProbablePrimes": 0
+    },
+    {
+      "a": 4,
+      "b": 5,
+      "algebraic": null,
+      "fixedPrimes": [
+        2
+      ],
+      "coveringSets": {},
+      "proofReasons": [
+        "fixed:2"
+      ],
+      "proven": true,
+      "observedProbablePrimes": 0
+    },
+    {
+      "a": 4,
+      "b": 6,
+      "algebraic": null,
+      "fixedPrimes": [
+        2
+      ],
+      "coveringSets": {},
+      "proofReasons": [
+        "fixed:2"
+      ],
+      "proven": true,
+      "observedProbablePrimes": 0
+    },
+    {
+      "a": 4,
+      "b": 7,
+      "algebraic": null,
+      "fixedPrimes": [
+        2,
+        3
+      ],
+      "coveringSets": {
+        "12": [
+          3
+        ],
+        "60": [
+          3
+        ],
+        "120": [
+          3
+        ],
+        "360": [
+          3
+        ]
+      },
+      "proofReasons": [
+        "fixed:2",
+        "fixed:3"
+      ],
+      "proven": true,
+      "observedProbablePrimes": 0
+    },
+    {
+      "a": 4,
+      "b": 8,
+      "algebraic": "4(y+1)^2",
+      "fixedPrimes": [
+        2
+      ],
+      "coveringSets": {},
+      "proofReasons": [
+        "algebraic:4(y+1)^2",
+        "fixed:2"
+      ],
+      "proven": true,
+      "observedProbablePrimes": 0
+    },
+    {
+      "a": 4,
+      "b": 9,
+      "algebraic": null,
+      "fixedPrimes": [
+        2
+      ],
+      "coveringSets": {},
+      "proofReasons": [
+        "fixed:2"
+      ],
+      "proven": true,
+      "observedProbablePrimes": 0
+    },
+    {
+      "a": 5,
+      "b": 0,
+      "algebraic": null,
+      "fixedPrimes": [
+        5
+      ],
+      "coveringSets": {},
+      "proofReasons": [
+        "fixed:5"
+      ],
+      "proven": true,
+      "observedProbablePrimes": 0
+    },
+    {
+      "a": 5,
+      "b": 1,
+      "algebraic": null,
+      "fixedPrimes": [
+        5
+      ],
+      "coveringSets": {},
+      "proofReasons": [
+        "fixed:5"
+      ],
+      "proven": true,
+      "observedProbablePrimes": 0
+    },
+    {
+      "a": 5,
+      "b": 2,
+      "algebraic": null,
+      "fixedPrimes": [
+        3,
+        5
+      ],
+      "coveringSets": {
+        "12": [
+          3
+        ],
+        "60": [
+          3
+        ],
+        "120": [
+          3
+        ],
+        "360": [
+          3
+        ]
+      },
+      "proofReasons": [
+        "fixed:3",
+        "fixed:5"
+      ],
+      "proven": true,
+      "observedProbablePrimes": 0
+    },
+    {
+      "a": 5,
+      "b": 3,
+      "algebraic": null,
+      "fixedPrimes": [
+        5
+      ],
+      "coveringSets": {},
+      "proofReasons": [
+        "fixed:5"
+      ],
+      "proven": true,
+      "observedProbablePrimes": 0
+    },
+    {
+      "a": 5,
+      "b": 4,
+      "algebraic": null,
+      "fixedPrimes": [
+        5
+      ],
+      "coveringSets": {},
+      "proofReasons": [
+        "fixed:5"
+      ],
+      "proven": true,
+      "observedProbablePrimes": 0
+    },
+    {
+      "a": 5,
+      "b": 5,
+      "algebraic": null,
+      "fixedPrimes": [
+        3,
+        5
+      ],
+      "coveringSets": {
+        "12": [
+          3
+        ],
+        "60": [
+          3
+        ],
+        "120": [
+          3
+        ],
+        "360": [
+          3
+        ]
+      },
+      "proofReasons": [
+        "fixed:3",
+        "fixed:5"
+      ],
+      "proven": true,
+      "observedProbablePrimes": 0
+    },
+    {
+      "a": 5,
+      "b": 6,
+      "algebraic": null,
+      "fixedPrimes": [
+        5
+      ],
+      "coveringSets": {},
+      "proofReasons": [
+        "fixed:5"
+      ],
+      "proven": true,
+      "observedProbablePrimes": 0
+    },
+    {
+      "a": 5,
+      "b": 7,
+      "algebraic": null,
+      "fixedPrimes": [
+        5
+      ],
+      "coveringSets": {},
+      "proofReasons": [
+        "fixed:5"
+      ],
+      "proven": true,
+      "observedProbablePrimes": 0
+    },
+    {
+      "a": 5,
+      "b": 8,
+      "algebraic": null,
+      "fixedPrimes": [
+        3,
+        5
+      ],
+      "coveringSets": {
+        "12": [
+          3
+        ],
+        "60": [
+          3
+        ],
+        "120": [
+          3
+        ],
+        "360": [
+          3
+        ]
+      },
+      "proofReasons": [
+        "fixed:3",
+        "fixed:5"
+      ],
+      "proven": true,
+      "observedProbablePrimes": 0
+    },
+    {
+      "a": 5,
+      "b": 9,
+      "algebraic": null,
+      "fixedPrimes": [
+        5
+      ],
+      "coveringSets": {},
+      "proofReasons": [
+        "fixed:5"
+      ],
+      "proven": true,
+      "observedProbablePrimes": 0
+    },
+    {
+      "a": 6,
+      "b": 0,
+      "algebraic": null,
+      "fixedPrimes": [
+        2,
+        3
+      ],
+      "coveringSets": {
+        "12": [
+          3
+        ],
+        "60": [
+          3
+        ],
+        "120": [
+          3
+        ],
+        "360": [
+          3
+        ]
+      },
+      "proofReasons": [
+        "fixed:2",
+        "fixed:3"
+      ],
+      "proven": true,
+      "observedProbablePrimes": 0
+    },
+    {
+      "a": 6,
+      "b": 1,
+      "algebraic": null,
+      "fixedPrimes": [
+        2
+      ],
+      "coveringSets": {},
+      "proofReasons": [
+        "fixed:2"
+      ],
+      "proven": true,
+      "observedProbablePrimes": 0
+    },
+    {
+      "a": 6,
+      "b": 2,
+      "algebraic": null,
+      "fixedPrimes": [
+        2
+      ],
+      "coveringSets": {},
+      "proofReasons": [
+        "fixed:2"
+      ],
+      "proven": true,
+      "observedProbablePrimes": 0
+    },
+    {
+      "a": 6,
+      "b": 3,
+      "algebraic": null,
+      "fixedPrimes": [
+        2,
+        3
+      ],
+      "coveringSets": {
+        "12": [
+          3
+        ],
+        "60": [
+          3
+        ],
+        "120": [
+          3
+        ],
+        "360": [
+          3
+        ]
+      },
+      "proofReasons": [
+        "fixed:2",
+        "fixed:3"
+      ],
+      "proven": true,
+      "observedProbablePrimes": 0
+    },
+    {
+      "a": 6,
+      "b": 4,
+      "algebraic": null,
+      "fixedPrimes": [
+        2
+      ],
+      "coveringSets": {},
+      "proofReasons": [
+        "fixed:2"
+      ],
+      "proven": true,
+      "observedProbablePrimes": 0
+    },
+    {
+      "a": 6,
+      "b": 5,
+      "algebraic": null,
+      "fixedPrimes": [
+        2
+      ],
+      "coveringSets": {},
+      "proofReasons": [
+        "fixed:2"
+      ],
+      "proven": true,
+      "observedProbablePrimes": 0
+    },
+    {
+      "a": 6,
+      "b": 6,
+      "algebraic": null,
+      "fixedPrimes": [
+        2,
+        3
+      ],
+      "coveringSets": {
+        "12": [
+          3
+        ],
+        "60": [
+          3
+        ],
+        "120": [
+          3
+        ],
+        "360": [
+          3
+        ]
+      },
+      "proofReasons": [
+        "fixed:2",
+        "fixed:3"
+      ],
+      "proven": true,
+      "observedProbablePrimes": 0
+    },
+    {
+      "a": 6,
+      "b": 7,
+      "algebraic": null,
+      "fixedPrimes": [
+        2
+      ],
+      "coveringSets": {},
+      "proofReasons": [
+        "fixed:2"
+      ],
+      "proven": true,
+      "observedProbablePrimes": 0
+    },
+    {
+      "a": 6,
+      "b": 8,
+      "algebraic": null,
+      "fixedPrimes": [
+        2
+      ],
+      "coveringSets": {},
+      "proofReasons": [
+        "fixed:2"
+      ],
+      "proven": true,
+      "observedProbablePrimes": 0
+    },
+    {
+      "a": 6,
+      "b": 9,
+      "algebraic": null,
+      "fixedPrimes": [
+        2,
+        3
+      ],
+      "coveringSets": {
+        "12": [
+          3
+        ],
+        "60": [
+          3
+        ],
+        "120": [
+          3
+        ],
+        "360": [
+          3
+        ]
+      },
+      "proofReasons": [
+        "fixed:2",
+        "fixed:3"
+      ],
+      "proven": true,
+      "observedProbablePrimes": 0
+    },
+    {
+      "a": 7,
+      "b": 0,
+      "algebraic": null,
+      "fixedPrimes": [
+        7
+      ],
+      "coveringSets": {
+        "12": [
+          7
+        ],
+        "60": [
+          7
+        ],
+        "120": [
+          7
+        ],
+        "360": [
+          7
+        ]
+      },
+      "proofReasons": [
+        "fixed:7"
+      ],
+      "proven": true,
+      "observedProbablePrimes": 0
+    },
+    {
+      "a": 7,
+      "b": 1,
+      "algebraic": null,
+      "fixedPrimes": [
+        3
+      ],
+      "coveringSets": {
+        "12": [
+          3
+        ],
+        "60": [
+          3
+        ],
+        "120": [
+          3
+        ],
+        "360": [
+          3
+        ]
+      },
+      "proofReasons": [
+        "fixed:3"
+      ],
+      "proven": true,
+      "observedProbablePrimes": 0
+    },
+    {
+      "a": 7,
+      "b": 2,
+      "algebraic": null,
+      "fixedPrimes": [],
+      "coveringSets": {},
+      "proofReasons": [],
+      "proven": false,
+      "observedProbablePrimes": 6
+    },
+    {
+      "a": 7,
+      "b": 3,
+      "algebraic": null,
+      "fixedPrimes": [],
+      "coveringSets": {},
+      "proofReasons": [],
+      "proven": false,
+      "observedProbablePrimes": 2
+    },
+    {
+      "a": 7,
+      "b": 4,
+      "algebraic": null,
+      "fixedPrimes": [
+        3
+      ],
+      "coveringSets": {
+        "12": [
+          3
+        ],
+        "60": [
+          3
+        ],
+        "120": [
+          3
+        ],
+        "360": [
+          3
+        ]
+      },
+      "proofReasons": [
+        "fixed:3"
+      ],
+      "proven": true,
+      "observedProbablePrimes": 0
+    },
+    {
+      "a": 7,
+      "b": 5,
+      "algebraic": null,
+      "fixedPrimes": [],
+      "coveringSets": {},
+      "proofReasons": [],
+      "proven": false,
+      "observedProbablePrimes": 6
+    },
+    {
+      "a": 7,
+      "b": 6,
+      "algebraic": null,
+      "fixedPrimes": [],
+      "coveringSets": {},
+      "proofReasons": [],
+      "proven": false,
+      "observedProbablePrimes": 6
+    },
+    {
+      "a": 7,
+      "b": 7,
+      "algebraic": null,
+      "fixedPrimes": [
+        3,
+        7
+      ],
+      "coveringSets": {
+        "12": [
+          3
+        ],
+        "60": [
+          3
+        ],
+        "120": [
+          3
+        ],
+        "360": [
+          3
+        ]
+      },
+      "proofReasons": [
+        "fixed:3",
+        "fixed:7"
+      ],
+      "proven": true,
+      "observedProbablePrimes": 0
+    },
+    {
+      "a": 7,
+      "b": 8,
+      "algebraic": null,
+      "fixedPrimes": [],
+      "coveringSets": {},
+      "proofReasons": [],
+      "proven": false,
+      "observedProbablePrimes": 3
+    },
+    {
+      "a": 7,
+      "b": 9,
+      "algebraic": null,
+      "fixedPrimes": [],
+      "coveringSets": {},
+      "proofReasons": [],
+      "proven": false,
+      "observedProbablePrimes": 4
+    },
+    {
+      "a": 8,
+      "b": 0,
+      "algebraic": null,
+      "fixedPrimes": [
+        2
+      ],
+      "coveringSets": {},
+      "proofReasons": [
+        "fixed:2"
+      ],
+      "proven": true,
+      "observedProbablePrimes": 0
+    },
+    {
+      "a": 8,
+      "b": 1,
+      "algebraic": null,
+      "fixedPrimes": [
+        2
+      ],
+      "coveringSets": {},
+      "proofReasons": [
+        "fixed:2"
+      ],
+      "proven": true,
+      "observedProbablePrimes": 0
+    },
+    {
+      "a": 8,
+      "b": 2,
+      "algebraic": null,
+      "fixedPrimes": [
+        2,
+        3
+      ],
+      "coveringSets": {
+        "12": [
+          3
+        ],
+        "60": [
+          3
+        ],
+        "120": [
+          3
+        ],
+        "360": [
+          3
+        ]
+      },
+      "proofReasons": [
+        "fixed:2",
+        "fixed:3"
+      ],
+      "proven": true,
+      "observedProbablePrimes": 0
+    },
+    {
+      "a": 8,
+      "b": 3,
+      "algebraic": null,
+      "fixedPrimes": [
+        2
+      ],
+      "coveringSets": {},
+      "proofReasons": [
+        "fixed:2"
+      ],
+      "proven": true,
+      "observedProbablePrimes": 0
+    },
+    {
+      "a": 8,
+      "b": 4,
+      "algebraic": null,
+      "fixedPrimes": [
+        2
+      ],
+      "coveringSets": {},
+      "proofReasons": [
+        "fixed:2"
+      ],
+      "proven": true,
+      "observedProbablePrimes": 0
+    },
+    {
+      "a": 8,
+      "b": 5,
+      "algebraic": null,
+      "fixedPrimes": [
+        2,
+        3
+      ],
+      "coveringSets": {
+        "12": [
+          3
+        ],
+        "60": [
+          3
+        ],
+        "120": [
+          3
+        ],
+        "360": [
+          3
+        ]
+      },
+      "proofReasons": [
+        "fixed:2",
+        "fixed:3"
+      ],
+      "proven": true,
+      "observedProbablePrimes": 0
+    },
+    {
+      "a": 8,
+      "b": 6,
+      "algebraic": null,
+      "fixedPrimes": [
+        2
+      ],
+      "coveringSets": {},
+      "proofReasons": [
+        "fixed:2"
+      ],
+      "proven": true,
+      "observedProbablePrimes": 0
+    },
+    {
+      "a": 8,
+      "b": 7,
+      "algebraic": null,
+      "fixedPrimes": [
+        2
+      ],
+      "coveringSets": {},
+      "proofReasons": [
+        "fixed:2"
+      ],
+      "proven": true,
+      "observedProbablePrimes": 0
+    },
+    {
+      "a": 8,
+      "b": 8,
+      "algebraic": null,
+      "fixedPrimes": [
+        2,
+        3
+      ],
+      "coveringSets": {
+        "12": [
+          3
+        ],
+        "60": [
+          3
+        ],
+        "120": [
+          3
+        ],
+        "360": [
+          3
+        ]
+      },
+      "proofReasons": [
+        "fixed:2",
+        "fixed:3"
+      ],
+      "proven": true,
+      "observedProbablePrimes": 0
+    },
+    {
+      "a": 8,
+      "b": 9,
+      "algebraic": null,
+      "fixedPrimes": [
+        2
+      ],
+      "coveringSets": {},
+      "proofReasons": [
+        "fixed:2"
+      ],
+      "proven": true,
+      "observedProbablePrimes": 0
+    },
+    {
+      "a": 9,
+      "b": 0,
+      "algebraic": null,
+      "fixedPrimes": [
+        3
+      ],
+      "coveringSets": {
+        "12": [
+          3
+        ],
+        "60": [
+          3
+        ],
+        "120": [
+          3
+        ],
+        "360": [
+          3
+        ]
+      },
+      "proofReasons": [
+        "fixed:3"
+      ],
+      "proven": true,
+      "observedProbablePrimes": 0
+    },
+    {
+      "a": 9,
+      "b": 1,
+      "algebraic": null,
+      "fixedPrimes": [],
+      "coveringSets": {},
+      "proofReasons": [],
+      "proven": false,
+      "observedProbablePrimes": 8
+    },
+    {
+      "a": 9,
+      "b": 2,
+      "algebraic": null,
+      "fixedPrimes": [],
+      "coveringSets": {},
+      "proofReasons": [],
+      "proven": false,
+      "observedProbablePrimes": 5
+    },
+    {
+      "a": 9,
+      "b": 3,
+      "algebraic": null,
+      "fixedPrimes": [
+        3
+      ],
+      "coveringSets": {
+        "12": [
+          3
+        ],
+        "60": [
+          3
+        ],
+        "120": [
+          3
+        ],
+        "360": [
+          3
+        ]
+      },
+      "proofReasons": [
+        "fixed:3"
+      ],
+      "proven": true,
+      "observedProbablePrimes": 0
+    },
+    {
+      "a": 9,
+      "b": 4,
+      "algebraic": null,
+      "fixedPrimes": [],
+      "coveringSets": {
+        "12": [
+          11,
+          13,
+          7
+        ],
+        "60": [
+          11,
+          13,
+          7
+        ],
+        "120": [
+          11,
+          13,
+          7
+        ],
+        "360": [
+          11,
+          13,
+          7
+        ]
+      },
+      "proofReasons": [
+        "covering@12:{11,13,7}",
+        "covering@60:{11,13,7}",
+        "covering@120:{11,13,7}",
+        "covering@360:{11,13,7}"
+      ],
+      "proven": true,
+      "observedProbablePrimes": 0
+    },
+    {
+      "a": 9,
+      "b": 5,
+      "algebraic": null,
+      "fixedPrimes": [],
+      "coveringSets": {},
+      "proofReasons": [],
+      "proven": false,
+      "observedProbablePrimes": 3
+    },
+    {
+      "a": 9,
+      "b": 6,
+      "algebraic": null,
+      "fixedPrimes": [
+        3
+      ],
+      "coveringSets": {
+        "12": [
+          3
+        ],
+        "60": [
+          3
+        ],
+        "120": [
+          3
+        ],
+        "360": [
+          3
+        ]
+      },
+      "proofReasons": [
+        "fixed:3"
+      ],
+      "proven": true,
+      "observedProbablePrimes": 0
+    },
+    {
+      "a": 9,
+      "b": 7,
+      "algebraic": null,
+      "fixedPrimes": [],
+      "coveringSets": {},
+      "proofReasons": [],
+      "proven": false,
+      "observedProbablePrimes": 2
+    },
+    {
+      "a": 9,
+      "b": 8,
+      "algebraic": null,
+      "fixedPrimes": [],
+      "coveringSets": {},
+      "proofReasons": [],
+      "proven": false,
+      "observedProbablePrimes": 4
+    },
+    {
+      "a": 9,
+      "b": 9,
+      "algebraic": null,
+      "fixedPrimes": [
+        3
+      ],
+      "coveringSets": {
+        "12": [
+          3
+        ],
+        "60": [
+          3
+        ],
+        "120": [
+          3
+        ],
+        "360": [
+          3
+        ]
+      },
+      "proofReasons": [
+        "fixed:3"
+      ],
+      "proven": true,
+      "observedProbablePrimes": 0
+    }
+  ]
+}

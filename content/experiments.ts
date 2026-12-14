@@ -295,6 +295,81 @@ export const experiments: Experiment[] = [
     conjectureIds: ["C-A-001"],
     status: "Completed",
   },
+  {
+    id: "E-013",
+    title: "Primality certificates from N−1 and N+1 structure",
+    programme: "A",
+    hypothesis:
+      "If a large part of N−1 or N+1 is known by construction, a deterministic certificate is cheap; if only trial division of a random N is available, it is not.",
+    method:
+      "Implement Pocklington witnesses, Lucas N+1 witnesses in the ring (Z/NZ)[t]/(t²−Dt+1), and the combined criterion of PL-P-012. Test on N = c·2^n±1, on random 128-bit probable primes with trial division to 10^5, and on 40 composites.",
+    parameters: { structured: "c ∈ {3,5,7}, n ∈ [40,160]", random: "8 primes of 128 bits", composites: "40", factorLimit: "10^5 for random N, 10^3 for structured N" },
+    result:
+      "All 15 structured primes were certified. For the 8 random 128-bit primes, partial trial division gave L/N < 0.001 in every case, so no certificate was possible from that information. No composite produced a certificate.",
+    metrics: [
+      { label: "Structured certified", value: "15 / 15" },
+      { label: "Random L/N", value: "< 0.001 (all 8)" },
+      { label: "Composite false certificates", value: "0 / 40" },
+      { label: "Modmuls (example)", value: "348 + 246 at 43 bits" },
+    ],
+    runtimeMs: 152,
+    hardware: HW,
+    reproducibility: "node scripts/run-research-session-2.mjs · raw: research/session-02/experiment-results.json",
+    interpretation:
+      "Structure buys proof. For c·2^n+1 the whole N−1 is known; for c·2^n−1 the whole N+1 is known. For a random 128-bit prime, trial division leaves L thousands of times smaller than N: the bottleneck is information about N±1, not the certificate arithmetic. The combined criterion was proven but is dominated by the single-side criteria (PL-P-012).",
+    conjectureIds: [],
+    status: "Completed",
+  },
+  {
+    id: "E-014",
+    title: "Fixed divisors and covering systems for centered palindromic triples",
+    programme: "B",
+    hypothesis:
+      "The classes of P(a,b,k) = a·10^{2k}+b·10^k+a with no primes are exactly those forced composite by exact algebraic or congruence obstructions.",
+    method:
+      "For all 90 digit pairs, compute the quadratic factorisation, fixed divisors (p ≤ 2000), and covering systems with periods L ∈ {12,60,120,360}. Cross-check against three-base MR counts for k ≤ 100.",
+    parameters: { classes: "90", k: "1..100", primes: "p ≤ 2000", periods: "L ∈ {12,60,120,360}" },
+    result:
+      "Exactly 67 classes are proven barren, and exactly the same 67 had no probable prime. The obstruction sources are: last digit 2 or 5 (50 classes, 47 not already algebraic), 3 | 2a+b (32), five algebraic factorisations, 7 | gcd(a,b) at (7,0), and the covering system {7,11,13} at (9,4). No contradiction occurred.",
+    metrics: [
+      { label: "Proven barren", value: "67 / 90" },
+      { label: "Observed zero primes", value: "67 / 90" },
+      { label: "Explained by proof", value: "67" },
+      { label: "Contradictions", value: "0" },
+      { label: "Nontrivial covering", value: "{7,11,13} for (9,4)" },
+    ],
+    runtimeMs: 1150,
+    hardware: HW,
+    reproducibility: "node scripts/run-research-session-2.mjs · raw: research/session-02/experiment-results.json",
+    interpretation:
+      "The 23 surviving classes have at least one probable prime. This does not prove infinitude; it proves that the simple obstruction programme is exhausted for this family. The (9,4) covering shows that a parity-dependent 11 obstruction can combine with 7 and 13 into an exact proof.",
+    conjectureIds: ["C-B-004", "C-B-008"],
+    status: "Completed",
+  },
+  {
+    id: "E-015",
+    title: "Euclid–Mullin sequence: a proven infinite prime process",
+    programme: "B",
+    hypothesis:
+      "There exist infinite provably-prime constructions, but they have no closed form and no size control.",
+    method:
+      "a_1 = 2; a_n = least prime factor of a_1···a_{n−1}+1. Trial division up to 10^7, with MR for a residual below 10^14.",
+    parameters: { terms: "up to 16", trialBound: "10^7" },
+    result:
+      "First 14 terms: 2, 3, 7, 43, 13, 53, 5, 6221671, 38709183810571, 139, 2801, 11, 17, 5471. The computation stopped at term 15 because the least prime factor exceeded the search bound.",
+    metrics: [
+      { label: "Terms computed", value: "14" },
+      { label: "Product digits at term 14", value: "36" },
+      { label: "Infinitude", value: "Proven (Euclid argument)" },
+    ],
+    runtimeMs: 494,
+    hardware: HW,
+    reproducibility: "node scripts/run-research-session-2.mjs · raw: research/session-02/experiment-results.json",
+    interpretation:
+      "This is a CLASS II construction: infinitely many prime members are proven. But the terms are not controlled, and certifying the n-th term is not obviously cheaper than searching. It shows that 'infinite prime generation' is trivially possible recursively; the hard problem is a useful closed-form family.",
+    conjectureIds: [],
+    status: "Completed",
+  },
 ];
 
 export const experimentsByProgramme = (id: "A" | "B" | "shared") =>

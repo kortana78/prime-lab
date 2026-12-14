@@ -3,6 +3,62 @@ import type { Activity } from "@/lib/types";
 export const activity: Activity[] = [
   {
     date: "2026-12-14",
+    kind: "Proof",
+    title: "Lean 4 core check passed for four formal lemmas",
+    detail:
+      "research/formal/PrimeLab.lean compiles with Lean 4.15: proper-divisor certificate, conditional repdigit non-primality, 33 not prime, and 11 divides four-digit palindromes. Mathlib is not installed; no Mathlib result is claimed.",
+    href: "/tasks",
+  },
+  {
+    date: "2026-12-14",
+    kind: "Proof",
+    title: "Six new proof records added",
+    detail:
+      "Digit-polynomial impossibility, fixed-divisor criterion, combined N−1/N+1 certificate (and its limitation), Lucas witness density, centered-palindrome classification, Euclid–Mullin infinitude.",
+    href: "/proofs",
+  },
+  {
+    date: "2026-12-14",
+    kind: "Experiment",
+    title: "E-014: centered palindrome classes classified exactly",
+    detail:
+      "67 of 90 classes proven barren by exact obstructions, matching 67 observed zero-prime classes with 0 contradictions. The {7,11,13} covering system for (9,4) is the only nontrivial one found.",
+    href: "/experiments",
+  },
+  {
+    date: "2026-12-14",
+    kind: "Experiment",
+    title: "E-013: 15/15 structured primes certified, 0 false certificates",
+    detail:
+      "Pocklington and Lucas N+1 witnesses implemented. Random 128-bit primes with trial division to 10^5 had lcm(F−,F+)/N below 0.001: the bottleneck is information about N±1, not arithmetic.",
+    href: "/experiments",
+  },
+  {
+    date: "2026-12-14",
+    kind: "Experiment",
+    title: "E-015: Euclid–Mullin sequence, first 14 terms",
+    detail:
+      "2, 3, 7, 43, 13, 53, 5, 6221671, ... A proven infinite prime process with no closed form or size control.",
+    href: "/experiments",
+  },
+  {
+    date: "2026-12-14",
+    kind: "Conjecture",
+    title: "C-B-004 refined, C-B-008 registered",
+    detail:
+      "The centered-palindrome infinitude conjecture is now restricted to the 23 surviving classes; the new conjecture asserts no covering system exists for them.",
+    href: "/conjectures",
+  },
+  {
+    date: "2026-12-14",
+    kind: "Task",
+    title: "Certificate tasks advanced; four follow-ups created",
+    detail:
+      "A3 and A6 completed, B7 and B8 completed or superseded, S1 updated. New: A9 sharper N±1 combination, A10 ECPP-lite, B9 infinitude for a surviving class, B10 larger covering search.",
+    href: "/tasks",
+  },
+  {
+    date: "2026-12-14",
     kind: "Infrastructure",
     title: "PRIME LAB research site initialised",
     detail:
