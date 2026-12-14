@@ -4,6 +4,46 @@ export const activity: Activity[] = [
   {
     date: "2026-12-14",
     kind: "Proof",
+    title: "N^(1/3) primality criterion proved (conditional on Lenstra DRC)",
+    detail:
+      "PL-P-019: two residue classes from certified N±1 orders decide primality when M=F−Q > N^(1/3). Improves the unconditional N^(2/3) threshold of PL-P-016.",
+    href: "/proofs",
+  },
+  {
+    date: "2026-12-14",
+    kind: "Experiment",
+    title: "E-021: N^(1/3) criterion tested in three regimes",
+    detail:
+      "Exact DRC prototype matched brute force 55/55; constructed primes in the N^(1/2)<M<N^(2/3) and N^(1/3)<M<N^(1/2) regimes were decided correctly, where the old criterion fails. The faithful Lenstra implementation remains open (A12).",
+    href: "/experiments",
+  },
+  {
+    date: "2026-12-14",
+    kind: "Proof",
+    title: "Lucas V order theorem and 4n filter",
+    detail:
+      "PL-P-020: if V_n(t) is prime then V_n mod 4n is 1 or 4n−1. The proof uses primitive rank 4n and (D/V_n)=(−1/V_n).",
+    href: "/proofs",
+  },
+  {
+    date: "2026-12-14",
+    kind: "Experiment",
+    title: "E-022: 4n filter reduces 18001 candidates to ~20",
+    detail:
+      "For t=3,5,7,9,11 and n ≤ 200000, 0 prime violations; only 19–23 survivors per t. The exponent theorem was applied first.",
+    href: "/experiments",
+  },
+  {
+    date: "2026-12-14",
+    kind: "Note",
+    title: "Ramified-case correction in PL-P-016",
+    detail:
+      "The norm-one group in the ramified case has order 2p, not p. Since Q is odd, Q | p²−1 still follows; the theorem is unchanged.",
+    href: "/proofs",
+  },
+  {
+    date: "2026-12-14",
+    kind: "Proof",
     title: "N^(2/3) combined primality certificate proved",
     detail:
       "PL-P-016: with F− | N−1, Q=q^e | N+1 an odd prime power and witnesses for both, F−Q ≥ N^(2/3) implies N is prime. It improves the earlier L > N threshold; N^(1/2) remains open.",

@@ -1,0 +1,210 @@
+{
+  "hardware": "Intel(R) Core(TM) i5-8250U CPU @ 1.60GHz · win32 10.0.26200 · Node v22.20.0",
+  "generatedAt": "2026-12-14T09:58:32.374Z",
+  "records": [
+    {
+      "id": "E-021",
+      "title": "Divisors in residue classes: an N^(1/3) primality criterion (exact prototype)",
+      "runtimeMs": 707,
+      "hardware": "Intel(R) Core(TM) i5-8250U CPU @ 1.60GHz · win32 10.0.26200 · Node v22.20.0",
+      "notes": [
+        "The criterion is conditional on the divisor-in-residue-classes task being solvable in the stated class; Lenstra (1984) proves it polynomial for s > N^(1/3).",
+        "This is likely a known application; no novelty is claimed without a readable copy of the literature.",
+        "The prototype is exact and fast in the applicable regime because N < M^3 there.",
+        "Composites without both witnesses are already decided by the witness failure; the divisor search is not needed for them."
+      ],
+      "data": {
+        "theorem": "If every prime divisor of N lies in one of two coprime classes mod M and M > N^(1/3), then all divisors in those classes determine N's primality (PL-P-019).",
+        "implementation": "Exact enumeration of the two classes up to sqrt(N), O(sqrt(N)/M) iterations, not Lenstra's polynomial algorithm. Lenstra's 1984 paper was located but is a scanned image without a text layer in this environment.",
+        "bruteForceChecked": 55,
+        "bruteForceMismatches": 0,
+        "parameterPair": {
+          "Fminus": "100003",
+          "Fplus": "100019",
+          "M": "10002200057"
+        },
+        "primeCases": [
+          {
+            "regime": "M > N^(2/3)",
+            "t": "16",
+            "N": "166286588449",
+            "bits": 38,
+            "Fminus": "100003",
+            "Q": "100019",
+            "Mbits": 34,
+            "passesN13": true,
+            "passesN23": true,
+            "witnesses": true,
+            "rMinus": "6251387537",
+            "divisors": [
+              "1",
+              "166286588449"
+            ],
+            "decision": "prime"
+          },
+          {
+            "regime": "N^(1/2) < M < N^(2/3)",
+            "t": "100062",
+            "N": "1000846393491071",
+            "bits": 50,
+            "Fminus": "100003",
+            "Q": "100019",
+            "Mbits": 34,
+            "passesN13": true,
+            "passesN23": false,
+            "witnesses": true,
+            "rMinus": "6251387537",
+            "divisors": [
+              "1",
+              "1000846393491071"
+            ],
+            "decision": "prime"
+          },
+          {
+            "regime": "N^(1/3) < M < N^(1/2)",
+            "t": "10002200076",
+            "N": "100044006176543991869",
+            "bits": 67,
+            "Fminus": "100003",
+            "Q": "100019",
+            "Mbits": 34,
+            "passesN13": true,
+            "passesN23": false,
+            "witnesses": true,
+            "rMinus": "6251387537",
+            "divisors": [
+              "1",
+              "100044006176543991869"
+            ],
+            "decision": "prime"
+          }
+        ],
+        "allPrimeDecisionsCorrect": true,
+        "primeCasesWithoutOldN23Criterion": 2,
+        "compositeTested": 8,
+        "compositesWithBothWitnesses": 0,
+        "compositeDetected": 0,
+        "compositeSamples": [
+          {
+            "N": "100044005996504390843",
+            "witnesses": false,
+            "divisors": [
+              "1",
+              "100044005996504390843"
+            ]
+          },
+          {
+            "N": "100044006016508790957",
+            "witnesses": false,
+            "divisors": [
+              "1",
+              "100044006016508790957"
+            ]
+          },
+          {
+            "N": "100044006036513191071",
+            "witnesses": false,
+            "divisors": [
+              "1",
+              "100044006036513191071"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "E-022",
+      "title": "Lucas V_n order theorem and the 4n residue sieve",
+      "runtimeMs": 103076,
+      "hardware": "Intel(R) Core(TM) i5-8250U CPU @ 1.60GHz · win32 10.0.26200 · Node v22.20.0",
+      "notes": [
+        "The residue condition is necessary and cheap: fast doubling computes V_n mod 4n in O(log n) ring operations.",
+        "Survivors are candidates, not primes. MR was run only for n ≤ 5000.",
+        "The proof uses that a prime V_n has primitive rank 4n and that (D/V_n)=(−1/V_n)."
+      ],
+      "data": {
+        "theorem": "If V_n(t) is an odd prime p with p∤(t^2−4), then p ≡ (−1/p) (mod 4n), equivalently V_n mod 4n is 1 or 4n−1 (PL-P-020).",
+        "limit": 200000,
+        "exponentTheoremApplied": "only n prime or a power of 2",
+        "rows": [
+          {
+            "t": 3,
+            "candidates": 18001,
+            "residueSurvivors": 23,
+            "reduction": 0.0013,
+            "mrPrimesBelow5000": 4,
+            "survivorExamples": [
+              1,
+              2,
+              4,
+              8,
+              13,
+              16
+            ]
+          },
+          {
+            "t": 5,
+            "candidates": 18001,
+            "residueSurvivors": 19,
+            "reduction": 0.0011,
+            "mrPrimesBelow5000": 3,
+            "survivorExamples": [
+              1,
+              2,
+              4,
+              8,
+              13,
+              16
+            ]
+          },
+          {
+            "t": 7,
+            "candidates": 18001,
+            "residueSurvivors": 19,
+            "reduction": 0.0011,
+            "mrPrimesBelow5000": 3,
+            "survivorExamples": [
+              1,
+              2,
+              4,
+              8,
+              16,
+              29
+            ]
+          },
+          {
+            "t": 9,
+            "candidates": 18001,
+            "residueSurvivors": 20,
+            "reduction": 0.0011,
+            "mrPrimesBelow5000": 1,
+            "survivorExamples": [
+              1,
+              2,
+              4,
+              8,
+              16,
+              32
+            ]
+          },
+          {
+            "t": 11,
+            "candidates": 18001,
+            "residueSurvivors": 20,
+            "reduction": 0.0011,
+            "mrPrimesBelow5000": 2,
+            "survivorExamples": [
+              1,
+              2,
+              4,
+              8,
+              16,
+              32
+            ]
+          }
+        ],
+        "violations": []
+      }
+    }
+  ]
+}

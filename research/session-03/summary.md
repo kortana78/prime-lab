@@ -1,11 +1,11 @@
 # PRIME LAB · research session 03
 
-Generated: 2026-12-14T08:57:25.683Z
+Generated: 2026-12-14T09:58:32.349Z
 Hardware: Intel(R) Core(TM) i5-8250U CPU @ 1.60GHz · win32 10.0.26200 · Node v22.20.0
 
 ## E-016 · Combined N−1/N+1 certificate with an N^(2/3) threshold
 
-Runtime: 16674 ms
+Runtime: 13811 ms
 
 ```json
 {
@@ -319,5 +319,1062 @@ Runtime: 16674 ms
   "knownSubsetAllProven": true,
   "compositeTested": 270,
   "falseCertificates": 0
+}
+```
+
+## E-017 · Strong Lucas test: validation and Baillie-PSW evidence below 10^6
+
+Runtime: 2910 ms
+
+```json
+{
+  "selfCheckLucasUVAgaistIteration": true,
+  "primesTestedBelow1e5": "all passed",
+  "primeFalseNegatives": 0,
+  "firstPrimeFailures": [],
+  "lucasPseudoprimesBelow1e5": 12,
+  "firstLucasPseudoprimes": [
+    5459,
+    5777,
+    10877,
+    16109,
+    18971,
+    22499,
+    24569,
+    25199,
+    40309,
+    58519
+  ],
+  "strongBase2PseudoprimesBelow1e6": 34,
+  "strongBase2PseudoprimesPassingLucas": 0,
+  "bailliePSWPassersBelow1e6": 0,
+  "firstBpswSurvivors": [],
+  "carmichaelBelow1e5": 16,
+  "carmichaelPassingLucas": 0
+}
+```
+
+## E-018 · Discriminant divisor restrictions and self-character for centered palindromes
+
+Runtime: 226 ms
+
+```json
+{
+  "theorem": "For p an odd prime with p ∤ 2aΔ and p | P(a,b,k), Δ = b²−4a² is a nonzero square mod p, so (Δ/p)=1; hence p lies in explicit classes mod 4|Δ| (PL-P-017). Applying the character to P itself: (Δ/P)=−1 proves P composite.",
+  "classes": 90,
+  "selfCharacterBarren": 14,
+  "newBarrenBeyondSession02": 0,
+  "probablePrimeCharacterViolations": 0,
+  "smallPrimeFactorChecks": 756,
+  "smallPrimeFactorViolations": 0,
+  "negativeCharacterClasses": [
+    "11",
+    "14",
+    "17",
+    "30",
+    "33",
+    "39",
+    "70",
+    "71",
+    "74",
+    "77",
+    "90",
+    "93",
+    "96",
+    "99"
+  ],
+  "table": [
+    {
+      "class": "10",
+      "Delta": -4,
+      "modulus": 16,
+      "period": 1,
+      "minus1": 0,
+      "zero": 0,
+      "plus1": 4,
+      "allNonResidue": false,
+      "primeK": 1
+    },
+    {
+      "class": "11",
+      "Delta": -3,
+      "modulus": 12,
+      "period": 1,
+      "minus1": 0,
+      "zero": 2,
+      "plus1": 0,
+      "allNonResidue": true,
+      "primeK": null
+    },
+    {
+      "class": "13",
+      "Delta": 5,
+      "modulus": 20,
+      "period": 1,
+      "minus1": 0,
+      "zero": 0,
+      "plus1": 2,
+      "allNonResidue": false,
+      "primeK": 1
+    },
+    {
+      "class": "14",
+      "Delta": 12,
+      "modulus": 48,
+      "period": 1,
+      "minus1": 0,
+      "zero": 4,
+      "plus1": 0,
+      "allNonResidue": true,
+      "primeK": null
+    },
+    {
+      "class": "15",
+      "Delta": 21,
+      "modulus": 84,
+      "period": 6,
+      "minus1": 0,
+      "zero": 1,
+      "plus1": 6,
+      "allNonResidue": false,
+      "primeK": 1
+    },
+    {
+      "class": "16",
+      "Delta": 32,
+      "modulus": 128,
+      "period": 1,
+      "minus1": 0,
+      "zero": 0,
+      "plus1": 7,
+      "allNonResidue": false,
+      "primeK": 2
+    },
+    {
+      "class": "17",
+      "Delta": 45,
+      "modulus": 180,
+      "period": 1,
+      "minus1": 0,
+      "zero": 2,
+      "plus1": 0,
+      "allNonResidue": true,
+      "primeK": null
+    },
+    {
+      "class": "18",
+      "Delta": 60,
+      "modulus": 240,
+      "period": 1,
+      "minus1": 0,
+      "zero": 0,
+      "plus1": 4,
+      "allNonResidue": false,
+      "primeK": 1
+    },
+    {
+      "class": "19",
+      "Delta": 77,
+      "modulus": 308,
+      "period": 6,
+      "minus1": 0,
+      "zero": 4,
+      "plus1": 3,
+      "allNonResidue": false,
+      "primeK": 1
+    },
+    {
+      "class": "30",
+      "Delta": -36,
+      "modulus": 144,
+      "period": 1,
+      "minus1": 0,
+      "zero": 4,
+      "plus1": 0,
+      "allNonResidue": true,
+      "primeK": null
+    },
+    {
+      "class": "31",
+      "Delta": -35,
+      "modulus": 140,
+      "period": 6,
+      "minus1": 0,
+      "zero": 1,
+      "plus1": 6,
+      "allNonResidue": false,
+      "primeK": 1
+    },
+    {
+      "class": "32",
+      "Delta": -32,
+      "modulus": 128,
+      "period": 1,
+      "minus1": 0,
+      "zero": 0,
+      "plus1": 7,
+      "allNonResidue": false,
+      "primeK": 2
+    },
+    {
+      "class": "33",
+      "Delta": -27,
+      "modulus": 108,
+      "period": 3,
+      "minus1": 0,
+      "zero": 4,
+      "plus1": 0,
+      "allNonResidue": true,
+      "primeK": null
+    },
+    {
+      "class": "34",
+      "Delta": -20,
+      "modulus": 80,
+      "period": 1,
+      "minus1": 0,
+      "zero": 0,
+      "plus1": 4,
+      "allNonResidue": false,
+      "primeK": 2
+    },
+    {
+      "class": "35",
+      "Delta": -11,
+      "modulus": 44,
+      "period": 2,
+      "minus1": 0,
+      "zero": 1,
+      "plus1": 2,
+      "allNonResidue": false,
+      "primeK": 1
+    },
+    {
+      "class": "37",
+      "Delta": 13,
+      "modulus": 52,
+      "period": 6,
+      "minus1": 0,
+      "zero": 1,
+      "plus1": 6,
+      "allNonResidue": false,
+      "primeK": 1
+    },
+    {
+      "class": "38",
+      "Delta": 28,
+      "modulus": 112,
+      "period": 6,
+      "minus1": 0,
+      "zero": 1,
+      "plus1": 8,
+      "allNonResidue": false,
+      "primeK": 1
+    },
+    {
+      "class": "39",
+      "Delta": 45,
+      "modulus": 180,
+      "period": 1,
+      "minus1": 0,
+      "zero": 2,
+      "plus1": 0,
+      "allNonResidue": true,
+      "primeK": null
+    },
+    {
+      "class": "70",
+      "Delta": -196,
+      "modulus": 784,
+      "period": 42,
+      "minus1": 0,
+      "zero": 45,
+      "plus1": 0,
+      "allNonResidue": true,
+      "primeK": null
+    },
+    {
+      "class": "71",
+      "Delta": -195,
+      "modulus": 780,
+      "period": 6,
+      "minus1": 0,
+      "zero": 7,
+      "plus1": 0,
+      "allNonResidue": true,
+      "primeK": null
+    },
+    {
+      "class": "72",
+      "Delta": -192,
+      "modulus": 768,
+      "period": 1,
+      "minus1": 0,
+      "zero": 0,
+      "plus1": 8,
+      "allNonResidue": false,
+      "primeK": 1
+    },
+    {
+      "class": "73",
+      "Delta": -187,
+      "modulus": 748,
+      "period": 16,
+      "minus1": 0,
+      "zero": 10,
+      "plus1": 7,
+      "allNonResidue": false,
+      "primeK": 10
+    },
+    {
+      "class": "74",
+      "Delta": -180,
+      "modulus": 720,
+      "period": 1,
+      "minus1": 0,
+      "zero": 4,
+      "plus1": 0,
+      "allNonResidue": true,
+      "primeK": null
+    },
+    {
+      "class": "75",
+      "Delta": -171,
+      "modulus": 684,
+      "period": 18,
+      "minus1": 0,
+      "zero": 1,
+      "plus1": 18,
+      "allNonResidue": false,
+      "primeK": 1
+    },
+    {
+      "class": "76",
+      "Delta": -160,
+      "modulus": 640,
+      "period": 1,
+      "minus1": 0,
+      "zero": 0,
+      "plus1": 7,
+      "allNonResidue": false,
+      "primeK": 2
+    },
+    {
+      "class": "77",
+      "Delta": -147,
+      "modulus": 588,
+      "period": 42,
+      "minus1": 0,
+      "zero": 43,
+      "plus1": 0,
+      "allNonResidue": true,
+      "primeK": null
+    },
+    {
+      "class": "78",
+      "Delta": -132,
+      "modulus": 528,
+      "period": 2,
+      "minus1": 0,
+      "zero": 2,
+      "plus1": 3,
+      "allNonResidue": false,
+      "primeK": 1
+    },
+    {
+      "class": "79",
+      "Delta": -115,
+      "modulus": 460,
+      "period": 22,
+      "minus1": 0,
+      "zero": 1,
+      "plus1": 22,
+      "allNonResidue": false,
+      "primeK": 1
+    },
+    {
+      "class": "90",
+      "Delta": -324,
+      "modulus": 1296,
+      "period": 9,
+      "minus1": 0,
+      "zero": 12,
+      "plus1": 0,
+      "allNonResidue": true,
+      "primeK": null
+    },
+    {
+      "class": "91",
+      "Delta": -323,
+      "modulus": 1292,
+      "period": 144,
+      "minus1": 0,
+      "zero": 16,
+      "plus1": 129,
+      "allNonResidue": false,
+      "primeK": 1
+    },
+    {
+      "class": "92",
+      "Delta": -320,
+      "modulus": 1280,
+      "period": 1,
+      "minus1": 0,
+      "zero": 0,
+      "plus1": 8,
+      "allNonResidue": false,
+      "primeK": 1
+    },
+    {
+      "class": "93",
+      "Delta": -315,
+      "modulus": 1260,
+      "period": 6,
+      "minus1": 0,
+      "zero": 7,
+      "plus1": 0,
+      "allNonResidue": true,
+      "primeK": null
+    },
+    {
+      "class": "94",
+      "Delta": -308,
+      "modulus": 1232,
+      "period": 6,
+      "minus1": 0,
+      "zero": 6,
+      "plus1": 3,
+      "allNonResidue": false,
+      "primeK": null
+    },
+    {
+      "class": "95",
+      "Delta": -299,
+      "modulus": 1196,
+      "period": 66,
+      "minus1": 0,
+      "zero": 14,
+      "plus1": 53,
+      "allNonResidue": false,
+      "primeK": 4
+    },
+    {
+      "class": "96",
+      "Delta": -288,
+      "modulus": 1152,
+      "period": 1,
+      "minus1": 0,
+      "zero": 7,
+      "plus1": 0,
+      "allNonResidue": true,
+      "primeK": null
+    },
+    {
+      "class": "97",
+      "Delta": -275,
+      "modulus": 1100,
+      "period": 2,
+      "minus1": 0,
+      "zero": 2,
+      "plus1": 1,
+      "allNonResidue": false,
+      "primeK": 2
+    },
+    {
+      "class": "98",
+      "Delta": -260,
+      "modulus": 1040,
+      "period": 6,
+      "minus1": 0,
+      "zero": 1,
+      "plus1": 8,
+      "allNonResidue": false,
+      "primeK": 10
+    },
+    {
+      "class": "99",
+      "Delta": -243,
+      "modulus": 972,
+      "period": 27,
+      "minus1": 0,
+      "zero": 28,
+      "plus1": 0,
+      "allNonResidue": true,
+      "primeK": null
+    }
+  ]
+}
+```
+
+## E-019 · Cunningham chains: structure, admissibility and recursive certificates
+
+Runtime: 78 ms
+
+```json
+{
+  "limit": 1000000,
+  "safePrimeCount": 4322,
+  "safePrimeResidueViolations": 0,
+  "theorem": "If p>3 and 2p+1 are both prime, then p ≡ 5 (mod 6).",
+  "lengthCounts": {
+    "2": 3486,
+    "3": 359,
+    "4": 33,
+    "5": 3,
+    "6": 1
+  },
+  "exampleChains": [
+    {
+      "start": 3,
+      "length": 2,
+      "terms": [
+        3,
+        7
+      ]
+    },
+    {
+      "start": 29,
+      "length": 2,
+      "terms": [
+        29,
+        59
+      ]
+    },
+    {
+      "start": 41,
+      "length": 3,
+      "terms": [
+        41,
+        83,
+        167
+      ]
+    },
+    {
+      "start": 53,
+      "length": 2,
+      "terms": [
+        53,
+        107
+      ]
+    },
+    {
+      "start": 89,
+      "length": 6,
+      "terms": [
+        89,
+        179,
+        359,
+        719,
+        1439,
+        2879
+      ]
+    },
+    {
+      "start": 113,
+      "length": 2,
+      "terms": [
+        113,
+        227
+      ]
+    },
+    {
+      "start": 131,
+      "length": 2,
+      "terms": [
+        131,
+        263
+      ]
+    },
+    {
+      "start": 173,
+      "length": 2,
+      "terms": [
+        173,
+        347
+      ]
+    }
+  ],
+  "admissibility": {
+    "2": {
+      "fraction": 0.0989010989010989,
+      "perQ": {
+        "3": {
+          "allowed": 1,
+          "q": 3,
+          "fraction": 0.3333333333333333
+        },
+        "5": {
+          "allowed": 3,
+          "q": 5,
+          "fraction": 0.6
+        },
+        "7": {
+          "allowed": 5,
+          "q": 7,
+          "fraction": 0.7142857142857143
+        },
+        "11": {
+          "allowed": 9,
+          "q": 11,
+          "fraction": 0.8181818181818182
+        },
+        "13": {
+          "allowed": 11,
+          "q": 13,
+          "fraction": 0.8461538461538461
+        }
+      }
+    },
+    "3": {
+      "fraction": 0.042624042624042624,
+      "perQ": {
+        "3": {
+          "allowed": 1,
+          "q": 3,
+          "fraction": 0.3333333333333333
+        },
+        "5": {
+          "allowed": 2,
+          "q": 5,
+          "fraction": 0.4
+        },
+        "7": {
+          "allowed": 4,
+          "q": 7,
+          "fraction": 0.5714285714285714
+        },
+        "11": {
+          "allowed": 8,
+          "q": 11,
+          "fraction": 0.7272727272727273
+        },
+        "13": {
+          "allowed": 10,
+          "q": 13,
+          "fraction": 0.7692307692307693
+        }
+      }
+    },
+    "4": {
+      "fraction": 0.01678321678321678,
+      "perQ": {
+        "3": {
+          "allowed": 1,
+          "q": 3,
+          "fraction": 0.3333333333333333
+        },
+        "5": {
+          "allowed": 1,
+          "q": 5,
+          "fraction": 0.2
+        },
+        "7": {
+          "allowed": 4,
+          "q": 7,
+          "fraction": 0.5714285714285714
+        },
+        "11": {
+          "allowed": 7,
+          "q": 11,
+          "fraction": 0.6363636363636364
+        },
+        "13": {
+          "allowed": 9,
+          "q": 13,
+          "fraction": 0.6923076923076923
+        }
+      }
+    },
+    "5": {
+      "fraction": 0.012787212787212785,
+      "perQ": {
+        "3": {
+          "allowed": 1,
+          "q": 3,
+          "fraction": 0.3333333333333333
+        },
+        "5": {
+          "allowed": 1,
+          "q": 5,
+          "fraction": 0.2
+        },
+        "7": {
+          "allowed": 4,
+          "q": 7,
+          "fraction": 0.5714285714285714
+        },
+        "11": {
+          "allowed": 6,
+          "q": 11,
+          "fraction": 0.5454545454545454
+        },
+        "13": {
+          "allowed": 8,
+          "q": 13,
+          "fraction": 0.6153846153846154
+        }
+      }
+    }
+  },
+  "longestChain": {
+    "start": 89,
+    "length": 6,
+    "terms": [
+      89,
+      179,
+      359,
+      719,
+      1439,
+      2879
+    ]
+  },
+  "recursiveCertificate": [
+    {
+      "N": 89,
+      "bits": 7,
+      "proven": true,
+      "pocklington": true,
+      "witness": "3",
+      "modmuls": 38
+    },
+    {
+      "N": 179,
+      "bits": 8,
+      "proven": true,
+      "pocklington": true,
+      "witness": "2",
+      "modmuls": 23
+    },
+    {
+      "N": 359,
+      "bits": 9,
+      "proven": true,
+      "pocklington": true,
+      "witness": "7",
+      "modmuls": 152
+    },
+    {
+      "N": 719,
+      "bits": 10,
+      "proven": true,
+      "pocklington": true,
+      "witness": "11",
+      "modmuls": 292
+    },
+    {
+      "N": 1439,
+      "bits": 11,
+      "proven": true,
+      "pocklington": true,
+      "witness": "7",
+      "modmuls": 200
+    },
+    {
+      "N": 2879,
+      "bits": 12,
+      "proven": true,
+      "pocklington": true,
+      "witness": "7",
+      "modmuls": 224
+    }
+  ],
+  "recursiveAllProven": true
+}
+```
+
+## E-020 · Lucas V_n families: exponent theorem and the Lucas-Lehmer identity
+
+Runtime: 81 ms
+
+```json
+{
+  "definition": "V_0=2, V_1=t, V_n=t V_{n-1}-V_{n-2}",
+  "theorem": "If V_n is prime and n>1, then n is prime or a power of 2 (PL-P-018).",
+  "families": [
+    {
+      "t": "3",
+      "primeIndices": [
+        "0",
+        "1",
+        "2",
+        "4",
+        "8"
+      ]
+    },
+    {
+      "t": "5",
+      "primeIndices": [
+        "0",
+        "1",
+        "2",
+        "16"
+      ]
+    },
+    {
+      "t": "7",
+      "primeIndices": [
+        "0",
+        "1",
+        "2",
+        "4"
+      ]
+    },
+    {
+      "t": "9",
+      "primeIndices": [
+        "0",
+        "2"
+      ]
+    },
+    {
+      "t": "11",
+      "primeIndices": [
+        "0",
+        "1",
+        "4"
+      ]
+    }
+  ],
+  "exponentViolations": [],
+  "lucasLehmerIdentity": [
+    {
+      "m": 0,
+      "V": "4",
+      "s": "4",
+      "equal": true
+    },
+    {
+      "m": 1,
+      "V": "14",
+      "s": "14",
+      "equal": true
+    },
+    {
+      "m": 2,
+      "V": "194",
+      "s": "194",
+      "equal": true
+    },
+    {
+      "m": 3,
+      "V": "37634",
+      "s": "37634",
+      "equal": true
+    },
+    {
+      "m": 4,
+      "V": "1416317954",
+      "s": "1416317954",
+      "equal": true
+    },
+    {
+      "m": 5,
+      "V": "2005956546822746114",
+      "s": "2005956546822746114",
+      "equal": true
+    },
+    {
+      "m": 6,
+      "V": "4023861667741036022825635656102100994",
+      "s": "4023861667741036022825635656102100994",
+      "equal": true
+    }
+  ],
+  "llAllEqual": true
+}
+```
+
+## E-021 · Divisors in residue classes: an N^(1/3) primality criterion (exact prototype)
+
+Runtime: 707 ms
+
+```json
+{
+  "theorem": "If every prime divisor of N lies in one of two coprime classes mod M and M > N^(1/3), then all divisors in those classes determine N's primality (PL-P-019).",
+  "implementation": "Exact enumeration of the two classes up to sqrt(N), O(sqrt(N)/M) iterations, not Lenstra's polynomial algorithm. Lenstra's 1984 paper was located but is a scanned image without a text layer in this environment.",
+  "bruteForceChecked": 55,
+  "bruteForceMismatches": 0,
+  "parameterPair": {
+    "Fminus": "100003",
+    "Fplus": "100019",
+    "M": "10002200057"
+  },
+  "primeCases": [
+    {
+      "regime": "M > N^(2/3)",
+      "t": "16",
+      "N": "166286588449",
+      "bits": 38,
+      "Fminus": "100003",
+      "Q": "100019",
+      "Mbits": 34,
+      "passesN13": true,
+      "passesN23": true,
+      "witnesses": true,
+      "rMinus": "6251387537",
+      "divisors": [
+        "1",
+        "166286588449"
+      ],
+      "decision": "prime"
+    },
+    {
+      "regime": "N^(1/2) < M < N^(2/3)",
+      "t": "100062",
+      "N": "1000846393491071",
+      "bits": 50,
+      "Fminus": "100003",
+      "Q": "100019",
+      "Mbits": 34,
+      "passesN13": true,
+      "passesN23": false,
+      "witnesses": true,
+      "rMinus": "6251387537",
+      "divisors": [
+        "1",
+        "1000846393491071"
+      ],
+      "decision": "prime"
+    },
+    {
+      "regime": "N^(1/3) < M < N^(1/2)",
+      "t": "10002200076",
+      "N": "100044006176543991869",
+      "bits": 67,
+      "Fminus": "100003",
+      "Q": "100019",
+      "Mbits": 34,
+      "passesN13": true,
+      "passesN23": false,
+      "witnesses": true,
+      "rMinus": "6251387537",
+      "divisors": [
+        "1",
+        "100044006176543991869"
+      ],
+      "decision": "prime"
+    }
+  ],
+  "allPrimeDecisionsCorrect": true,
+  "primeCasesWithoutOldN23Criterion": 2,
+  "compositeTested": 8,
+  "compositesWithBothWitnesses": 0,
+  "compositeDetected": 0,
+  "compositeSamples": [
+    {
+      "N": "100044005996504390843",
+      "witnesses": false,
+      "divisors": [
+        "1",
+        "100044005996504390843"
+      ]
+    },
+    {
+      "N": "100044006016508790957",
+      "witnesses": false,
+      "divisors": [
+        "1",
+        "100044006016508790957"
+      ]
+    },
+    {
+      "N": "100044006036513191071",
+      "witnesses": false,
+      "divisors": [
+        "1",
+        "100044006036513191071"
+      ]
+    }
+  ]
+}
+```
+
+## E-022 · Lucas V_n order theorem and the 4n residue sieve
+
+Runtime: 103076 ms
+
+```json
+{
+  "theorem": "If V_n(t) is an odd prime p with p∤(t^2−4), then p ≡ (−1/p) (mod 4n), equivalently V_n mod 4n is 1 or 4n−1 (PL-P-020).",
+  "limit": 200000,
+  "exponentTheoremApplied": "only n prime or a power of 2",
+  "rows": [
+    {
+      "t": 3,
+      "candidates": 18001,
+      "residueSurvivors": 23,
+      "reduction": 0.0013,
+      "mrPrimesBelow5000": 4,
+      "survivorExamples": [
+        1,
+        2,
+        4,
+        8,
+        13,
+        16
+      ]
+    },
+    {
+      "t": 5,
+      "candidates": 18001,
+      "residueSurvivors": 19,
+      "reduction": 0.0011,
+      "mrPrimesBelow5000": 3,
+      "survivorExamples": [
+        1,
+        2,
+        4,
+        8,
+        13,
+        16
+      ]
+    },
+    {
+      "t": 7,
+      "candidates": 18001,
+      "residueSurvivors": 19,
+      "reduction": 0.0011,
+      "mrPrimesBelow5000": 3,
+      "survivorExamples": [
+        1,
+        2,
+        4,
+        8,
+        16,
+        29
+      ]
+    },
+    {
+      "t": 9,
+      "candidates": 18001,
+      "residueSurvivors": 20,
+      "reduction": 0.0011,
+      "mrPrimesBelow5000": 1,
+      "survivorExamples": [
+        1,
+        2,
+        4,
+        8,
+        16,
+        32
+      ]
+    },
+    {
+      "t": 11,
+      "candidates": 18001,
+      "residueSurvivors": 20,
+      "reduction": 0.0011,
+      "mrPrimesBelow5000": 2,
+      "survivorExamples": [
+        1,
+        2,
+        4,
+        8,
+        16,
+        32
+      ]
+    }
+  ],
+  "violations": []
 }
 ```

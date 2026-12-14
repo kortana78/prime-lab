@@ -911,6 +911,261 @@ if (enabled("E-020")) {
   );
 }
 
+// ---------------------------------------------------------------- E-021
+if (enabled("E-021")) {
+  const t = clock();
+
+  // Exact prototype: enumerate the multiples of the classes up to sqrt(N).
+  // In the applicable regime M > N^(1/3), this is at most ~2*sqrt(N)/M < 2*M^(1/2)
+  // iterations. It is NOT Lenstra's polynomial-time algorithm.
+  function drcDivisors(N, rPlus, rMinus, s) {
+    const found = new Set([1n, N]);
+    const lim = isqrt(N);
+    for (const r of new Set([rPlus, rMinus])) {
+      let d = r === 0n ? s : r;
+      if (d === 1n) d += s;
+      for (; d <= lim; d += s) {
+        if (N % d === 0n) {
+          found.add(d);
+          found.add(N / d);
+        }
+      }
+    }
+    return [...found].sort((x, y) => (x < y ? -1 : 1));
+  }
+
+  // Correctness against brute force on small N.
+  let mismatches = 0;
+  let checked = 0;
+  for (let i = 0; i < 120; i++) {
+    const N = 101n + BigInt((i * 7919) % 90000);
+    const s = BigInt(11 + ((i * 37) % 90));
+    const r = BigInt(1 + ((i * 13) % Number(s - 1n)));
+    if (gcd(r, s) !== 1n) continue;
+    if (gcd(N, s) !== 1n) continue;
+    const r2 = mod(N * modInverse(r, s), s);
+    const got = drcDivisors(N, r, r2, s).filter((d) => d > 1n && d < N).map(String).join(",");
+    const want = [];
+    for (let d = 2n; d < N; d++) if (N % d === 0n && (d % s === r || d % s === r2)) want.push(d.toString());
+    checked++;
+    if (got !== want.join(",")) mismatches++;
+  }
+
+  function classData(N, limit = 1_000_000, known = null) {
+    let Fm;
+    let Q;
+    let q;
+    let qsMinus;
+    if (known) {
+      Fm = known.Fm;
+      Q = known.Q;
+      q = Q;
+      qsMinus = [known.Fm];
+    } else {
+      const minus = partialFactor(N - 1n, limit);
+      const plus = partialFactor(N + 1n, limit);
+      Fm = minus.value;
+      qsMinus = [...minus.factors.keys()];
+      Q = 1n;
+      q = null;
+      for (const [p, e] of plus.factors) {
+        if (p === 2n) continue;
+        const cand = p ** BigInt(e);
+        if (cand > Q) {
+          Q = cand;
+          q = p;
+        }
+      }
+    }
+    if (Q <= 1n) return { N: N.toString(), applicable: false };
+    const M = Fm * Q;
+    const rMinus = mod(1n + Fm * mod(-2n * modInverse(Fm % Q, Q), Q), M);
+    const g = findNWitness(N, qsMinus);
+    const h = findPhiWitness(N, Q, [q]);
+    const passes = M * M * M > N;
+    const passesN23 = M * M * M >= N * N;
+    let divisors = null;
+    let decision = null;
+    if (passes) {
+      const ds = drcDivisors(N, 1n, rMinus, M);
+      divisors = ds.map(String);
+      decision = ds.length === 2 && ds[0] === 1n && ds[1] === N ? "prime" : "composite";
+    }
+    return {
+      N: N.toString(),
+      bits: N.toString(2).length,
+      Fminus: Fm.toString(),
+      Q: Q.toString(),
+      Mbits: M.toString(2).length,
+      passesN13: passes,
+      passesN23,
+      witnesses: g.success && h.success,
+      rMinus: rMinus.toString(),
+      divisors,
+      decision,
+    };
+  }
+
+  const Fm = 100003n;
+  const Fp = 100019n;
+  const M = Fm * Fp;
+  const t0 = mod(-2n * modInverse(Fm % Fp, Fp), Fp);
+  const N0 = 1n + Fm * t0;
+  const regimes = [
+    { name: "M > N^(2/3)", lo: 1n, hi: isqrt(M) - 1n },
+    { name: "N^(1/2) < M < N^(2/3)", lo: isqrt(M) + 1n, hi: M - 1n },
+    { name: "N^(1/3) < M < N^(1/2)", lo: M + 1n, hi: M * M },
+  ];
+  const primeCases = [];
+  for (const reg of regimes) {
+    let found = null;
+    for (let tt = reg.lo; tt <= reg.hi && tt < reg.lo + 500000n; tt++) {
+      const N = N0 + tt * M;
+      if (N % 2n === 0n) continue;
+      if (millerRabin(N)) {
+        found = { regime: reg.name, t: tt.toString(), ...classData(N, 1_000_000, { Fm, Q: Fp }) };
+        break;
+      }
+    }
+    primeCases.push(found);
+  }
+
+  // Composites: the residue-class search must return a proper divisor.
+  let compositeTested = 0;
+  let compositeDetected = 0;
+  let compositesWithBothWitnesses = 0;
+  const compositeSamples = [];
+  for (let tt = M + 1n; tt < M + 500n && compositeTested < 8; tt++) {
+    const N = N0 + tt * M;
+    if (N % 2n === 0n || millerRabin(N)) continue;
+    const c = classData(N, 1_000_000, { Fm, Q: Fp });
+    if (!c.passesN13) continue;
+    compositeTested++;
+    if (c.witnesses) compositesWithBothWitnesses++;
+    const proper = c.divisors?.some((d) => d !== "1" && d !== N.toString());
+    if (proper) compositeDetected++;
+    if (compositeSamples.length < 3) compositeSamples.push({ N: c.N, witnesses: c.witnesses, divisors: c.divisors });
+  }
+
+  record(
+    "E-021",
+    "Divisors in residue classes: an N^(1/3) primality criterion (exact prototype)",
+    t,
+    {
+      theorem:
+        "If every prime divisor of N lies in one of two coprime classes mod M and M > N^(1/3), then all divisors in those classes determine N's primality (PL-P-019).",
+      implementation:
+        "Exact enumeration of the two classes up to sqrt(N), O(sqrt(N)/M) iterations, not Lenstra's polynomial algorithm. Lenstra's 1984 paper was located but is a scanned image without a text layer in this environment.",
+      bruteForceChecked: checked,
+      bruteForceMismatches: mismatches,
+      parameterPair: { Fminus: Fm.toString(), Fplus: Fp.toString(), M: M.toString() },
+      primeCases,
+      allPrimeDecisionsCorrect: primeCases.every((x) => x && x.decision === "prime" && x.witnesses),
+      primeCasesWithoutOldN23Criterion: primeCases.filter((x) => x && !x.passesN23).length,
+      compositeTested,
+      compositesWithBothWitnesses,
+      compositeDetected,
+      compositeSamples,
+    },
+    [
+      "The criterion is conditional on the divisor-in-residue-classes task being solvable in the stated class; Lenstra (1984) proves it polynomial for s > N^(1/3).",
+      "This is likely a known application; no novelty is claimed without a readable copy of the literature.",
+      "The prototype is exact and fast in the applicable regime because N < M^3 there.",
+      "Composites without both witnesses are already decided by the witness failure; the divisor search is not needed for them.",
+    ],
+  );
+}
+
+// ---------------------------------------------------------------- E-022
+if (enabled("E-022")) {
+  const t = clock();
+  const LIMIT = 200_000;
+  const sieveLimit = LIMIT;
+  const isPrimeIdx = new Uint8Array(sieveLimit + 1);
+  for (const p of sieve(sieveLimit)) isPrimeIdx[p] = 1;
+  const isPow2 = (n) => (n & (n - 1)) === 0;
+
+  const Vmod = (n, tv, m) => {
+    let a = 2 % m;
+    let b = tv % m;
+    for (const bit of n.toString(2)) {
+      const v2k = (((a * a - 2) % m) + m) % m;
+      const v2k1 = (((a * b - tv) % m) + m) % m;
+      if (bit === "1") {
+        a = v2k1;
+        b = (((v2k1 * v2k1 - 2) % m) + m) % m;
+      } else {
+        a = v2k;
+        b = v2k1;
+      }
+    }
+    return a;
+  };
+
+  // exact V_n by doubling, for MR validation
+  const Vexact = (n, tv) => {
+    let a = 2n;
+    let b = BigInt(tv);
+    for (const bit of n.toString(2)) {
+      const v2k = a * a - 2n;
+      const v2k1 = a * b - BigInt(tv);
+      if (bit === "1") {
+        a = v2k1;
+        b = v2k1 * v2k1 - 2n;
+      } else {
+        a = v2k;
+        b = v2k1;
+      }
+    }
+    return a;
+  };
+
+  const rows = [];
+  const violations = [];
+  for (const tv of [3, 5, 7, 9, 11]) {
+    let candidates = 0;
+    let survivors = 0;
+    let mrPrimes = 0;
+    const survivorExamples = [];
+    for (let n = 1; n <= LIMIT; n++) {
+      if (!isPrimeIdx[n] && !isPow2(n)) continue; // exponent theorem
+      candidates++;
+      const r = Vmod(n, tv, 4 * n);
+      const pass = r === 1 || r === 4 * n - 1;
+      if (!pass) continue;
+      survivors++;
+      if (survivorExamples.length < 6) survivorExamples.push(n);
+      if (n <= 5000) {
+        const v = Vexact(n, tv);
+        if (v > 1n && millerRabin(v)) {
+          mrPrimes++;
+          if (!pass) violations.push({ t: tv, n });
+        }
+      }
+    }
+    rows.push({ t: tv, candidates, residueSurvivors: survivors, reduction: +(survivors / candidates).toFixed(4), mrPrimesBelow5000: mrPrimes, survivorExamples });
+  }
+
+  record(
+    "E-022",
+    "Lucas V_n order theorem and the 4n residue sieve",
+    t,
+    {
+      theorem:
+        "If V_n(t) is an odd prime p with p∤(t^2−4), then p ≡ (−1/p) (mod 4n), equivalently V_n mod 4n is 1 or 4n−1 (PL-P-020).",
+      limit: LIMIT,
+      exponentTheoremApplied: "only n prime or a power of 2",
+      rows,
+      violations,
+    },
+    [
+      "The residue condition is necessary and cheap: fast doubling computes V_n mod 4n in O(log n) ring operations.",
+      "Survivors are candidates, not primes. MR was run only for n ≤ 5000.",
+      "The proof uses that a prime V_n has primitive rank 4n and that (D/V_n)=(−1/V_n).",
+    ],
+  );
+}
+
 // ---------------------------------------------------------------- output
 const summary = [
   "# PRIME LAB · research session 03",

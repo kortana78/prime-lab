@@ -307,7 +307,7 @@ export const proofs: Proof[] = [
     theorem:
       "Under the hypotheses, every prime divisor p of N satisfies p > √N, so N is prime.",
     proof:
-      "Let $p \\mid N$ be prime and reduce modulo $p$. Since $a^{N-1} \\equiv 1$ and $a^{(N-1)/q} \\not\\equiv 1 \\pmod p$ for every $q \\mid F^-$ (the gcd condition says $a^{(N-1)/q}-1$ is a unit), the lemma gives $F^- \\mid \\operatorname{ord}_p(a) \\mid p-1$. For $h$, let $G_p$ be the group of norm-one units in $R_p = \\mathbb{F}_p[t]/(t^2-Dt+1)$. If $t^2-Dt+1$ splits with distinct roots, $G_p \\cong \\mathbb{F}_p^\\times$ has order $p-1$; if it is irreducible, $G_p$ is the norm-one subgroup of $\\mathbb{F}_{p^2}^\\times$ of order $p+1$; if the discriminant vanishes, $G_p$ has order $p$. In every case $|G_p| \\in \\{p-1,p,p+1\\}$. The lemma gives $F^+ \\mid \\operatorname{ord}_p(h) \\mid |G_p|$. Since $F^+ \\mid N+1$, we have $\\gcd(F^+,N)=1$, so $p \\nmid F^+$ and therefore $F^+ \\mid p^2-1$. Also $F^- \\mid p-1 \\mid p^2-1$. Hence $L = \\operatorname{lcm}(F^-,F^+) \\mid p^2-1$, so $p^2-1 \\ge L > N$, giving $p > \\sqrt N$. Every prime divisor of $N$ exceeds $\\sqrt N$, so $N$ has exactly one prime divisor and is prime.",
+      "Let $p \\mid N$ be prime and reduce modulo $p$. Since $a^{N-1} \\equiv 1$ and $a^{(N-1)/q} \\not\\equiv 1 \\pmod p$ for every $q \\mid F^-$ (the gcd condition says $a^{(N-1)/q}-1$ is a unit), the lemma gives $F^- \\mid \\operatorname{ord}_p(a) \\mid p-1$. For $h$, let $G_p$ be the group of norm-one units in $R_p = \\mathbb{F}_p[t]/(t^2-Dt+1)$. If $t^2-Dt+1$ splits with distinct roots, $G_p \\cong \\mathbb{F}_p^\\times$ has order $p-1$; if it is irreducible, $G_p$ is the norm-one subgroup of $\\mathbb{F}_{p^2}^\\times$ of order $p+1$; if the discriminant vanishes, $G_p$ has order $2p$. In every case $|G_p| \\in \\{p-1,2p,p+1\\}$. The lemma gives $F^+ \\mid \\operatorname{ord}_p(h) \\mid |G_p|$. Since $F^+ \\mid N+1$, we have $\\gcd(F^+,N)=1$, so $p \\nmid F^+$ and therefore $F^+ \\mid p^2-1$. Also $F^- \\mid p-1 \\mid p^2-1$. Hence $L = \\operatorname{lcm}(F^-,F^+) \\mid p^2-1$, so $p^2-1 \\ge L > N$, giving $p > \\sqrt N$. Every prime divisor of $N$ exceeds $\\sqrt N$, so $N$ has exactly one prime divisor and is prime.",
     verification:
       "E-013: 15/15 structured primes certified; 0 false certificates among 40 composites; 128-bit random primes with partial trial division all had L/N < 0.001.",
     references: [
@@ -424,7 +424,7 @@ export const proofs: Proof[] = [
     theorem:
       "Under the hypotheses, every prime divisor p of N is greater than √N, so N is prime.",
     proof:
-      "Let $p$ be a prime divisor of $N$. The two witnesses give $F^- \\mid p-1$ and $Q \\mid \\operatorname{ord}_p(h)$. The norm-one unit group $G_p$ of $R_p$ has order $p-1$, $p$ or $p+1$ (split, ramified or inert), so $Q \\mid p(p-1)(p+1)$. Since $Q \\mid N+1$, $\\gcd(Q,N)=1$, hence $\\gcd(Q,p)=1$ and $Q \\mid p^2-1$. By the second lemma $p \\equiv \\pm 1 \\pmod Q$.\n\nIf $N = p^e$ is a prime power: $p^e \\equiv -1 \\pmod Q$. If $p \\equiv 1$ then $p^e \\equiv 1$, contradiction; so $p \\equiv -1$ and $e$ is odd. If $e \\ge 3$, then $M := F^-Q \\le (p-1)(p+1) = p^2-1 < p^2 \\le p^{2e/3} = N^{2/3}$, contradiction. If $e=2$, then $p^2 \\equiv 1$ but $N = p^2 \\equiv -1 \\pmod Q$, so $Q \\mid 2$, impossible.\n\nOtherwise $N$ is composite with at least two distinct prime factors. Choose a prime $r \\mid N$ with $r \\equiv -1 \\pmod Q$; one exists because the product of the residues of all prime factors, with multiplicity, is $N \\equiv -1$, and each residue is $\\pm1$. Let $s = N/r > 1$. Then $s \\equiv 1 \\pmod Q$ and $s \\equiv 1 \\pmod{F^-}$, hence $s \\equiv 1 \\pmod M$ and $s \\ge M+1$. Therefore $r \\le N/s < N/M$. Also $F^- \\le r-1$ and $Q \\le r+1$, so $M \\le (r-1)(r+1) = r^2-1 < r^2 < (N/M)^2$. Hence $M^3 < N^2$, i.e. $M < N^{2/3}$, contradiction.",
+      "Let $p$ be a prime divisor of $N$. The two witnesses give $F^- \\mid p-1$ and $Q \\mid \\operatorname{ord}_p(h)$. The norm-one unit group $G_p$ of $R_p$ has order $p-1$ (split), $2p$ (ramified), or $p+1$ (inert), so $Q \\mid 2p(p-1)(p+1)$; as $Q$ is odd, $Q \\mid p(p-1)(p+1)$. Since $Q \\mid N+1$, $\\gcd(Q,N)=1$, hence $\\gcd(Q,p)=1$ and $Q \\mid p^2-1$. By the second lemma $p \\equiv \\pm 1 \\pmod Q$.\n\nIf $N = p^e$ is a prime power: $p^e \\equiv -1 \\pmod Q$. If $p \\equiv 1$ then $p^e \\equiv 1$, contradiction; so $p \\equiv -1$ and $e$ is odd. If $e \\ge 3$, then $M := F^-Q \\le (p-1)(p+1) = p^2-1 < p^2 \\le p^{2e/3} = N^{2/3}$, contradiction. If $e=2$, then $p^2 \\equiv 1$ but $N = p^2 \\equiv -1 \\pmod Q$, so $Q \\mid 2$, impossible.\n\nOtherwise $N$ is composite with at least two distinct prime factors. Choose a prime $r \\mid N$ with $r \\equiv -1 \\pmod Q$; one exists because the product of the residues of all prime factors, with multiplicity, is $N \\equiv -1$, and each residue is $\\pm1$. Let $s = N/r > 1$. Then $s \\equiv 1 \\pmod Q$ and $s \\equiv 1 \\pmod{F^-}$, hence $s \\equiv 1 \\pmod M$ and $s \\ge M+1$. Therefore $r \\le N/s < N/M$. Also $F^- \\le r-1$ and $Q \\le r+1$, so $M \\le (r-1)(r+1) = r^2-1 < r^2 < (N/M)^2$. Hence $M^3 < N^2$, i.e. $M < N^{2/3}$, contradiction.",
     verification:
       "E-016: five synthetic CRT numbers with M ≥ N^(2/3) but M < N were all proven by this criterion and failed the old M > N test; 270 composites produced zero false certificates; structured N = 3·2^n+1 up to 2210 bits were certified.",
     references: [
@@ -497,6 +497,79 @@ export const proofs: Proof[] = [
     gaps:
       "The converse is false: many prime or power-of-two indices give composite V_n. The theorem says nothing about infinitude of prime terms.",
     origin: "established",
+  },
+  {
+    id: "PL-P-019",
+    title: "Primality from divisors in two residue classes at N^(1/3)",
+    area: "Certificates",
+    programme: "A",
+    status: "Proven",
+    statement:
+      "Let N be odd, F⁻ | N−1, Q = q^e | N+1 an odd prime power, gcd(F⁻,Q)=1, with the order witnesses of PL-P-016. Put M = F⁻Q, r₊ = 1 mod M, and r₋ the unique class with r₋ ≡ 1 (mod F⁻), r₋ ≡ −1 (mod Q). If M > N^(1/3), then N is prime, assuming Lenstra's theorem that all divisors of N in a class r mod s with gcd(r,s)=1 and s > N^(1/3) can be found in polynomial time.",
+    definitions: [
+      { term: "DRC", meaning: "Divisors in residue classes: given N, r, s, output every divisor d of N with d ≡ r (mod s)." },
+      { term: "Order witnesses", meaning: "The a and h of PL-P-016, certifying F⁻ | ord_N(a) and Q | ord_N(h)." },
+    ],
+    lemmas: [
+      {
+        name: "Two classes contain every prime divisor",
+        statement: "Every prime p | N satisfies p ≡ r₊ or r₋ (mod M).",
+        proof:
+          "PL-P-016 gives F⁻ | p−1 and Q | p²−1. Since Q is an odd prime power, p ≡ ±1 (mod Q). Hence p is 1 or −1 modulo Q and 1 modulo F⁻, which by CRT are exactly r₊ and r₋.",
+      },
+      {
+        name: "The residues are units",
+        statement: "gcd(r₊,M) = gcd(r₋,M) = 1.",
+        proof: "r₊ = 1. r₋ is 1 mod F⁻ and −1 mod Q, and gcd(F⁻,Q)=1, so it is a unit modulo each prime power factor of M.",
+      },
+    ],
+    theorem: "For M > N^(1/3), the two DRC searches decide whether N is prime.",
+    proof:
+      "Assume $M > N^{1/3}$ and run DRC for $r_+$ and $r_-$ modulo $M$. If $N$ is prime, its only divisors are 1 and $N$; $1 \\equiv r_+$ and $N \\equiv r_-$, so the two searches return exactly $\\{1\\}$ and $\\{N\\}$. If $N$ is composite, let $p$ be its least prime factor. Then $p \\le \\sqrt N < N$ is a proper divisor, and by the lemma $p \\equiv r_+$ or $r_-$. The corresponding search returns $p$, so a proper divisor is detected. Thus the output decides primality.",
+    verification:
+      "E-021: exact divisor-in-class prototype matched brute force in 55/55 checked cases; three constructed primes in the regimes M > N^(2/3), N^(1/2) < M < N^(2/3) and N^(1/3) < M < N^(1/2) were all decided prime with valid witnesses (two of them beyond the old N^(2/3) criterion).",
+    references: [
+      "Lenstra, H. W. Jr. (1984). Divisors in residue classes. Math. Comp. 42(165), 331–340.",
+      "Likely a known application; no novelty is claimed without a readable copy of the literature.",
+    ],
+    gaps:
+      "The criterion is conditional on Lenstra's algorithm. The implementation in this repository is an exact prototype (enumeration up to √N, O(√N/M) iterations), not Lenstra's polynomial algorithm; the original paper is a scanned image without a text layer in this environment. Composite detection by DRC was not exercised because no tested composite had both witnesses.",
+    origin: "prime-lab",
+  },
+  {
+    id: "PL-P-020",
+    title: "Order structure of prime divisors of Lucas V terms",
+    area: "Recurrences",
+    programme: "B",
+    status: "Proven",
+    statement:
+      "Let t ≥ 3, n ≥ 1, and let p be an odd prime with p ∤ (t²−4) and p | V_n(t). Let α be a root of X²−tX+1 and d = ord_p(α). Then d | 4n, d ∤ 2n, and d = 4a for some a | n with n/a odd. If V_n(t) = p is prime, then a = n and V_n ≡ (−1/p) (mod 4n); equivalently V_n mod 4n is 1 or 4n−1.",
+    definitions: [
+      { term: "V_n", meaning: "V_n = α^n+α^{−n}, with α+α^{−1}=t." },
+      { term: "(D/p)", meaning: "The Legendre symbol of D = t²−4." },
+    ],
+    lemmas: [
+      {
+        name: "Root order",
+        statement: "If ε = (D/p), then d | p−ε.",
+        proof:
+          "If D is a square mod p, α ∈ F_p^×, so d | p−1. If not, α lies in F_{p²} with conjugate α^{−1}=α^p, so α^{p+1}=1 and d | p+1.",
+      },
+      {
+        name: "Norm identity",
+        statement: "V_n² − D·U_n² = 4, where U_n = (α^n−α^{−n})/(α−α^{−1}).",
+        proof: "(α^n+α^{−n})² − (α^n−α^{−n})² = 4 and (α−α^{−1})² = D.",
+      },
+    ],
+    theorem: "A prime V_n has primitive rank, hence V_n ≡ ±1 mod 4n with the sign fixed by its residue mod 4.",
+    proof:
+      "Since $p \\mid V_n$, $\\alpha^n + \\alpha^{-n} \\equiv 0$, so $\\alpha^{2n} = -1$: $\\alpha^{4n}=1$ and $\\alpha^{2n} \\ne 1$. Hence $d \\mid 4n$ and $d \\nmid 2n$. Write $4n = dm$. If $m$ were even, $d \\mid 2n$, impossible; so $m$ is odd, $m \\mid n$, and $d = 4a$ with $a = n/m$. If $V_n = p$ is prime and $a < n$, then $m > 1$ is odd and the divisibility $V_a \\mid V_{am} = V_n$ (PL-P-018) gives $1 < V_a < p$, impossible. Hence $a = n$ and $d = 4n$. By the first lemma $p \\equiv \\epsilon \\pmod{4n}$. Finally $D U_n^2 = V_n^2-4 \\equiv -4 \\pmod p$, so $\\epsilon = (D/p) = (-4/p) = (-1/p)$. A number congruent to $\\pm1$ modulo $4n$ is $1$ exactly when it is $1$ modulo 4, so the condition is simply $V_n \\bmod 4n \\in \\{1, 4n-1\\}$.",
+    verification:
+      "E-022: for t = 3,5,7,9,11 and n ≤ 200000 restricted to prime or power-of-two indices, 0 prime V_n violated the filter among those tested to n ≤ 5000; the filter reduced 18001 candidates to 19–23 survivors per t.",
+    references: ["Lucas (1878) on V_n; Carmichael (1913) on primitive divisors of Lucas sequences."],
+    gaps:
+      "The condition is necessary, not sufficient. It does not establish infinitude of prime terms (C-B-009). The relation to primitive divisor theory is classical; the explicit 4n filter is this lab's derivation and no priority is claimed.",
+    origin: "prime-lab",
   },
 ];
 

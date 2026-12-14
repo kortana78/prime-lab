@@ -1,0 +1,423 @@
+{
+  "tool": "sympy 1.14.0",
+  "rows": [
+    {
+      "a": 1,
+      "b": 0,
+      "A": "x**2 + 1",
+      "reducibleLengths": [
+        3,
+        5,
+        6,
+        7,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "reductions": [
+        {
+          "l": 3,
+          "factorCount": 2,
+          "factors": [
+            "x**2 + 1",
+            "x**4 - x**2 + 1"
+          ],
+          "degrees": [
+            2,
+            4
+          ]
+        },
+        {
+          "l": 5,
+          "factorCount": 2,
+          "factors": [
+            "x**2 + 1",
+            "x**8 - x**6 + x**4 - x**2 + 1"
+          ],
+          "degrees": [
+            2,
+            8
+          ]
+        },
+        {
+          "l": 6,
+          "factorCount": 2,
+          "factors": [
+            "x**4 + 1",
+            "x**8 - x**4 + 1"
+          ],
+          "degrees": [
+            4,
+            8
+          ]
+        },
+        {
+          "l": 7,
+          "factorCount": 2,
+          "factors": [
+            "x**2 + 1",
+            "x**12 - x**10 + x**8 - x**6 + x**4 - x**2 + 1"
+          ],
+          "degrees": [
+            2,
+            12
+          ]
+        },
+        {
+          "l": 9,
+          "factorCount": 3,
+          "factors": [
+            "x**2 + 1",
+            "x**4 - x**2 + 1",
+            "x**12 - x**6 + 1"
+          ],
+          "degrees": [
+            2,
+            4,
+            12
+          ]
+        },
+        {
+          "l": 10,
+          "factorCount": 2,
+          "factors": [
+            "x**4 + 1",
+            "x**16 - x**12 + x**8 - x**4 + 1"
+          ],
+          "degrees": [
+            4,
+            16
+          ]
+        },
+        {
+          "l": 11,
+          "factorCount": 2,
+          "factors": [
+            "x**2 + 1",
+            "x**20 - x**18 + x**16 - x**14 + x**12 - x**10 + x**8 - x**6 + x**4 - x**2 + 1"
+          ],
+          "degrees": [
+            2,
+            20
+          ]
+        },
+        {
+          "l": 12,
+          "factorCount": 2,
+          "factors": [
+            "x**8 + 1",
+            "x**16 - x**8 + 1"
+          ],
+          "degrees": [
+            8,
+            16
+          ]
+        },
+        {
+          "l": 13,
+          "factorCount": 2,
+          "factors": [
+            "x**2 + 1",
+            "x**24 - x**22 + x**20 - x**18 + x**16 - x**14 + x**12 - x**10 + x**8 - x**6 + x**4 - x**2 + 1"
+          ],
+          "degrees": [
+            2,
+            24
+          ]
+        },
+        {
+          "l": 14,
+          "factorCount": 2,
+          "factors": [
+            "x**4 + 1",
+            "x**24 - x**20 + x**16 - x**12 + x**8 - x**4 + 1"
+          ],
+          "degrees": [
+            4,
+            24
+          ]
+        },
+        {
+          "l": 15,
+          "factorCount": 4,
+          "factors": [
+            "x**2 + 1",
+            "x**4 - x**2 + 1",
+            "x**8 - x**6 + x**4 - x**2 + 1",
+            "x**16 + x**14 - x**10 - x**8 - x**6 + x**2 + 1"
+          ],
+          "degrees": [
+            2,
+            4,
+            8,
+            16
+          ]
+        }
+      ]
+    },
+    {
+      "a": 1,
+      "b": 3,
+      "A": "x**2 + 3*x + 1",
+      "reducibleLengths": [],
+      "reductions": []
+    },
+    {
+      "a": 1,
+      "b": 5,
+      "A": "x**2 + 5*x + 1",
+      "reducibleLengths": [],
+      "reductions": []
+    },
+    {
+      "a": 1,
+      "b": 6,
+      "A": "x**2 + 6*x + 1",
+      "reducibleLengths": [],
+      "reductions": []
+    },
+    {
+      "a": 1,
+      "b": 8,
+      "A": "x**2 + 8*x + 1",
+      "reducibleLengths": [],
+      "reductions": []
+    },
+    {
+      "a": 1,
+      "b": 9,
+      "A": "x**2 + 9*x + 1",
+      "reducibleLengths": [],
+      "reductions": []
+    },
+    {
+      "a": 3,
+      "b": 1,
+      "A": "3*x**2 + x + 3",
+      "reducibleLengths": [],
+      "reductions": []
+    },
+    {
+      "a": 3,
+      "b": 2,
+      "A": "3*x**2 + 2*x + 3",
+      "reducibleLengths": [],
+      "reductions": []
+    },
+    {
+      "a": 3,
+      "b": 4,
+      "A": "3*x**2 + 4*x + 3",
+      "reducibleLengths": [],
+      "reductions": []
+    },
+    {
+      "a": 3,
+      "b": 5,
+      "A": "3*x**2 + 5*x + 3",
+      "reducibleLengths": [],
+      "reductions": []
+    },
+    {
+      "a": 3,
+      "b": 7,
+      "A": "3*x**2 + 7*x + 3",
+      "reducibleLengths": [],
+      "reductions": []
+    },
+    {
+      "a": 3,
+      "b": 8,
+      "A": "3*x**2 + 8*x + 3",
+      "reducibleLengths": [],
+      "reductions": []
+    },
+    {
+      "a": 7,
+      "b": 2,
+      "A": "7*x**2 + 2*x + 7",
+      "reducibleLengths": [],
+      "reductions": []
+    },
+    {
+      "a": 7,
+      "b": 3,
+      "A": "7*x**2 + 3*x + 7",
+      "reducibleLengths": [],
+      "reductions": []
+    },
+    {
+      "a": 7,
+      "b": 5,
+      "A": "7*x**2 + 5*x + 7",
+      "reducibleLengths": [],
+      "reductions": []
+    },
+    {
+      "a": 7,
+      "b": 6,
+      "A": "7*x**2 + 6*x + 7",
+      "reducibleLengths": [],
+      "reductions": []
+    },
+    {
+      "a": 7,
+      "b": 8,
+      "A": "7*x**2 + 8*x + 7",
+      "reducibleLengths": [],
+      "reductions": []
+    },
+    {
+      "a": 7,
+      "b": 9,
+      "A": "7*x**2 + 9*x + 7",
+      "reducibleLengths": [],
+      "reductions": []
+    },
+    {
+      "a": 9,
+      "b": 1,
+      "A": "9*x**2 + x + 9",
+      "reducibleLengths": [],
+      "reductions": []
+    },
+    {
+      "a": 9,
+      "b": 2,
+      "A": "9*x**2 + 2*x + 9",
+      "reducibleLengths": [
+        2,
+        4,
+        6,
+        8,
+        10,
+        12,
+        14,
+        16
+      ],
+      "reductions": [
+        {
+          "l": 2,
+          "factorCount": 2,
+          "factors": [
+            "3*x**2 - 4*x + 3",
+            "3*x**2 + 4*x + 3"
+          ],
+          "degrees": [
+            2,
+            2
+          ]
+        },
+        {
+          "l": 4,
+          "factorCount": 2,
+          "factors": [
+            "3*x**4 - 4*x**2 + 3",
+            "3*x**4 + 4*x**2 + 3"
+          ],
+          "degrees": [
+            4,
+            4
+          ]
+        },
+        {
+          "l": 6,
+          "factorCount": 2,
+          "factors": [
+            "3*x**6 - 4*x**3 + 3",
+            "3*x**6 + 4*x**3 + 3"
+          ],
+          "degrees": [
+            6,
+            6
+          ]
+        },
+        {
+          "l": 8,
+          "factorCount": 2,
+          "factors": [
+            "3*x**8 - 4*x**4 + 3",
+            "3*x**8 + 4*x**4 + 3"
+          ],
+          "degrees": [
+            8,
+            8
+          ]
+        },
+        {
+          "l": 10,
+          "factorCount": 2,
+          "factors": [
+            "3*x**10 - 4*x**5 + 3",
+            "3*x**10 + 4*x**5 + 3"
+          ],
+          "degrees": [
+            10,
+            10
+          ]
+        },
+        {
+          "l": 12,
+          "factorCount": 2,
+          "factors": [
+            "3*x**12 - 4*x**6 + 3",
+            "3*x**12 + 4*x**6 + 3"
+          ],
+          "degrees": [
+            12,
+            12
+          ]
+        },
+        {
+          "l": 14,
+          "factorCount": 2,
+          "factors": [
+            "3*x**14 - 4*x**7 + 3",
+            "3*x**14 + 4*x**7 + 3"
+          ],
+          "degrees": [
+            14,
+            14
+          ]
+        },
+        {
+          "l": 16,
+          "factorCount": 2,
+          "factors": [
+            "3*x**16 - 4*x**8 + 3",
+            "3*x**16 + 4*x**8 + 3"
+          ],
+          "degrees": [
+            16,
+            16
+          ]
+        }
+      ]
+    },
+    {
+      "a": 9,
+      "b": 5,
+      "A": "9*x**2 + 5*x + 9",
+      "reducibleLengths": [],
+      "reductions": []
+    },
+    {
+      "a": 9,
+      "b": 7,
+      "A": "9*x**2 + 7*x + 9",
+      "reducibleLengths": [],
+      "reductions": []
+    },
+    {
+      "a": 9,
+      "b": 8,
+      "A": "9*x**2 + 8*x + 9",
+      "reducibleLengths": [],
+      "reductions": []
+    }
+  ]
+}

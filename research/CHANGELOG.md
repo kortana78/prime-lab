@@ -1,5 +1,16 @@
 # Research changelog
 
+## 2026-12-14 · Session 04
+
+- Added `research/session-04/` (reports, literature comparison, experiments E-021/E-022) and `scripts/explore-digit-cyclotomic.py`.
+- PL-P-019 · N^(1/3) criterion from two residue classes, conditional on Lenstra's DRC theorem.
+- PL-P-020 · Lucas V order structure: d=4a, a|n, n/a odd; prime V_n ⇒ V_n mod 4n ∈ {1,4n−1}.
+- E-021 · exact DRC prototype: 55/55 brute-force agreement; primes decided in all three regimes, two beyond N^(2/3).
+- E-022 · 4n filter: 0 prime violations; 19–23 survivors per 18001 indices for t=3,5,7,9,11.
+- Ramified norm-one group corrected to order 2p in PL-P-016 (theorem unchanged).
+- Digit cyclotomic: (1,0) prime only for k a power of 2; (9,2) composite for even k; other 21 surviving classes irreducible for 2 ≤ ℓ ≤ 16.
+- Task A11 completed; A12 (faithful Lenstra implementation) added.
+
 ## 2026-12-14 · Session 03
 
 - Added `scripts/run-research-session-3.mjs` and raw output `research/session-03/experiments.json`.

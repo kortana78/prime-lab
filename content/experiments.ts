@@ -498,6 +498,55 @@ export const experiments: Experiment[] = [
     conjectureIds: ["C-B-009"],
     status: "Completed",
   },
+  {
+    id: "E-021",
+    title: "Divisors in residue classes: an N^(1/3) primality criterion",
+    programme: "A",
+    hypothesis:
+      "If every prime divisor of N lies in one of two classes modulo M and M > N^(1/3), then finding all divisors in those classes decides primality.",
+    method:
+      "Prove the two-class reduction from PL-P-016, implement an exact divisor-in-class prototype (enumerate the classes up to √N), validate against brute force, and test constructed primes in three regimes: M > N^(2/3), N^(1/2) < M < N^(2/3), and N^(1/3) < M < N^(1/2).",
+    parameters: { Fminus: "100003", Q: "100019", regimes: "3", bruteForceCases: "55" },
+    result:
+      "The prototype matched brute force in 55/55 cases. All three constructed primes were decided prime with valid witnesses; in the two lower regimes the old N^(2/3) criterion cannot apply. Among 8 composites tested, none had both witnesses, so compositeness was already decided by witness failure.",
+    metrics: [
+      { label: "Brute-force mismatches", value: "0 / 55" },
+      { label: "Prime decisions correct", value: "3 / 3" },
+      { label: "Cases beyond N^(2/3)", value: "2" },
+      { label: "Composites with both witnesses", value: "0 / 8" },
+    ],
+    runtimeMs: 717,
+    hardware: HW,
+    reproducibility: "node scripts/run-research-session-3.mjs · raw: research/session-03/experiments.json",
+    interpretation:
+      "This is a genuine threshold improvement to N^(1/3), conditional on Lenstra's polynomial DRC theorem. The implementation here is an exact prototype, not Lenstra's algorithm: the original paper was located but is a scanned image with no text layer. The criterion is likely known; no novelty is claimed.",
+    conjectureIds: [],
+    status: "Completed",
+  },
+  {
+    id: "E-022",
+    title: "Lucas V_n order theorem and the 4n residue sieve",
+    programme: "B",
+    hypothesis:
+      "A prime V_n(t) must have primitive rank 4n, so V_n mod 4n is necessarily 1 or 4n−1.",
+    method:
+      "Prove the order structure in F_p or F_{p²}, then apply fast doubling for V_n mod 4n to t = 3,5,7,9,11, restricting indices to primes or powers of 2 and validating against MR for n ≤ 5000.",
+    parameters: { t: "3,5,7,9,11", n: "≤ 200000", mrLimit: "n ≤ 5000" },
+    result:
+      "0 prime violations. Per t, 18001 exponent-admissible indices produced only 23, 19, 19, 20 and 20 residue survivors (about 0.1%); MR prime counts below 5000 were 4, 3, 3, 1, 2.",
+    metrics: [
+      { label: "Prime violations", value: "0" },
+      { label: "Survivor fraction", value: "≈ 0.1%" },
+      { label: "Indices per t", value: "18001" },
+    ],
+    runtimeMs: 95617,
+    hardware: HW,
+    reproducibility: "node scripts/run-research-session-3.mjs · raw: research/session-03/experiments.json",
+    interpretation:
+      "The 4n condition is a cheap, exact necessary condition with a very high rejection rate. It is a sieve, not a proof; survivors are candidates only.",
+    conjectureIds: ["C-B-009"],
+    status: "Completed",
+  },
 ];
 
 export const experimentsByProgramme = (id: "A" | "B" | "shared") =>
