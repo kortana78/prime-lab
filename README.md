@@ -16,7 +16,6 @@ The site is a working research record: tasks, conjectures, experiments, proofs a
 - Next.js 16 (App Router) + React 19 + TypeScript
 - Tailwind CSS 4
 - KaTeX for LaTeX in the Proof Laboratory
-- No database, no GPU, no paid APIs, no external services
 
 Research records are typed TypeScript data under `content/`, versioned in Git. That is the persistent store: records change by commit, not by a mutable database. Every collection is exportable as JSON or Markdown from `/api/export`.
 
