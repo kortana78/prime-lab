@@ -786,6 +786,28 @@ export const experiments: Experiment[] = [
     conjectureIds: [],
     status: "Completed",
   },
+  {
+    id: "E-033",
+    title: "Cyclotomic interpretation of W_m+1 checked symbolically",
+    programme: "B",
+    hypothesis:
+      "z^(2^m)(W_m+1) equals the cyclotomic quotient and the product ∏Φ_{3·2^j}(z) for every m.",
+    method:
+      "Exact SymPy Laurent-polynomial arithmetic: compute W_m(z+z^-1), expand z^(2^m)(W_m+1), compare with (z^(3·2^m)−1)/(z^(2^m)−1) and with the cyclotomic product, for m=1..9.",
+    parameters: { m: "1..9", tool: "SymPy" },
+    result: "All nine cases passed both equalities; no failures.",
+    metrics: [
+      { label: "Cases", value: "9" },
+      { label: "Failures", value: "0" },
+    ],
+    runtimeMs: 0,
+    hardware: HW,
+    reproducibility: "python scripts/session-09/cyclotomic_identity.py · raw: research/session-09/cyclotomic-identity.json",
+    interpretation:
+      "The N+1 factor structure is not a lucky factorization: it is the cyclotomic decomposition of z^(3·2^m)−1. It does not by itself yield new integer prime factors.",
+    conjectureIds: [],
+    status: "Completed",
+  },
 ];
 
 export const experimentsByProgramme = (id: "A" | "B" | "shared") =>

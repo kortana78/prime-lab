@@ -3,6 +3,22 @@ import type { Activity } from "@/lib/types";
 export const activity: Activity[] = [
   {
     date: "2026-12-14",
+    kind: "Proof",
+    title: "Cyclotomic interpretation of the Lucas N+1 factorization",
+    detail:
+      "PL-P-030: z^(2^m)(W_m+1) = (z^(3·2^m)−1)/(z^(2^m)−1) = ∏Φ_{3·2^j}(z). The factor structure is cyclotomic, not accidental; the same computation works for z→z^d.",
+    href: "/proofs",
+  },
+  {
+    date: "2026-12-14",
+    kind: "Note",
+    title: "Audit correction: the identity is for W_m−2, not W_m−1",
+    detail:
+      "W_m−1 = W_{m−1}²−3 has no product identity. The proved factorization is W_m+1 = (t²−1)∏(W_j−1) and W_m−2 = t²(t²−4)∏W_j².",
+    href: "/programmes/b",
+  },
+  {
+    date: "2026-12-14",
     kind: "Experiment",
     title: "151-digit proven Lucas prime: new laboratory record",
     detail:

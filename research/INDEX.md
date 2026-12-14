@@ -7,9 +7,9 @@ Updated 2026-12-14. Every register is versioned in Git. Website records are the 
 | Register | Location | Count |
 |---|---|---|
 | Task register | `content/tasks.ts` · `/tasks` | 28 |
-| Experiment register | `content/experiments.ts` · `/experiments` | 32 |
+| Experiment register | `content/experiments.ts` · `/experiments` | 33 |
 | Conjecture register | `content/conjectures.ts` · `/conjectures` | 12 |
-| Proof register | `content/proofs.ts` · `/proofs` | 29 |
+| Proof register | `content/proofs.ts` · `/proofs` | 30 |
 | Counterexample register | `research/counterexamples/README.md` | see entry |
 | Literature register | `content/library.ts` · `/library` | 32 |
 | Research changelog | `research/CHANGELOG.md` | running |

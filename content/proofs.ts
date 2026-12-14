@@ -766,6 +766,35 @@ export const proofs: Proof[] = [
       "This is a factorization identity, not a primality proof. The pieces W_j−1 are composite in general, and their prime factors are exactly what a certificate must still discover. It confines the hard part of N+1 to a √N-sized number.",
     origin: "prime-lab",
   },
+  {
+    id: "PL-P-030",
+    title: "Cyclotomic interpretation of the Lucas N+1 factorization",
+    area: "Recurrences",
+    programme: "B",
+    status: "Proven",
+    statement:
+      "Let z ≠ 0, m ≥ 1 and W_m = z^{2^m}+z^{−2^m} = V_{2^m}(z+z^{−1}). Then z^{2^m}(W_m+1) = (z^{3·2^m}−1)/(z^{2^m}−1) = ∏_{j=0}^{m}Φ_{3·2^j}(z), hence W_m+1 = z^{−2^m}∏_{j=0}^{m}Φ_{3·2^j}(z). More generally, for d ≥ 2 and a_m = z^{d^m}+z^{−d^m}, a_m+1 = z^{−d^m}∏_{e|3d^m, e∤d^m}Φ_e(z).",
+    definitions: [
+      { term: "Φ_e", meaning: "The e-th cyclotomic polynomial." },
+      { term: "W_m", meaning: "Here the Laurent polynomial z^{2^m}+z^{−2^m}; at z=α it is the Lucas term." },
+    ],
+    lemmas: [
+      {
+        name: "Cyclotomic product",
+        statement: "For n ≥ 1, z^n−1 = ∏_{e|n}Φ_e(z).",
+        proof: "The roots of z^n−1 are exactly the primitive e-th roots for e | n, with multiplicities one.",
+      },
+    ],
+    theorem: "The N+1 factor structure of W_m is the cyclotomic factorization of z^{3·2^m}−1.",
+    proof:
+      "With $x=z^{2^m}$, the identity $x^3-1=(x-1)(x^2+x+1)$ gives $z^{2^m}(W_m+1)=x^2+x+1=(z^{3\\cdot2^m}-1)/(z^{2^m}-1)$. By the lemma the quotient is $\\prod_{e \\mid 3\\cdot2^m,\\ e\\nmid 2^m}\\Phi_e(z)=\\prod_{j=0}^{m}\\Phi_{3\\cdot2^j}(z)$. For general $d$, replace $2^m$ by $d^m$; the same computation gives the stated product over divisors of $3d^m$ that do not divide $d^m$.",
+    verification:
+      "E-033: exact SymPy Laurent-polynomial check of both equalities for m = 1..9, all passed. E-031 verifies the resulting integer factorization separately.",
+    references: ["Elementary cyclotomic identities; no priority claimed."],
+    gaps:
+      "This is a polynomial identity in Z[z,z^{−1}]. It explains the factorization but does not produce new integer prime factors; those come from grouping conjugate factors and still require factor discovery.",
+    origin: "prime-lab",
+  },
 ];
 
 export const proofsByProgramme = (id: "A" | "B" | "shared") => proofs.filter((p) => p.programme === id);

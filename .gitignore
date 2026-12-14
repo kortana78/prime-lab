@@ -11,3 +11,5 @@ next-env.d.ts
 Thumbs.db
 
 .vercel
+__pycache__/
+*.pyc

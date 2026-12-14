@@ -1,5 +1,13 @@
 # Research changelog
 
+## 2026-12-14 · Session 09
+
+- Secured the uncommitted Session 08 work as commit `012e1de` before new research.
+- Audit correction: the Lucas factorization is for `W_m+1` and `W_m−2`; there is no product identity for `W_m−1`.
+- PL-P-030 · cyclotomic interpretation `z^(2^m)(W_m+1)=∏Φ_{3·2^j}(z)`; E-033 verified m=1..9 symbolically.
+- Billion-digit complexity model consolidated in `research/session-09/complexity-model.md`.
+- No change to the billion-digit exponent; no new prime this session; BLS still inaccessible.
+
 ## 2026-12-14 · Session 08
 
 - PL-P-029 · W_m+1 = (t²−1)∏(W_j−1) and W_m−2 = t²(t²−4)∏W_j²; E-031 verified 56 pairs with 0 failures.

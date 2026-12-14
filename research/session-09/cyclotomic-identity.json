@@ -1,0 +1,51 @@
+{
+  "tool": "sympy 1.14.0",
+  "allPassed": true,
+  "rows": [
+    {
+      "m": 1,
+      "left_equals_quotient": true,
+      "quotient_equals_cyclotomic_product": true
+    },
+    {
+      "m": 2,
+      "left_equals_quotient": true,
+      "quotient_equals_cyclotomic_product": true
+    },
+    {
+      "m": 3,
+      "left_equals_quotient": true,
+      "quotient_equals_cyclotomic_product": true
+    },
+    {
+      "m": 4,
+      "left_equals_quotient": true,
+      "quotient_equals_cyclotomic_product": true
+    },
+    {
+      "m": 5,
+      "left_equals_quotient": true,
+      "quotient_equals_cyclotomic_product": true
+    },
+    {
+      "m": 6,
+      "left_equals_quotient": true,
+      "quotient_equals_cyclotomic_product": true
+    },
+    {
+      "m": 7,
+      "left_equals_quotient": true,
+      "quotient_equals_cyclotomic_product": true
+    },
+    {
+      "m": 8,
+      "left_equals_quotient": true,
+      "quotient_equals_cyclotomic_product": true
+    },
+    {
+      "m": 9,
+      "left_equals_quotient": true,
+      "quotient_equals_cyclotomic_product": true
+    }
+  ]
+}

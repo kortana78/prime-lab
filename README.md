@@ -51,8 +51,8 @@ content/                   Research records (typed)
   programmes.ts            Programme metadata and long-form notes A1–A9, B1–B11
   tasks.ts                 28 tasks
   conjectures.ts           12 conjectures
-  experiments.ts           32 experiment records
-  proofs.ts                29 proof records
+  experiments.ts           33 experiment records
+  proofs.ts                30 proof records
   library.ts               32 library entries
   activity.ts              Research activity feed
 lib/types.ts               Record schema
