@@ -1,0 +1,441 @@
+{
+  "identities": [
+    "W_m(t)+1 = (t^2-1) * prod_{j=1}^{m-1} (W_j(t)-1)",
+    "W_m(t)-2 = t^2 (t^2-4) * prod_{j=1}^{m-2} W_j(t)^2"
+  ],
+  "checked": 56,
+  "failures": 0,
+  "record": {
+    "N": "5379194850889025375225257592421735500099248499736697765386815105183406532850234975945250266288415825354950051985876035327",
+    "digits": 121,
+    "bits": 402,
+    "Nplus1Digits": 121,
+    "largestAlgebraicPieceDigits": 61,
+    "identityHolds": true,
+    "pieces": [
+      {
+        "name": "t^2-1",
+        "value": "5928"
+      },
+      {
+        "name": "W_1-1",
+        "digits": 4,
+        "value": "5926"
+      },
+      {
+        "name": "W_2-1",
+        "digits": 8,
+        "value": "35129326"
+      },
+      {
+        "name": "W_3-1",
+        "digits": 16,
+        "value": "1234069615472926"
+      },
+      {
+        "name": "W_4-1",
+        "digits": 31,
+        "value": "1522927815833497906849869947326"
+      },
+      {
+        "name": "W_5-1",
+        "digits": 61,
+        "value": "2319309132239388517866610704556860880671048521893597754444926"
+      }
+    ]
+  },
+  "rows": [
+    {
+      "t": "3",
+      "m": 2,
+      "bits": 6,
+      "okPlus": true,
+      "okMinus": true
+    },
+    {
+      "t": "3",
+      "m": 3,
+      "bits": 12,
+      "okPlus": true,
+      "okMinus": true
+    },
+    {
+      "t": "3",
+      "m": 4,
+      "bits": 23,
+      "okPlus": true,
+      "okMinus": true
+    },
+    {
+      "t": "3",
+      "m": 5,
+      "bits": 45,
+      "okPlus": true,
+      "okMinus": true
+    },
+    {
+      "t": "3",
+      "m": 6,
+      "bits": 89,
+      "okPlus": true,
+      "okMinus": true
+    },
+    {
+      "t": "3",
+      "m": 7,
+      "bits": 178,
+      "okPlus": true,
+      "okMinus": true
+    },
+    {
+      "t": "3",
+      "m": 8,
+      "bits": 356,
+      "okPlus": true,
+      "okMinus": true
+    },
+    {
+      "t": "5",
+      "m": 2,
+      "bits": 10,
+      "okPlus": true,
+      "okMinus": true
+    },
+    {
+      "t": "5",
+      "m": 3,
+      "bits": 19,
+      "okPlus": true,
+      "okMinus": true
+    },
+    {
+      "t": "5",
+      "m": 4,
+      "bits": 37,
+      "okPlus": true,
+      "okMinus": true
+    },
+    {
+      "t": "5",
+      "m": 5,
+      "bits": 73,
+      "okPlus": true,
+      "okMinus": true
+    },
+    {
+      "t": "5",
+      "m": 6,
+      "bits": 145,
+      "okPlus": true,
+      "okMinus": true
+    },
+    {
+      "t": "5",
+      "m": 7,
+      "bits": 290,
+      "okPlus": true,
+      "okMinus": true
+    },
+    {
+      "t": "5",
+      "m": 8,
+      "bits": 579,
+      "okPlus": true,
+      "okMinus": true
+    },
+    {
+      "t": "7",
+      "m": 2,
+      "bits": 12,
+      "okPlus": true,
+      "okMinus": true
+    },
+    {
+      "t": "7",
+      "m": 3,
+      "bits": 23,
+      "okPlus": true,
+      "okMinus": true
+    },
+    {
+      "t": "7",
+      "m": 4,
+      "bits": 45,
+      "okPlus": true,
+      "okMinus": true
+    },
+    {
+      "t": "7",
+      "m": 5,
+      "bits": 89,
+      "okPlus": true,
+      "okMinus": true
+    },
+    {
+      "t": "7",
+      "m": 6,
+      "bits": 178,
+      "okPlus": true,
+      "okMinus": true
+    },
+    {
+      "t": "7",
+      "m": 7,
+      "bits": 356,
+      "okPlus": true,
+      "okMinus": true
+    },
+    {
+      "t": "7",
+      "m": 8,
+      "bits": 711,
+      "okPlus": true,
+      "okMinus": true
+    },
+    {
+      "t": "11",
+      "m": 2,
+      "bits": 14,
+      "okPlus": true,
+      "okMinus": true
+    },
+    {
+      "t": "11",
+      "m": 3,
+      "bits": 28,
+      "okPlus": true,
+      "okMinus": true
+    },
+    {
+      "t": "11",
+      "m": 4,
+      "bits": 56,
+      "okPlus": true,
+      "okMinus": true
+    },
+    {
+      "t": "11",
+      "m": 5,
+      "bits": 111,
+      "okPlus": true,
+      "okMinus": true
+    },
+    {
+      "t": "11",
+      "m": 6,
+      "bits": 221,
+      "okPlus": true,
+      "okMinus": true
+    },
+    {
+      "t": "11",
+      "m": 7,
+      "bits": 442,
+      "okPlus": true,
+      "okMinus": true
+    },
+    {
+      "t": "11",
+      "m": 8,
+      "bits": 883,
+      "okPlus": true,
+      "okMinus": true
+    },
+    {
+      "t": "17",
+      "m": 2,
+      "bits": 17,
+      "okPlus": true,
+      "okMinus": true
+    },
+    {
+      "t": "17",
+      "m": 3,
+      "bits": 33,
+      "okPlus": true,
+      "okMinus": true
+    },
+    {
+      "t": "17",
+      "m": 4,
+      "bits": 66,
+      "okPlus": true,
+      "okMinus": true
+    },
+    {
+      "t": "17",
+      "m": 5,
+      "bits": 131,
+      "okPlus": true,
+      "okMinus": true
+    },
+    {
+      "t": "17",
+      "m": 6,
+      "bits": 262,
+      "okPlus": true,
+      "okMinus": true
+    },
+    {
+      "t": "17",
+      "m": 7,
+      "bits": 523,
+      "okPlus": true,
+      "okMinus": true
+    },
+    {
+      "t": "17",
+      "m": 8,
+      "bits": 1046,
+      "okPlus": true,
+      "okMinus": true
+    },
+    {
+      "t": "39",
+      "m": 2,
+      "bits": 22,
+      "okPlus": true,
+      "okMinus": true
+    },
+    {
+      "t": "39",
+      "m": 3,
+      "bits": 43,
+      "okPlus": true,
+      "okMinus": true
+    },
+    {
+      "t": "39",
+      "m": 4,
+      "bits": 85,
+      "okPlus": true,
+      "okMinus": true
+    },
+    {
+      "t": "39",
+      "m": 5,
+      "bits": 170,
+      "okPlus": true,
+      "okMinus": true
+    },
+    {
+      "t": "39",
+      "m": 6,
+      "bits": 339,
+      "okPlus": true,
+      "okMinus": true
+    },
+    {
+      "t": "39",
+      "m": 7,
+      "bits": 677,
+      "okPlus": true,
+      "okMinus": true
+    },
+    {
+      "t": "39",
+      "m": 8,
+      "bits": 1353,
+      "okPlus": true,
+      "okMinus": true
+    },
+    {
+      "t": "77",
+      "m": 2,
+      "bits": 26,
+      "okPlus": true,
+      "okMinus": true
+    },
+    {
+      "t": "77",
+      "m": 3,
+      "bits": 51,
+      "okPlus": true,
+      "okMinus": true
+    },
+    {
+      "t": "77",
+      "m": 4,
+      "bits": 101,
+      "okPlus": true,
+      "okMinus": true
+    },
+    {
+      "t": "77",
+      "m": 5,
+      "bits": 201,
+      "okPlus": true,
+      "okMinus": true
+    },
+    {
+      "t": "77",
+      "m": 6,
+      "bits": 402,
+      "okPlus": true,
+      "okMinus": true
+    },
+    {
+      "t": "77",
+      "m": 7,
+      "bits": 803,
+      "okPlus": true,
+      "okMinus": true
+    },
+    {
+      "t": "77",
+      "m": 8,
+      "bits": 1605,
+      "okPlus": true,
+      "okMinus": true
+    },
+    {
+      "t": "101",
+      "m": 2,
+      "bits": 27,
+      "okPlus": true,
+      "okMinus": true
+    },
+    {
+      "t": "101",
+      "m": 3,
+      "bits": 54,
+      "okPlus": true,
+      "okMinus": true
+    },
+    {
+      "t": "101",
+      "m": 4,
+      "bits": 107,
+      "okPlus": true,
+      "okMinus": true
+    },
+    {
+      "t": "101",
+      "m": 5,
+      "bits": 214,
+      "okPlus": true,
+      "okMinus": true
+    },
+    {
+      "t": "101",
+      "m": 6,
+      "bits": 427,
+      "okPlus": true,
+      "okMinus": true
+    },
+    {
+      "t": "101",
+      "m": 7,
+      "bits": 853,
+      "okPlus": true,
+      "okMinus": true
+    },
+    {
+      "t": "101",
+      "m": 8,
+      "bits": 1705,
+      "okPlus": true,
+      "okMinus": true
+    }
+  ]
+}

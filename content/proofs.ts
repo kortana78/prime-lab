@@ -740,6 +740,32 @@ export const proofs: Proof[] = [
       "This bounds the number of factors; it proves neither a lower bound beyond 1 nor infinitude of prime terms. The primitive-divisor existence itself is Carmichael's theorem, not re-proved here.",
     origin: "prime-lab",
   },
+  {
+    id: "PL-P-029",
+    title: "Algebraic factorization of Lucas power-of-two terms",
+    area: "Recurrences",
+    programme: "B",
+    status: "Proven",
+    statement:
+      "Let t ≥ 3, W_m = V_{2^m}(t) and W_0 = t. Then (i) W_m + 1 = (t²−1)·∏_{j=1}^{m−1}(W_j−1) for m ≥ 1; (ii) W_m − 2 = t²(t²−4)·∏_{j=1}^{m−2}W_j² for m ≥ 2. Consequently every prime factor of W_m+1 divides t²−1 or some W_j−1, and is at most W_{m−1}−1 < √(W_m+2).",
+    definitions: [{ term: "W_m", meaning: "The power-of-two Lucas subsequence V_{2^m}(t)." }],
+    lemmas: [
+      {
+        name: "Doubling identities",
+        statement: "W_{j+1} = W_j²−2, hence W_{j+1}+1 = (W_j−1)(W_j+1) and W_{j+1}−2 = (W_j−2)(W_j+2).",
+        proof: "Algebraic expansion using W_{j+1}=W_j²−2.",
+      },
+    ],
+    theorem: "The two product identities hold for all stated m.",
+    proof:
+      "For (i), induct on $m$. For $m=1$, $W_1+1=t^2-1$. If $W_m+1=(t^2-1)\\prod_{j=1}^{m-1}(W_j-1)$, then $W_{m+1}+1=W_m^2-1=(W_m-1)(W_m+1)=(t^2-1)\\prod_{j=1}^{m}(W_j-1)$. For (ii), the base $m=2$ is $W_2-2=t^2(t^2-4)$; the step is $W_{m+1}-2=(W_m-2)(W_m+2)=(W_m-2)W_{m-1}^2$. The last sentence follows because each factor $W_j-1$ is at most $W_{m-1}-1$, and $W_{m-1}^2=W_m+2$.",
+    verification:
+      "E-031: both identities checked exactly for 56 pairs (t,m), t in {3,5,7,11,17,39,77,101}, 2 ≤ m ≤ 8, 0 failures. For the 402-bit record the largest algebraic piece W_5−1 has 61 digits against N's 121.",
+    references: ["Elementary telescoping from the Lucas doubling identity; no priority claimed."],
+    gaps:
+      "This is a factorization identity, not a primality proof. The pieces W_j−1 are composite in general, and their prime factors are exactly what a certificate must still discover. It confines the hard part of N+1 to a √N-sized number.",
+    origin: "prime-lab",
+  },
 ];
 
 export const proofsByProgramme = (id: "A" | "B" | "shared") => proofs.filter((p) => p.programme === id);

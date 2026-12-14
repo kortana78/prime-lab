@@ -489,6 +489,16 @@ export const programmes: ProgrammeMeta[] = [
           "The residue restriction is also a search filter: it rejects almost every m-index candidate for a prime term, but leaves infinitely many survivors and provides no density or infinitude result (C-B-009).",
         ],
       },
+      {
+        id: "B12",
+        title: "The Lucas family factors its own N+1",
+        body: [
+          "The doubling identity W_{m+1}=W_m²−2 telescopes. It gives W_m+1=(t²−1)∏_{j=1}^{m−1}(W_j−1) and W_m−2=t²(t²−4)∏_{j=1}^{m−2}W_j² (PL-P-029). Both were checked exactly for 56 parameter pairs.",
+          "The first identity is the one that matters for certificates. The largest factor is W_{m−1}−1, and W_{m−1}²=W_m+2, so it is just below √N. Every prime factor of N+1 is therefore at most √N, and the hard part of an N+1 certificate is a number of half the bit length, not N+1 itself.",
+          "This explains the 402-bit certificate: the selected Q came from factors spread across the W_j−1, and the unfactored remainder lives in the √N-sized term. It also suggests a scaling route: factor the half-size term instead of the full N+1. Whether that suffices at 1,000 or 10,000 digits is a separate question, and no claim is made beyond the identity.",
+          "It is an elementary telescoping result and no priority is claimed. It is a structural advantage of the family, not an infinitude theorem. In Session 08 the identity led to W_6(221), a 151-digit proven prime (E-032), because the odd part of N+1 could be certified from its half-size pieces.",
+        ],
+      },
     ],
   },
 ];

@@ -3,6 +3,38 @@ import type { Activity } from "@/lib/types";
 export const activity: Activity[] = [
   {
     date: "2026-12-14",
+    kind: "Experiment",
+    title: "151-digit proven Lucas prime: new laboratory record",
+    detail:
+      "W_6(221) = V_64(221) is proven prime (499 bits) with Q of 309 bits > √N, using the half-size factorization of N+1. It supersedes the 121-digit record.",
+    href: "/experiments",
+  },
+  {
+    date: "2026-12-14",
+    kind: "Proof",
+    title: "Lucas family factors its own N+1",
+    detail:
+      "PL-P-029: W_m+1 = (t²−1)∏(W_j−1) and W_m−2 = t²(t²−4)∏W_j². The hard part of an N+1 certificate for W_m is therefore only a √N-sized term, not N+1 itself.",
+    href: "/proofs",
+  },
+  {
+    date: "2026-12-14",
+    kind: "Experiment",
+    title: "E-031: factorization identity verified exactly",
+    detail:
+      "Both identities checked with BigInt for 56 (t,m) pairs, 0 failures. For the 402-bit record, the largest N+1 piece is 61 digits against N's 121.",
+    href: "/experiments",
+  },
+  {
+    date: "2026-12-14",
+    kind: "Note",
+    title: "Billion-digit scaling roadmap published",
+    detail:
+      "Stages from 121 to 10^9 digits with b = 3.3219·D bits and a b² log b cost model. Time, not memory, is the wall; the 10^9-digit stage is ~2.5×10^14 times the 121-digit work per candidate.",
+    href: "/programmes/b",
+  },
+  {
+    date: "2026-12-14",
     kind: "Infrastructure",
     title: "Session 05 research package integrated",
     detail:

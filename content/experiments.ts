@@ -708,7 +708,7 @@ export const experiments: Experiment[] = [
     hardware: "Session 05 package; hardware not recorded",
     reproducibility: "scripts/session-05/lucas_v_drc_partial_certificates.py · research/session-05/lucas-v-drc-partial-certificates.json",
     interpretation:
-      "The 121-digit certificate was independently rechecked in Session 06 with separate ring arithmetic: N recomputed as V_64(77), Q bounds verified, exact order conditions verified, and DRC returned {1,N}. The DRC code itself was cross-checked against brute force on fresh random cases.",
+      "The 121-digit certificate was independently rechecked in Session 06 with separate ring arithmetic: N recomputed as V_64(77), Q bounds verified, exact order conditions verified, and DRC returned {1,N}. The DRC code itself was cross-checked against brute force on fresh random cases. E-032 later surpassed it with a 151-digit prime.",
     conjectureIds: [],
     status: "Completed",
   },
@@ -732,6 +732,57 @@ export const experiments: Experiment[] = [
     reproducibility: "scripts/session-05/lucas_v_plus1_certificates.py · research/session-05/projected-norm-one-witness-search.json",
     interpretation:
       "For a prime candidate with (D/N)=−1 the norm-one group has order N+1, so projection lands in the required torsion subgroup. It does not weaken the certificate.",
+    conjectureIds: [],
+    status: "Completed",
+  },
+  {
+    id: "E-031",
+    title: "Algebraic factorization of Lucas power-of-two terms",
+    programme: "B",
+    hypothesis:
+      "W_m+1 and W_m−2 factor completely into the smaller terms of the same sequence.",
+    method:
+      "Prove the telescoping identities from W_{j+1}=W_j²−2 and verify them with exact BigInt arithmetic for eight odd t and m=2..8. For the 402-bit record, measure the digit size of each algebraic piece of N+1.",
+    parameters: { t: "3,5,7,11,17,39,77,101", m: "2..8", pairs: "56" },
+    result:
+      "0 failures. W_m+1 = (t²−1)·∏(W_j−1) and W_m−2 = t²(t²−4)·∏W_j². For the record N=V_64(77), N+1's largest algebraic piece W_5−1 has 61 digits while N has 121: the hard part of N+1 is confined to a √N-sized number.",
+    metrics: [
+      { label: "Pairs checked", value: "56" },
+      { label: "Failures", value: "0" },
+      { label: "Record N digits", value: "121" },
+      { label: "Largest N+1 piece", value: "61 digits" },
+    ],
+    runtimeMs: 0,
+    hardware: HW,
+    reproducibility: "node scripts/session-08/lucas_factorization_identity.mjs · raw: research/session-08/factorization-identity.json",
+    interpretation:
+      "A structural advantage of the Lucas family: a certificate for W_m does not need to factor a 2^m-sized N+1 from scratch; the hard cofactor is only about √N. It does not prove primality, and the pieces are composite in general.",
+    conjectureIds: [],
+    status: "Completed",
+  },
+  {
+    id: "E-032",
+    title: "A 151-digit proven Lucas prime, W_6(221)",
+    programme: "B",
+    hypothesis:
+      "Because W_m+1 factors into √N-sized pieces (PL-P-029), a Lucas term far beyond 121 digits can be certified from the half-size term.",
+    method:
+      "Factor the W_j−1 pieces of W_6(221)+1, recursively Pocklington-certify the odd prime factors, build one norm-one element of order Q = 2^8·Qodd in (Z/NZ)[z]/(z²−221z+1), check every exact order condition, and apply the direct square-root bound Q>√N+1 (PL-P-027).",
+    parameters: { t: "221", m: "6", Nbits: "499", Qbits: "309", sqrtBits: "250" },
+    result:
+      "N = 1097833325508467120306914371398262029039788573510149535166282049489777632743273568591124103964210369999191538361881410979781111065136432329052149502719 is prime. Qodd is 301 bits (11 certified odd factors), Q is 309 bits > √N+1, and a single norm-one element of exact order Q was verified. Eleven of twelve odd factors were certified; the 178-bit factor was not needed and was not used.",
+    metrics: [
+      { label: "Digits", value: "151" },
+      { label: "Bits", value: "499" },
+      { label: "Q bits / √N bits", value: "309 / 250" },
+      { label: "Certified odd factors", value: "11" },
+      { label: "Witness trials", value: "1" },
+    ],
+    runtimeMs: 0,
+    hardware: HW,
+    reproducibility: "python scripts/session-08/certify_w6_221.py · raw: research/session-08/w6-221-certificate.json",
+    interpretation:
+      "A new laboratory record (previous: 121 digits, E-029) and the first case where the half-size factorization directly supplied a square-root order bound, so no DRC was needed. The proof is exact but not a formal verification, and the billion-digit target remains far away.",
     conjectureIds: [],
     status: "Completed",
   },

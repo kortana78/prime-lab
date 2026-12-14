@@ -1,5 +1,12 @@
 # Research changelog
 
+## 2026-12-14 · Session 08
+
+- PL-P-029 · W_m+1 = (t²−1)∏(W_j−1) and W_m−2 = t²(t²−4)∏W_j²; E-031 verified 56 pairs with 0 failures.
+- E-032 · W_6(221) = V_64(221), a **151-digit / 499-bit proven prime**, with Q of 309 bits > √N+1 (direct PL-P-027 bound). New laboratory record, superseding the 121-digit E-029.
+- Scaling roadmap from 121 to 10^9 digits (estimate document, not a benchmark).
+- Failed: certification of the 178-bit factor of W_5(221)−1; initial W_m−2 identity guess; a d=3 cyclotomic-torus route (local order is not uniformly Φ_3(p)); BLS Theorem 21 remains inaccessible.
+
 ## 2026-12-14 · Session 06
 
 - Found and integrated the Session 05 package into `research/session-05/` and `scripts/session-05/` (reports, nine datasets, twelve scripts).
