@@ -1,0 +1,398 @@
+import type { ProgrammeMeta } from "@/lib/types";
+
+export const programmes: ProgrammeMeta[] = [
+  {
+    id: "A",
+    code: "PROGRAMME A",
+    name: "Low-Complexity Primality Testing",
+    shortName: "Primality Testing",
+    question:
+      "Can we develop a fundamentally simpler, more computationally efficient and energy-efficient method for determining whether an arbitrary large integer is prime?",
+    objective:
+      "Reduce the work needed to establish primality — not the confidence of a guess, but the cost of a proof.",
+    stance:
+      "A test that says 'probably prime' is not a proof. We treat probable primality, deterministic proof and certificate cost as three different objects, and we never let one masquerade as another.",
+    domains: [
+      "Primality testing",
+      "Computational number theory",
+      "Algebraic number theory",
+      "Computational complexity",
+      "Cryptographic mathematics",
+    ],
+    objectives: [
+      {
+        title: "Foundations",
+        detail:
+          "Separate exact characterisations of primality from practical filters, and define precisely what a certificate must contain.",
+      },
+      {
+        title: "Benchmarking",
+        detail:
+          "Compare algorithms at equal input size and equal correctness guarantee, counting modular multiplications as well as wall-clock time.",
+      },
+      {
+        title: "Shortcut search",
+        detail:
+          "Audit alternative characterisations for the possibility of reducing computation rather than merely renaming the test.",
+      },
+      {
+        title: "New algorithms",
+        detail:
+          "Propose genuinely distinct tests or certificate schemes, each with a correctness analysis and an adversarial counterexample search.",
+      },
+      {
+        title: "Complexity and energy",
+        detail:
+          "Keep asymptotic complexity, practical runtime, memory and energy consumption separate. No energy claim without measurement.",
+      },
+      {
+        title: "Certificates",
+        detail:
+          "Study the asymmetry between generating and verifying a proof, including Pocklington, Pratt and elliptic-curve certificates.",
+      },
+    ],
+    approaches: [
+      {
+        name: "Trial division",
+        kind: "Deterministic",
+        complexity: "O(√N) divisions = O(2^{b/2}) for b-bit N",
+        certificate: "Complete search up to √N; a found factor is a compositeness proof",
+        role: "Correctness baseline, unusable beyond small N",
+      },
+      {
+        name: "Fermat test",
+        kind: "Probabilistic (deterministic only with extra structure)",
+        complexity: "O(k log N) modular multiplications for k bases",
+        certificate: "None: a Carmichael number passes every coprime base",
+        role: "Historical foundation; illustrates why a necessary condition is not a test",
+      },
+      {
+        name: "Miller–Rabin",
+        kind: "Probabilistic; deterministic for bounded ranges or under ERH",
+        complexity: "O(k log N · M(N)) bit operations",
+        certificate: "A witness is a compositeness proof; a pass is not a primality proof",
+        role: "Practical workhorse and standard screening test",
+      },
+      {
+        name: "Solovay–Strassen",
+        kind: "Probabilistic",
+        complexity: "O(k log N · M(N)), plus Jacobi symbols",
+        certificate: "Euler–Jacobi contradiction proves compositeness",
+        role: "Theoretical benchmark with a clean 1/2 error bound",
+      },
+      {
+        name: "AKS",
+        kind: "Deterministic",
+        complexity: "Polynomial in log N, with large degree and constants",
+        certificate: "A polynomial congruence certificate",
+        role: "Proves PRIMES is in P; not competitive in practice",
+      },
+      {
+        name: "ECPP",
+        kind: "Deterministic given curve construction; heuristic expected time",
+        complexity: "Heuristic polynomial in log N; no unconditional polynomial bound",
+        certificate: "A chain of elliptic curves with certified orders and points",
+        role: "Practical proof for large numbers with compact certificates",
+      },
+      {
+        name: "Pocklington / Lucas / Pratt",
+        kind: "Deterministic given the factorisation of N−1",
+        complexity: "Polynomial verification; generation requires factoring N−1",
+        certificate: "Factored part F > √N with witnesses for each prime factor",
+        role: "The certificate route, and the bridge to Programme B",
+      },
+      {
+        name: "Specialised tests",
+        kind: "Deterministic for narrow families",
+        complexity: "Lucas–Lehmer: p−2 squarings for M_p; Proth: one exponentiation",
+        certificate: "Lucas–Lehmer residue, Proth witness, Pepin witness",
+        role: "Structure buys proof: the clearest link between the programmes",
+      },
+    ],
+    openProblems: [
+      {
+        title: "Practical deterministic polynomial-time test",
+        detail:
+          "AKS is polynomial but impractical; ECPP is practical but not unconditionally polynomial. Is there a test with both properties?",
+        status: "Open",
+      },
+      {
+        title: "Baillie–PSW",
+        detail:
+          "No composite is known that passes base-2 strong MR and a strong Lucas test. Is there one?",
+        status: "Open",
+      },
+      {
+        title: "Cheap certificate generation",
+        detail:
+          "Verification of an N−1 certificate is cheap; generating one requires factoring N−1. Can partial factorisations with F > √N be leveraged systematically?",
+        status: "Open",
+      },
+      {
+        title: "Unconditional ECPP complexity",
+        detail:
+          "ECPP's expected runtime rests on heuristics about elliptic curve orders. Can it be made unconditionally polynomial?",
+        status: "Open",
+      },
+      {
+        title: "Energy per proven prime",
+        detail:
+          "There is no standard benchmark for joules per deterministic proof. We define a protocol in note A5 but cannot measure it on this hardware.",
+        status: "Methodology",
+      },
+    ],
+    notes: [
+      {
+        id: "A1",
+        title: "Foundations audit: what actually establishes primality?",
+        body: [
+          "An integer N ≥ 2 is prime when it has no divisor d with 2 ≤ d ≤ √N. This is an exact definition, but it is also an algorithm: trial division decides primality in O(√N) divisions, which is exponential in the bit length b = log2 N. Everything that follows is an attempt to avoid that exhaustive search.",
+          "There are many exact characterisations. Wilson: N is prime iff (N−1)! ≡ −1 (mod N). Euler: N is prime iff φ(N) = N−1. The divisor function version: N is prime iff σ(N) = N+1. Group-theoretic: N is prime iff (Z/NZ)× is cyclic of order N−1. These are theorems, but each is computationally at least as hard as factoring or as a huge factorial: evaluating φ or the group structure requires the prime factorisation of N. They tell us what primality is, not how to test it cheaply.",
+          "The practical tests are contrapositive. Fermat's little theorem says a^{N−1} ≡ 1 (mod N) for prime N and gcd(a,N)=1. If the congruence fails, N is composite, and the failure is a certificate of compositeness. If it holds, N is a Fermat probable prime to base a. Carmichael numbers pass for every coprime base, so this can never be a proof by itself.",
+          "Miller–Rabin strengthens the test using the factorisation N−1 = 2^s d with d odd. A prime must have a^d ≡ 1 or a^{2^r d} ≡ −1 for some r < s. For odd composite N, at most 1/4 of bases are strong liars (Rabin), so k independent bases give error at most 4^{−k}. Solovay–Strassen uses the Euler criterion a^{(N−1)/2} ≡ (a/N) (mod N) and has error at most 1/2. These are filters with quantified error, not proofs.",
+          "A primality certificate is a short object that a verifier can check. Pratt's certificate is a chain: N is prime if a has order N−1, which requires the factorisation of N−1 and recursively certified prime factors. Pocklington needs only a factored part F of N−1 with F > √N, plus witnesses. Lucas–Lehmer is the N+1 analogue for Mersenne numbers. ECPP replaces N−1 by the order of a point on an elliptic curve. AKS gives a polynomial congruence certificate. The certificate model is the right abstraction: it separates 'is this number prime?' from 'is this proof short and cheap to check?'.",
+          "The dominant cost in every exponentiation-based test is modular multiplication. With schoolbook multiplication the cost per multiplication is O(b²), with Karatsuba O(b^{1.585}), and with FFT-type methods O(b log b log log b). A Miller–Rabin test with k bases uses about k·b squarings and k·b/2 multiplications. Trial division, by contrast, uses up to 2^{b/2} divisions. This is why the exponentiation-based methods win decisively for b beyond a few hundred bits, and why any real improvement must reduce the number of exponentiations, their length, or the cost of the certificate they replace.",
+          "Probable primality and proven primality are different states. A probable prime has survived a set of filters; a pseudoprime has survived them while being composite. A proven prime has a checked certificate. For N < 2^64 the strong test to a suitable fixed base set is deterministic, which is a bounded-range theorem, not a general one. Under ERH, Miller's test with O(log² N) bases is deterministic. Neither gives an unconditional practical proof for arbitrary N. Baillie–PSW has no known counterexample and no proof.",
+          "The audit's conclusion is narrow and useful: the only characterisation that becomes cheap with extra information is the order/certificate one. If N−1 is fully factored, verification is polynomial. The expensive part is generating that factorisation. Therefore Programme A should not hunt for a magical closed-form predicate; it should attack certificate generation, reuse of exponentiation chains, and structured inputs where N±1 is smooth. That is exactly what Programme B can supply.",
+        ],
+      },
+      {
+        id: "A3",
+        title: "Shortcut audit: which characterisations could reduce work?",
+        body: [
+          "We tested each classical characterisation against a simple question: what would it cost to evaluate, and what extra information would make it cheap?",
+          "Wilson's theorem requires (N−1)! mod N, which is Θ(N) multiplications even with fast factorial algorithms. It is worse than trial division in the relevant regime and gives no certificate shorter than the computation itself. Verdict: no shortcut.",
+          "φ(N) = N−1 and σ(N) = N+1 require the prime factorisation of N. Computing either is at least as hard as factoring, and factoring is not known to be feasible at cryptographic sizes. The same applies to deciding whether (Z/NZ)× is cyclic of order N−1. Verdict: these are reformulations, not tests.",
+          "Quadratic-character conditions are more interesting because they are cheap: the Jacobi symbol costs O(log N). But Euler's criterion is only an equivalence for prime moduli. For composite N the Jacobi symbol can agree with the power residue, which is exactly the Solovay–Strassen false positive. Verdict: cheap necessary conditions, no sufficiency.",
+          "Order-based conditions are the exception. If the full factorisation of N−1 is known, finding a with order exactly N−1 proves primality (Lucas). If a factored part F > √N is known, Pocklington proves it. Verification costs a handful of exponentiations, while generation costs the factorisation. This is a genuine asymmetry: the prover does the expensive work once, the verifier checks cheaply. Verdict: the only direction where a mathematical shortcut changes the cost profile.",
+          "That redirects the programme. A faster test for arbitrary N would need a way to obtain a certificate without factoring N−1 (ECPP is one such route) or a proof that a cheap filter is complete (Baillie–PSW would be one). Both are open. In the meantime, structured N with smooth N±1 are the natural laboratory, which is why the two programmes are independent but not isolated.",
+        ],
+      },
+      {
+        id: "A5",
+        title: "Energy measurement methodology (and what this machine cannot measure)",
+        body: [
+          "Asymptotic complexity, wall-clock time, memory and energy are four different claims. This note defines what would be needed to make the fourth one honestly.",
+          "A valid energy comparison fixes the hardware, the CPU frequency governor, the number of active cores and the input distribution. It measures package energy (RAPL on Linux, powermetrics on macOS, or an external wall meter) at fine granularity, repeats at least 30 times per configuration, and reports the median with a bootstrap confidence interval. It compares algorithms at equal correctness: a probabilistic test with error 4^{−k} is not equal to a deterministic proof with the same runtime. It also reports the energy of the whole task, including certificate verification, not just the hot loop.",
+          "Operation counts are the hardware-independent proxy we can report here: exact numbers of modular squarings and multiplications. They are reproducible on any machine. Wall-clock times are reported with the hardware string, but they are not portable.",
+          "This Windows host exposes no CPU package-energy counter, and no external meter is attached. Therefore this laboratory makes no energy claim at all. The energy column of every comparison is explicitly empty rather than estimated from runtime. The protocol above is the deliverable; the measurement is future work on suitable hardware.",
+          "The distinction matters for the project's ambition. An energy improvement is not implied by an asymptotic improvement, and a constant-factor reduction in modular multiplications may or may not survive the memory hierarchy. We will not advertise either without data.",
+        ],
+      },
+    ],
+  },
+  {
+    id: "B",
+    code: "PROGRAMME B",
+    name: "Structural Prime Generation",
+    shortName: "Prime Generation",
+    question:
+      "Can we discover mathematical structures, numerical representations, formulas or infinite families that guarantee the production of prime numbers?",
+    objective:
+      "Find structure strong enough that primality follows from the structure itself, rather than from a search that happens to succeed.",
+    stance:
+      "A finite computation can refute a universal claim but can never establish it. Every family carries an explicit status: prime for every parameter, prime for infinitely many, prime for some, probable prime, or composite. These are different claims and are never merged.",
+    domains: [
+      "Prime number theory",
+      "Structural prime generation",
+      "Modular arithmetic",
+      "Algebra",
+      "Positional representations",
+      "Mathematical proof",
+    ],
+    objectives: [
+      {
+        title: "Structure inventory",
+        detail:
+          "Enumerate digit, algebraic, exponential and recurrence structures, with precise definitions and parameter domains.",
+      },
+      {
+        title: "Obstruction sieve",
+        detail:
+          "For every family, determine the primes that divide entire residue classes, and remove those classes before searching.",
+      },
+      {
+        title: "Polynomial families",
+        detail:
+          "Understand why n²+n+41 works for 40 values, where it fails, and which parts are theorems versus heuristics.",
+      },
+      {
+        title: "New families",
+        detail:
+          "Propose families that are not renamed classics, and search for counterexamples before attempting a proof.",
+      },
+      {
+        title: "Infinitude versus universality",
+        detail:
+          "Never conflate 'every member is prime', 'infinitely many members are prime' and 'some member is prime'.",
+      },
+      {
+        title: "Billion-digit pathway",
+        detail:
+          "Model the arithmetic cost of a 10^9-digit proven prime and separate mathematical feasibility from EFF award eligibility.",
+      },
+    ],
+    approaches: [
+      {
+        name: "Palindromic numbers",
+        kind: "Digit structure",
+        complexity: "Even lengths forced composite by 11; odd lengths heuristic density",
+        certificate: "None in general; MR only",
+        role: "Clean example of an exact obstruction",
+      },
+      {
+        name: "Repdigits and repunits",
+        kind: "Digit structure",
+        complexity: "d·R_n composite for d>1; R_n requires prime n",
+        certificate: "Repunit certificates only in special cases",
+        role: "Shows how a family can be eliminated or reduced by elementary algebra",
+      },
+      {
+        name: "Polynomial families",
+        kind: "Algebraic",
+        complexity: "Prime divisors infinite (Schur); prime values conjectural (Bunyakovsky)",
+        certificate: "None; individual values need separate proofs",
+        role: "The central gap between provable and heuristic",
+      },
+      {
+        name: "Exponential families",
+        kind: "Exponential",
+        complexity: "2^n−1: Lucas–Lehmer deterministic; 2^n+1: only n a power of 2",
+        certificate: "Lucas–Lehmer, Proth, Pepin",
+        role: "Structure plus a specialised theorem gives actual proofs",
+      },
+      {
+        name: "Smooth-shift families",
+        kind: "Algebraic / exponential",
+        complexity: "N = c·2^n+1 has fully factored N−1",
+        certificate: "Lucas/Pocklington, Proth when c < 2^n",
+        role: "The main constructive bridge to Programme A",
+      },
+      {
+        name: "Recurrence sequences",
+        kind: "Recurrence",
+        complexity: "Pairwise coprimality gives infinitely many prime divisors, not prime terms",
+        certificate: "None in general",
+        role: "Distinguish a prime-producing process from prime values",
+      },
+      {
+        name: "Cyclotomic / Aurifeuillean",
+        kind: "Algebraic",
+        complexity: "Algebraic factorisations can force compositeness",
+        certificate: "Sometimes a complete factorisation",
+        role: "Structure as an obstruction, not only as a promise",
+      },
+      {
+        name: "Digit-pattern families",
+        kind: "Positional",
+        complexity: "Modular sieves over the exponent; heuristic density after screening",
+        certificate: "None; MR only unless N±1 is smooth",
+        role: "The search space for genuinely new constructions",
+      },
+    ],
+    openProblems: [
+      {
+        title: "Infinitely many primes n²+1",
+        detail: "Landau's fourth problem. No proof, no counterexample.",
+        status: "Open",
+      },
+      {
+        title: "Infinitely many palindromic primes",
+        detail: "Heuristically yes; the even-length obstruction is the only exact one known.",
+        status: "Open",
+      },
+      {
+        title: "Infinitely many Mersenne primes",
+        detail: "Open. Lucas–Lehmer proves individual cases but says nothing about infinitude.",
+        status: "Open",
+      },
+      {
+        title: "A family proven prime for all parameters",
+        detail:
+          "Impossible for nonconstant polynomials. Is there any infinite family with a non-trivial parameter and a universal primality proof?",
+        status: "Open",
+      },
+      {
+        title: "Billion-digit proven prime",
+        detail:
+          "Computationally conceivable only with enormous distributed resources; EFF rules require a deterministic proof and a published paper.",
+        status: "Open",
+      },
+    ],
+    notes: [
+      {
+        id: "B1",
+        title: "Numerical structure exploration: what survives elementary obstructions?",
+        body: [
+          "We classified candidate structures by the representation they use: decimal digits, binary digits, polynomial values, exponential values, cyclotomic values and recurrences. For each, the first question is not 'is it prime?' but 'can it ever be prime?'",
+          "Palindromes. A decimal palindrome of even length L has digits d_j = d_{L−1−j}. Since 10 ≡ −1 (mod 11), the value is congruent to the alternating digit sum. For even L the paired digits have opposite parity, so the sum cancels: 11 divides the number. The only possible even-length prime palindrome is 11 itself. Our enumeration to 10 digits found exactly zero even-length palindromic primes beyond 11 (E-004), and the counts for odd lengths were 15, 93, 668 and 5172 for 3, 5, 7 and 9 digits.",
+          "Repdigits. d·R_n with R_n = (10^n−1)/9 is divisible by d, and exceeds d for n ≥ 2. Hence it is composite for every d ≥ 2. Only d = 1, the repunits, can produce primes. This is a proof, not a pattern (PL-P-006 gives the repunit exponent condition).",
+          "Repunits. If R_n is prime then n is prime, because R_a divides R_{ab}. The converse is false. Searching prime exponents to 1000 reproduced the probable primes R_2 = 11, R_19, R_23 and R_317 (E-005). These are probable, not proven, at this lab; the classical proofs for the smaller ones use N−1 or N+1 certificates.",
+          "Fixed leading and trailing digits. The last digit of a prime above 5 lies in {1,3,7,9}; the digit sum must not be divisible by 3. These are necessary conditions, not structure. A family with fixed prefix and suffix is best treated as a polynomial in 10^k for a varying middle block, and screened modulo small primes using the period of 10 modulo p.",
+          "The general lesson: a representation is useful when it turns the primality question into an algebraic one. Digit symmetry alone gives obstructions (11, 3, 2, 5) but no guarantee. Algebraic families with known factorisations of N±1 do give guarantees of provability, though not of primality. That is the distinction the programme must keep sharp.",
+        ],
+      },
+      {
+        id: "B2",
+        title: "Modular obstruction analysis: the sieve before the search",
+        body: [
+          "For a family N(t) and a small prime p, the set of t with p | N(t) is often a union of residue classes. For digit families, 10^k mod p is periodic with period dividing ord_p(10); for polynomial families, it is the set of roots mod p. Computing these classes is cheap and eliminates most candidates before any exponentiation.",
+          "Examples with exact proofs. A decimal number with digit sum s is divisible by 3 iff 3 | s. An even-length palindrome is divisible by 11. A number ending in an even digit or 5 is composite. For P(a,b,k) = a·10^{2k}+b·10^k+a, the digit sum is 2a+b, and 10^k ≡ (−1)^k (mod 11), so 11 | P iff 2a+b ≡ 0 (mod 11) for even k or 2a−b ≡ 0 for odd k. In E-008, all classes with 2a+b ≡ 0 (mod 3) had zero probable primes, as forced.",
+          "For polynomial families, p | f(n) has at most deg f roots mod p unless f vanishes identically. Thus n²+1 is even for odd n and divisible by 5 for n ≡ ±2 (mod 5); n²+n+41 is divisible by 41 exactly when n ≡ 0 or 40 (mod 41). These classes reduce the search but do not eliminate the family.",
+          "For exponential families c·2^n+1, the residue of N mod p depends on n mod ord_p(2). This gives a periodic sieve in n. It explains why observed prime counts are higher than the naive 1/ln N density: the family avoids several small primes automatically.",
+          "The obstruction table is recorded per family in the experiments and conjectures. The rule is simple: never run a primality test on a candidate that a proven congruence already kills, and never mistake the absence of an obstruction for evidence of primality.",
+        ],
+      },
+      {
+        id: "B3",
+        title: "Polynomial prime families: the long run of n²+n+41 and its limits",
+        body: [
+          "Euler's polynomial f(n) = n²+n+41 is prime for n = 0..39, and f(40) = 41², f(41) = 41·43. This is not luck alone. Writing 4f(n) = (2n+1)² + 163, the discriminant is −163, and Q(√−163) has class number one. Rabinowitsch's theorem states that n²+n+p is prime for n = 0..p−2 exactly when Q(√(1−4p)) has class number one. The Heegner number 163 is the largest of the nine class-number-one imaginary quadratic fields, which is why the run is so long. It is still finite.",
+          "No nonconstant integer polynomial is prime for every integer n (PL-P-002). The proof is elementary: if p divides f(n0), then p divides f(n0 + kp) for every k, and for large k the value is larger than p and therefore composite. Long runs are compatible with this; universal runs are not.",
+          "For n²+1, the situation is different. It is Landau's fourth problem whether infinitely many values are prime. The obstruction analysis is exact: n odd gives an even value > 2, and n ≡ ±2 (mod 5) gives a value divisible by 5. Our count to 10^5 was 6656 probable primes (E-007), consistent with the Bateman–Horn heuristic but not evidence of infinitude.",
+          "For 2^n+1, algebra is decisive: if n has an odd factor m > 1, write n = ab with b odd; then 2^n+1 = (2^a)^b+1 is divisible by 2^a+1. Hence n must be a power of 2. The resulting Fermat numbers F_k = 2^{2^k}+1 begin 3, 5, 17, 257, 65537, and then F_5 = 4294967297 = 641 · 6700417. Only five Fermat primes are known, and it is unknown whether there are finitely many.",
+          "The general conjectures are Bunyakovsky (irreducible f with no fixed prime divisor takes infinitely many prime values), Schinzel's hypothesis H for tuples, and the Bateman–Horn asymptotic formula. All are open. We use them as heuristics with explicit labels, never as results.",
+        ],
+      },
+      {
+        id: "B4",
+        title: "Candidate families: definitions, evidence and honest statuses",
+        body: [
+          "Five families are registered. For each, the record contains a definition, a parameter domain, examples, a computational record, a counterexample search, a conjecture, a proof strategy and a status. None is proven to be prime for all parameters; several are proven composite for entire classes.",
+          "F1, centered palindromic triples: P(a,b,k) = a·10^{2k}+b·10^k+a. Exact obstructions come from 3 and 11. In E-008, over k = 1..100, the best digit class produced 9 probable primes and 67 of 90 classes produced none. The class (1,8) is the current leader. Status: probable primes only; no proof of infinitude.",
+          "F2, smooth-shift Proth numbers: N = c·2^n+1 with c small and fully factored. This family is special because N−1 is fully factored, so every probable prime can be certified by the Lucas criterion. E-009 found and proved 135 primes for ten values of c and n ≤ 1500. This is not a formula that guarantees primes; it is a family in which every found prime is cheap to prove. Status: individual members proven; infinitude conjectural.",
+          "F3, cyclotomic / Aurifeuillean values: Φ_m(x) evaluated at special x often factors algebraically. For example x⁴+4y⁴ = (x²−2xy+2y²)(x²+2xy+2y²), so the family is composite except for tiny cases. Status: obstruction results; the irreducible cofactors are the only interesting objects.",
+          "F4, Sylvester-type recurrence: s_{k+1} = s_k²−s_k+1. Terms are pairwise coprime, so the sequence produces infinitely many distinct prime divisors. Every odd prime divisor p of s_k (k ≥ 2) is 1 mod 6 (PL-P-008). The terms themselves are rarely prime. Status: proved divisor structure, open term-primality.",
+          "F5, prefix–suffix digit families: numbers with prescribed leading and trailing blocks and a variable middle. These are best analysed as N = A·10^k + M·10^r + B. The mod-3 and mod-11 conditions are computable exactly; primality evidence is MR-only. Status: exploratory, no conjecture strong enough to state yet.",
+          "The ranking is by mathematical content, not by the size of the numbers: F2 has proofs for its members, F1 has the cleanest new parameterised structure, F4 has the cleanest theorem about prime divisors, and F3 is mostly an obstruction machine.",
+        ],
+      },
+      {
+        id: "B5",
+        title: "Infinite prime generation: what is proven and what is not",
+        body: [
+          "There are four distinct claims that are often conflated: (i) every member of a family is prime; (ii) infinitely many members are prime; (iii) some member is prime; (iv) a member is a probable prime. Only (i)–(iii) are mathematical statements, and (iv) is a computational state.",
+          "For nonconstant integer polynomials, (i) is impossible (PL-P-002). Infinitude of prime divisors is a theorem (Schur): a nonconstant polynomial takes values with infinitely many distinct prime divisors. Infinitude of prime values is Bunyakovsky's conjecture and is open even for n²+1.",
+          "For linear polynomials an+b with gcd(a,b)=1, Dirichlet's theorem proves (ii). This is the strongest known infinitude result for a natural family of polynomial values. Green–Tao proves arbitrarily long arithmetic progressions of primes, but not that a fixed progression is all prime.",
+          "For exponential families, 2^n−1 is prime only for prime n, and each candidate is decidable by Lucas–Lehmer. Whether infinitely many are prime is open. For 2^n+1, only powers of 2 are possible, and whether infinitely many Fermat numbers are prime is open (five are known). For c·2^n+1 with fixed c, infinitude is a special case of Bateman–Horn, open.",
+          "For digit families, even-length palindromes are eliminated, but odd-length palindromic primes are only conjectured infinite. Repunit primes are conjectured infinite but unproven. In this laboratory, no discovered family has a proof of infinitely many prime members. The one family with proven individual primes is the smooth-shift family, because the proof is per member, not from the family structure alone.",
+          "The honest summary is that structure currently buys certificates, not infinitude. A proof of infinitude would require a new idea about the distribution of primes in a sparse sequence, which is far beyond the reach of this programme's initial tools.",
+        ],
+      },
+      {
+        id: "B6",
+        title: "Billion-digit construction: a cost model, not a claim",
+        body: [
+          "Target: a proven prime P ≥ 10^{999999999}. The EFF rules require a deterministic proof for a specific integer, a peer-reviewed published paper, and full disclosure; probable primes are explicitly ineligible. No construction in this laboratory qualifies, and none is claimed.",
+          "Let b = log2 P ≈ 3.32·10^9 bits. A Lucas–Lehmer or Proth-style test performs about b squarings modulo a b-bit number. With FFT multiplication, one squaring costs on the order of b log b word operations, up to a constant. The total is on the order of b² log b ≈ 3.5·10^20 word operations per candidate, before constants. At 10^10 word operations per second per core, that is about 1.1·10^10 core-seconds, or roughly 350 core-years for a single candidate.",
+          "That estimate is deliberately rough, but the conclusion is robust to constants: one candidate is a supercomputer-scale computation, and a prime must be found among many candidates. Sieving removes most candidates cheaply, but the survivor density is still governed by 1/ln P ≈ 4·10^{−10} before admissibility corrections. Even with deep sieving, the expected number of full tests is enormous.",
+          "Both routes in the project brief converge on the same bottleneck. Route 1 (a cheaper test) would have to reduce the b squarings, not the constant factor. Route 2 (a prime-producing construction) would need to guarantee primality from structure, which no known family does at unbounded size. The Mersenne and Proth families are the closest existing examples: they make the proof cheap to verify, but they do not make the search cheap.",
+          "For calibration, the largest known primes are in the tens of millions of digits, and EFF's 100-million-digit and billion-digit prizes remain unawarded according to its rules page. Going from 10^8 to 10^9 digits multiplies the per-candidate work by roughly a hundred, and requires many candidates. This is why the billion-digit objective is a long-term constraint on the research, not an experiment that can be run now.",
+          "The only honest pathway is: find a structural theorem that makes a huge prime certifiable without a full exponentiation chain, or accept a massive distributed computation. The first is a mathematical problem; the second is an engineering and resource problem. We keep them separate.",
+        ],
+      },
+    ],
+  },
+];
+
+export const programmeById = (id: "A" | "B") => programmes.find((p) => p.id === id)!;

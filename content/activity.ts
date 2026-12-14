@@ -1,0 +1,115 @@
+import type { Activity } from "@/lib/types";
+
+export const activity: Activity[] = [
+  {
+    date: "2026-12-14",
+    kind: "Infrastructure",
+    title: "PRIME LAB research site initialised",
+    detail:
+      "Next.js 16 + TypeScript + Tailwind 4, static-first, CPU-only, with typed records for tasks, conjectures, experiments, proofs and library entries.",
+    href: "/",
+  },
+  {
+    date: "2026-12-14",
+    kind: "Infrastructure",
+    title: "Record schema and JSON/Markdown export online",
+    detail: "Every research record is exportable from a single endpoint; the schema is versioned in Git.",
+    href: "/library",
+  },
+  {
+    date: "2026-12-14",
+    kind: "Task",
+    title: "20 research tasks registered across two programmes",
+    detail:
+      "Programme A: foundations, benchmarks, shortcut search, proposals, energy methodology. Programme B: structures, obstructions, polynomials, new families, infinitude, billion-digit pathway. Plus four shared tasks.",
+    href: "/tasks",
+  },
+  {
+    date: "2026-12-14",
+    kind: "Experiment",
+    title: "E-001 to E-003: probabilistic tests audited",
+    detail:
+      "Zero false positives for 5-base MR and SS below 100000; Fermat fooled by two composites; smallest base-2 strong pseudoprime 2047; base 2 and 3: 1373653.",
+    href: "/experiments",
+  },
+  {
+    date: "2026-12-14",
+    kind: "Experiment",
+    title: "E-002: cost profile measured to 1024 bits",
+    detail:
+      "At 1024 bits, 12-base MR took ~517 ms and 18942 modular multiplications; trial division exhausted its 10^6 cap without deciding.",
+    href: "/experiments",
+  },
+  {
+    date: "2026-12-14",
+    kind: "Experiment",
+    title: "E-004 to E-006: digit families screened",
+    detail:
+      "Palindrome probable primes to 10 digits: 15, 93, 668, 5172 at odd lengths and 0 at every even length > 2. Repunit probable primes: R_2, R_19, R_23, R_317. All 2392 tested repdigits composite.",
+    href: "/experiments",
+  },
+  {
+    date: "2026-12-14",
+    kind: "Experiment",
+    title: "E-007: Euler polynomial run of 40 reproduced",
+    detail:
+      "n²+n+41 prime for 0 ≤ n ≤ 39, first composite at 40. 6656 probable primes n²+1 below 10^5. F_5 = 641 · 6700417 verified.",
+    href: "/experiments",
+  },
+  {
+    date: "2026-12-14",
+    kind: "Experiment",
+    title: "E-008: centered palindromes, 90 classes to k=100",
+    detail:
+      "16 classes hit by the 11 obstruction; 67 of 90 classes had no probable prime; the best class (1,8) had 9. Every class with digit sum divisible by 3 had zero primes.",
+    href: "/experiments",
+  },
+  {
+    date: "2026-12-14",
+    kind: "Experiment",
+    title: "E-009: 135 primes proven by Lucas certificates",
+    detail:
+      "For N = c·2^n+1 with c ∈ {3,...,27} and n ≤ 1500, every Miller–Rabin pass was upgraded to a deterministic proof because N−1 is fully factored.",
+    href: "/experiments",
+  },
+  {
+    date: "2026-12-14",
+    kind: "Experiment",
+    title: "E-010 to E-012: deterministic and pseudoprime baselines",
+    detail:
+      "15 Mersenne primes for p ≤ 2000 reproduced by Lucas–Lehmer; Sylvester terms s_0..s_7 factorised; 245 Fermat and 46 strong base-2 pseudoprimes below 10^6.",
+    href: "/experiments",
+  },
+  {
+    date: "2026-12-14",
+    kind: "Conjecture",
+    title: "8 conjectures registered with explicit statuses",
+    detail:
+      "Including Baillie–PSW (computationally supported), infinitude of palindromic primes and of n²+1 primes (open), and the centered-palindrome class conjecture (computationally supported only).",
+    href: "/conjectures",
+  },
+  {
+    date: "2026-12-14",
+    kind: "Proof",
+    title: "9 proof records: 8 proven lemmas, 1 explicit attempt",
+    detail:
+      "Including even-length palindromes divisible by 11, nonconstant polynomials never prime everywhere, 641 | F_5, Wilson's theorem, and the Sylvester divisor residue theorem. The centered-palindrome infinitude record is marked as a failed-to-close attempt, not a proof.",
+    href: "/proofs",
+  },
+  {
+    date: "2026-12-14",
+    kind: "Note",
+    title: "Programme notes A1, A3, A5 and B1–B6 published",
+    detail:
+      "Foundations audit, shortcut audit, energy methodology, structure exploration, obstruction analysis, polynomial families, candidate families, infinitude status and the billion-digit cost model.",
+    href: "/programmes",
+  },
+  {
+    date: "2026-12-14",
+    kind: "Task",
+    title: "EFF award requirements reviewed",
+    detail:
+      "The 10^9-digit prize is $250,000 and requires a deterministic proof of a specific prime, a peer-reviewed published paper and full disclosure. Methods alone are explicitly ineligible.",
+    href: "/tasks",
+  },
+];
