@@ -17,7 +17,6 @@ export function SiteHeader() {
           <span className="font-serif text-[1.35rem] leading-none tracking-tight text-paper">
             PRIME<span className="text-signal">·</span>LAB
           </span>
-          <span className="label hidden md:inline">Independent mathematical research</span>
         </Link>
         <nav aria-label="Primary" className="flex flex-wrap items-center gap-x-5 gap-y-2">
           {links.map((link) => (
