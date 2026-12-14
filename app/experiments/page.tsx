@@ -35,7 +35,7 @@ export default function ExperimentsPage() {
                   <span className="font-mono text-xs text-signal">{e.id}</span>
                   <StatusBadge status={e.status} />
                   <Label>Programme {e.programme.toUpperCase()}</Label>
-                  <Label className="text-faint">{(e.runtimeMs / 1000).toFixed(2)} s</Label>
+                  <Label className="text-faint">{e.runtimeMs > 0 ? `${(e.runtimeMs / 1000).toFixed(2)} s` : "runtime not recorded"}</Label>
                 </div>
                 <h2 className="mt-3 max-w-3xl font-serif text-2xl leading-snug text-paper sm:text-3xl">{e.title}</h2>
 

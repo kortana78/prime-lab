@@ -1,5 +1,21 @@
 # Research changelog
 
+## 2026-12-14 · Session 06
+
+- Found and integrated the Session 05 package into `research/session-05/` and `scripts/session-05/` (reports, nine datasets, twelve scripts).
+- Published PL-P-021..027 and E-023..E-030 on the site, including the 121-digit V_64(77) prime.
+- Independently rechecked the 121-digit certificate with separate ring arithmetic; DRC code cross-checked on 619 fresh random cases (0 mismatches).
+- PL-P-028 · factor-count bound Ω(W_m) ≤ log W_m/log(2^(m+2)−1).
+- Scaling search: larger probable primes found (up to 782 bits) but none certifiable with available factors; no new proven prime.
+- BLS Theorem 21 could not be read (AMS HTTP 403, no mirror); no implementation attempted.
+- Tasks: A12 completed; B11 and S5 added.
+
+## 2026-12-14 · Session 05 (integrated package)
+
+- Lenstra DRC implemented and validated (1,118,433 cases, 0 mismatches).
+- PL-P-021..027; E-023..E-030; 402-bit / 121-digit Lucas prime; multi-factor norm-one certificates and composite controls.
+- Source package: `prime-lab-session-05 (2).zip`; integrated copy under `research/session-05/`.
+
 ## 2026-12-14 · Session 04
 
 - Added `research/session-04/` (reports, literature comparison, experiments E-021/E-022) and `scripts/explore-digit-cyclotomic.py`.

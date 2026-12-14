@@ -48,11 +48,11 @@ app/
   api/export/route.ts      JSON / Markdown export for every record type
 components/                UI primitives, KaTeX renderer, record layout
 content/                   Research records (typed)
-  programmes.ts            Programme metadata and long-form notes A1–A8, B1–B10
-  tasks.ts                 26 tasks
+  programmes.ts            Programme metadata and long-form notes A1–A9, B1–B11
+  tasks.ts                 28 tasks
   conjectures.ts           12 conjectures
-  experiments.ts           22 experiment records
-  proofs.ts                20 proof records
+  experiments.ts           30 experiment records
+  proofs.ts                28 proof records
   library.ts               32 library entries
   activity.ts              Research activity feed
 lib/types.ts               Record schema

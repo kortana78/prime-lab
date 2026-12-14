@@ -1,0 +1,148 @@
+{
+  "experiment": "E-026",
+  "families": {
+    "P(1,0,k)": "10^(2k)+1 = 100^k+1; prime values require k a power of two",
+    "P(9,2,k)": "9*10^(2k)+2*10^k+9; even k composite by the session-04 factorization"
+  },
+  "verified_prime_certificates": [
+    {
+      "N": "101",
+      "digits": 3,
+      "N_minus_1_factorization": {
+        "2": 2,
+        "5": 2
+      },
+      "witness_checks": {
+        "2": {
+          "exponent": 2,
+          "witness": 2,
+          "fermat_residue": 1,
+          "gcd": 1
+        },
+        "5": {
+          "exponent": 2,
+          "witness": 2,
+          "fermat_residue": 1,
+          "gcd": 1
+        }
+      },
+      "status": "Pocklington certificate verified"
+    },
+    {
+      "N": "929",
+      "digits": 3,
+      "N_minus_1_factorization": {
+        "2": 5,
+        "29": 1
+      },
+      "witness_checks": {
+        "2": {
+          "exponent": 5,
+          "witness": 3,
+          "fermat_residue": 1,
+          "gcd": 1
+        },
+        "29": {
+          "exponent": 1,
+          "witness": 2,
+          "fermat_residue": 1,
+          "gcd": 1
+        }
+      },
+      "status": "Pocklington certificate verified"
+    },
+    {
+      "N": "9002009",
+      "digits": 7,
+      "N_minus_1_factorization": {
+        "2": 3,
+        "379": 1,
+        "2969": 1
+      },
+      "witness_checks": {
+        "2": {
+          "exponent": 3,
+          "witness": 3,
+          "fermat_residue": 1,
+          "gcd": 1
+        },
+        "379": {
+          "exponent": 1,
+          "witness": 2,
+          "fermat_residue": 1,
+          "gcd": 1
+        },
+        "2969": {
+          "exponent": 1,
+          "witness": 2,
+          "fermat_residue": 1,
+          "gcd": 1
+        }
+      },
+      "status": "Pocklington certificate verified"
+    },
+    {
+      "N": "90000200009",
+      "digits": 11,
+      "N_minus_1_factorization": {
+        "2": 3,
+        "19": 1,
+        "647": 1,
+        "915157": 1
+      },
+      "witness_checks": {
+        "2": {
+          "exponent": 3,
+          "witness": 3,
+          "fermat_residue": 1,
+          "gcd": 1
+        },
+        "19": {
+          "exponent": 1,
+          "witness": 2,
+          "fermat_residue": 1,
+          "gcd": 1
+        },
+        "647": {
+          "exponent": 1,
+          "witness": 2,
+          "fermat_residue": 1,
+          "gcd": 1
+        },
+        "915157": {
+          "exponent": 1,
+          "witness": 2,
+          "fermat_residue": 1,
+          "gcd": 1
+        }
+      },
+      "status": "Pocklington certificate verified"
+    }
+  ],
+  "exact_composite_examples": [
+    {
+      "family": "P(1,0,k)",
+      "k": 2,
+      "N": "10001",
+      "factorization": "73*137"
+    },
+    {
+      "family": "P(1,0,k)",
+      "k": 4,
+      "N": "100000001",
+      "factorization": "17*5882353"
+    },
+    {
+      "family": "P(9,2,k)",
+      "k": 2,
+      "factorization": "(3*10^2+4*10+3)*(3*10^2-4*10+3)"
+    },
+    {
+      "family": "P(9,2,k)",
+      "k": 7,
+      "N": "900000020000009",
+      "factorization": "89*107*10289*9185347"
+    }
+  ],
+  "interpretation": "The individual primes are deterministic Pocklington proofs. Finite examples do not imply infinitely many prime terms."
+}

@@ -1,0 +1,1032 @@
+{
+  "experiment": "E-027",
+  "method": "Same-algebra N+1 norm-one order aggregation and two-class primality decision",
+  "rows": [
+    {
+      "t": 3,
+      "m": 3,
+      "index": 8,
+      "N": "2207",
+      "digits": 4,
+      "bits": 12,
+      "N_plus_1_factorization": {
+        "2": 5,
+        "3": 1,
+        "23": 1
+      },
+      "N_plus_1_prime_certificates": {
+        "2": {
+          "n": "2",
+          "method": "trial_division",
+          "trial_bound": 1,
+          "prime": true
+        },
+        "3": {
+          "n": "3",
+          "method": "trial_division",
+          "trial_bound": 1,
+          "prime": true
+        },
+        "23": {
+          "n": "23",
+          "method": "trial_division",
+          "trial_bound": 4,
+          "prime": true
+        }
+      },
+      "Q2": "32",
+      "Qodd": "69",
+      "Q": "2208",
+      "Q_divides_N_plus_1": true,
+      "automatic_z_witness": {
+        "ring_parameter_t": 3,
+        "z": [
+          0,
+          1
+        ],
+        "norm": 1,
+        "z_to_Q2": [
+          1,
+          0
+        ],
+        "z_to_Q2_over_2": [
+          2206,
+          0
+        ],
+        "gcd_norm(z^(Q2/2)-1,N)": "1"
+      },
+      "odd_product_witness": {
+        "h": [
+          "1951",
+          "766"
+        ],
+        "h_norm": 1,
+        "h_to_Qodd": [
+          1,
+          0
+        ],
+        "gcd_checks": {
+          "3": {
+            "exponent": 23,
+            "gcd": "1"
+          },
+          "23": {
+            "exponent": 3,
+            "gcd": "1"
+          }
+        },
+        "random_trials": 1
+      },
+      "residues": [
+        1,
+        2207
+      ],
+      "M_cubed_gt_N": true,
+      "method": "direct residue representatives (Q>=N)",
+      "divisors_class_plus": [
+        "1"
+      ],
+      "divisors_class_minus": [
+        "2207"
+      ],
+      "proper_divisors": [],
+      "decision": "prime"
+    },
+    {
+      "t": 5,
+      "m": 4,
+      "index": 16,
+      "N": "77132286527",
+      "digits": 11,
+      "bits": 37,
+      "N_plus_1_factorization": {
+        "2": 6,
+        "3": 1,
+        "11": 1,
+        "263": 1,
+        "138863": 1
+      },
+      "N_plus_1_prime_certificates": {
+        "2": {
+          "n": "2",
+          "method": "trial_division",
+          "trial_bound": 1,
+          "prime": true
+        },
+        "3": {
+          "n": "3",
+          "method": "trial_division",
+          "trial_bound": 1,
+          "prime": true
+        },
+        "11": {
+          "n": "11",
+          "method": "trial_division",
+          "trial_bound": 3,
+          "prime": true
+        },
+        "263": {
+          "n": "263",
+          "method": "trial_division",
+          "trial_bound": 16,
+          "prime": true
+        },
+        "138863": {
+          "n": "138863",
+          "method": "trial_division",
+          "trial_bound": 372,
+          "prime": true
+        }
+      },
+      "Q2": "64",
+      "Qodd": "1205191977",
+      "Q": "77132286528",
+      "Q_divides_N_plus_1": true,
+      "automatic_z_witness": {
+        "ring_parameter_t": 5,
+        "z": [
+          0,
+          1
+        ],
+        "norm": 1,
+        "z_to_Q2": [
+          1,
+          0
+        ],
+        "z_to_Q2_over_2": [
+          77132286526,
+          0
+        ],
+        "gcd_norm(z^(Q2/2)-1,N)": "1"
+      },
+      "odd_product_witness": {
+        "h": [
+          "22284131851",
+          "33822159057"
+        ],
+        "h_norm": 1,
+        "h_to_Qodd": [
+          1,
+          0
+        ],
+        "gcd_checks": {
+          "3": {
+            "exponent": 401730659,
+            "gcd": "1"
+          },
+          "11": {
+            "exponent": 109562907,
+            "gcd": "1"
+          },
+          "263": {
+            "exponent": 4582479,
+            "gcd": "1"
+          },
+          "138863": {
+            "exponent": 8679,
+            "gcd": "1"
+          }
+        },
+        "random_trials": 1
+      },
+      "residues": [
+        1,
+        77132286527
+      ],
+      "M_cubed_gt_N": true,
+      "method": "direct residue representatives (Q>=N)",
+      "divisors_class_plus": [
+        "1"
+      ],
+      "divisors_class_minus": [
+        "77132286527"
+      ],
+      "proper_divisors": [],
+      "decision": "prime"
+    },
+    {
+      "t": 13,
+      "m": 3,
+      "index": 8,
+      "N": "777684767",
+      "digits": 9,
+      "bits": 30,
+      "N_plus_1_factorization": {
+        "2": 5,
+        "3": 1,
+        "7": 1,
+        "73": 1,
+        "83": 1,
+        "191": 1
+      },
+      "N_plus_1_prime_certificates": {
+        "2": {
+          "n": "2",
+          "method": "trial_division",
+          "trial_bound": 1,
+          "prime": true
+        },
+        "3": {
+          "n": "3",
+          "method": "trial_division",
+          "trial_bound": 1,
+          "prime": true
+        },
+        "7": {
+          "n": "7",
+          "method": "trial_division",
+          "trial_bound": 2,
+          "prime": true
+        },
+        "73": {
+          "n": "73",
+          "method": "trial_division",
+          "trial_bound": 8,
+          "prime": true
+        },
+        "83": {
+          "n": "83",
+          "method": "trial_division",
+          "trial_bound": 9,
+          "prime": true
+        },
+        "191": {
+          "n": "191",
+          "method": "trial_division",
+          "trial_bound": 13,
+          "prime": true
+        }
+      },
+      "Q2": "32",
+      "Qodd": "24302649",
+      "Q": "777684768",
+      "Q_divides_N_plus_1": true,
+      "automatic_z_witness": {
+        "ring_parameter_t": 13,
+        "z": [
+          0,
+          1
+        ],
+        "norm": 1,
+        "z_to_Q2": [
+          1,
+          0
+        ],
+        "z_to_Q2_over_2": [
+          777684766,
+          0
+        ],
+        "gcd_norm(z^(Q2/2)-1,N)": "1"
+      },
+      "odd_product_witness": {
+        "h": [
+          "727216305",
+          "702810932"
+        ],
+        "h_norm": 1,
+        "h_to_Qodd": [
+          1,
+          0
+        ],
+        "gcd_checks": {
+          "3": {
+            "exponent": 8100883,
+            "gcd": "1"
+          },
+          "7": {
+            "exponent": 3471807,
+            "gcd": "1"
+          },
+          "73": {
+            "exponent": 332913,
+            "gcd": "1"
+          },
+          "83": {
+            "exponent": 292803,
+            "gcd": "1"
+          },
+          "191": {
+            "exponent": 127239,
+            "gcd": "1"
+          }
+        },
+        "random_trials": 2
+      },
+      "residues": [
+        1,
+        777684767
+      ],
+      "M_cubed_gt_N": true,
+      "method": "direct residue representatives (Q>=N)",
+      "divisors_class_plus": [
+        "1"
+      ],
+      "divisors_class_minus": [
+        "777684767"
+      ],
+      "proper_divisors": [],
+      "decision": "prime"
+    },
+    {
+      "t": 17,
+      "m": 5,
+      "index": 32,
+      "N": "2118487888418077268140675115201368601087",
+      "digits": 40,
+      "bits": 131,
+      "N_plus_1_factorization": {
+        "2": 9,
+        "3": 2,
+        "11": 1,
+        "13": 1,
+        "18913": 1,
+        "41183": 1,
+        "813121": 1,
+        "1496467871": 1,
+        "3392161343": 1
+      },
+      "N_plus_1_prime_certificates": {
+        "2": {
+          "n": "2",
+          "method": "trial_division",
+          "trial_bound": 1,
+          "prime": true
+        },
+        "3": {
+          "n": "3",
+          "method": "trial_division",
+          "trial_bound": 1,
+          "prime": true
+        },
+        "11": {
+          "n": "11",
+          "method": "trial_division",
+          "trial_bound": 3,
+          "prime": true
+        },
+        "13": {
+          "n": "13",
+          "method": "trial_division",
+          "trial_bound": 3,
+          "prime": true
+        },
+        "18913": {
+          "n": "18913",
+          "method": "trial_division",
+          "trial_bound": 137,
+          "prime": true
+        },
+        "41183": {
+          "n": "41183",
+          "method": "trial_division",
+          "trial_bound": 202,
+          "prime": true
+        },
+        "813121": {
+          "n": "813121",
+          "method": "trial_division",
+          "trial_bound": 901,
+          "prime": true
+        },
+        "1496467871": {
+          "n": "1496467871",
+          "method": "pocklington",
+          "F": "1496467870",
+          "cofactor": "1",
+          "factors": [
+            {
+              "q": "2",
+              "exponent": 1,
+              "certificate": {
+                "n": "2",
+                "method": "trial_division",
+                "trial_bound": 1,
+                "prime": true
+              }
+            },
+            {
+              "q": "5",
+              "exponent": 1,
+              "certificate": {
+                "n": "5",
+                "method": "trial_division",
+                "trial_bound": 2,
+                "prime": true
+              }
+            },
+            {
+              "q": "149646787",
+              "exponent": 1,
+              "certificate": {
+                "n": "149646787",
+                "method": "pocklington",
+                "F": "244122",
+                "cofactor": "613",
+                "factors": [
+                  {
+                    "q": "2",
+                    "exponent": 1,
+                    "certificate": {
+                      "n": "2",
+                      "method": "trial_division",
+                      "trial_bound": 1,
+                      "prime": true
+                    }
+                  },
+                  {
+                    "q": "3",
+                    "exponent": 1,
+                    "certificate": {
+                      "n": "3",
+                      "method": "trial_division",
+                      "trial_bound": 1,
+                      "prime": true
+                    }
+                  },
+                  {
+                    "q": "23",
+                    "exponent": 1,
+                    "certificate": {
+                      "n": "23",
+                      "method": "trial_division",
+                      "trial_bound": 4,
+                      "prime": true
+                    }
+                  },
+                  {
+                    "q": "29",
+                    "exponent": 1,
+                    "certificate": {
+                      "n": "29",
+                      "method": "trial_division",
+                      "trial_bound": 5,
+                      "prime": true
+                    }
+                  },
+                  {
+                    "q": "61",
+                    "exponent": 1,
+                    "certificate": {
+                      "n": "61",
+                      "method": "trial_division",
+                      "trial_bound": 7,
+                      "prime": true
+                    }
+                  }
+                ],
+                "witnesses": {
+                  "2": 2,
+                  "3": 2,
+                  "23": 2,
+                  "29": 2,
+                  "61": 2
+                }
+              }
+            }
+          ],
+          "witnesses": {
+            "2": 13,
+            "5": 2,
+            "149646787": 2
+          }
+        },
+        "3392161343": {
+          "n": "3392161343",
+          "method": "pocklington",
+          "F": "3392161342",
+          "cofactor": "1",
+          "factors": [
+            {
+              "q": "2",
+              "exponent": 1,
+              "certificate": {
+                "n": "2",
+                "method": "trial_division",
+                "trial_bound": 1,
+                "prime": true
+              }
+            },
+            {
+              "q": "1696080671",
+              "exponent": 1,
+              "certificate": {
+                "n": "1696080671",
+                "method": "pocklington",
+                "F": "205910",
+                "cofactor": "8237",
+                "factors": [
+                  {
+                    "q": "2",
+                    "exponent": 1,
+                    "certificate": {
+                      "n": "2",
+                      "method": "trial_division",
+                      "trial_bound": 1,
+                      "prime": true
+                    }
+                  },
+                  {
+                    "q": "5",
+                    "exponent": 1,
+                    "certificate": {
+                      "n": "5",
+                      "method": "trial_division",
+                      "trial_bound": 2,
+                      "prime": true
+                    }
+                  },
+                  {
+                    "q": "59",
+                    "exponent": 1,
+                    "certificate": {
+                      "n": "59",
+                      "method": "trial_division",
+                      "trial_bound": 7,
+                      "prime": true
+                    }
+                  },
+                  {
+                    "q": "349",
+                    "exponent": 1,
+                    "certificate": {
+                      "n": "349",
+                      "method": "trial_division",
+                      "trial_bound": 18,
+                      "prime": true
+                    }
+                  }
+                ],
+                "witnesses": {
+                  "2": 29,
+                  "5": 2,
+                  "59": 2,
+                  "349": 2
+                }
+              }
+            }
+          ],
+          "witnesses": {
+            "2": 5,
+            "1696080671": 2
+          }
+        }
+      },
+      "Q2": "128",
+      "Qodd": "4137671657066557164337256084377673049",
+      "Q": "529621972104519317035168778800342150272",
+      "Q_divides_N_plus_1": true,
+      "automatic_z_witness": {
+        "ring_parameter_t": 17,
+        "z": [
+          0,
+          1
+        ],
+        "norm": 1,
+        "z_to_Q2": [
+          1,
+          0
+        ],
+        "z_to_Q2_over_2": [
+          2118487888418077268140675115201368601086,
+          0
+        ],
+        "gcd_norm(z^(Q2/2)-1,N)": "1"
+      },
+      "odd_product_witness": {
+        "h": [
+          "338867712483696453845823474851531577990",
+          "1942864346302400566504741517243118100588"
+        ],
+        "h_norm": 1,
+        "h_to_Qodd": [
+          1,
+          0
+        ],
+        "gcd_checks": {
+          "3": {
+            "exponent": 1379223885688852388112418694792557683,
+            "gcd": "1"
+          },
+          "11": {
+            "exponent": 376151968824232469485205098579788459,
+            "gcd": "1"
+          },
+          "13": {
+            "exponent": 318282435158965935718250468029051773,
+            "gcd": "1"
+          },
+          "18913": {
+            "exponent": 218773946865465931599283883274873,
+            "gcd": "1"
+          },
+          "41183": {
+            "exponent": 100470379939940197759688611426503,
+            "gcd": "1"
+          },
+          "813121": {
+            "exponent": 5088629683732872677421018623769,
+            "gcd": "1"
+          },
+          "1496467871": {
+            "exponent": 2764958564931700537884288519,
+            "gcd": "1"
+          },
+          "3392161343": {
+            "exponent": 1219774426592348901824407143,
+            "gcd": "1"
+          }
+        },
+        "random_trials": 2
+      },
+      "residues": [
+        1,
+        529621972104519317035168778800342150271
+      ],
+      "M_cubed_gt_N": true,
+      "method": "Lenstra DRC (two classes)",
+      "divisors_class_plus": [
+        "1"
+      ],
+      "divisors_class_minus": [
+        "2118487888418077268140675115201368601087"
+      ],
+      "proper_divisors": [],
+      "euclidean_steps": 10,
+      "quadratic_tests": 6,
+      "decision": "prime"
+    },
+    {
+      "t": 39,
+      "m": 5,
+      "index": 32,
+      "N": "803380655613883946015917067701730321157877156120319",
+      "digits": 51,
+      "bits": 170,
+      "N_plus_1_factorization": {
+        "2": 8,
+        "3": 1,
+        "5": 1,
+        "11": 1,
+        "19": 1,
+        "23": 1,
+        "47": 1,
+        "71": 1,
+        "97": 1,
+        "6719": 1,
+        "16249": 1,
+        "8429423": 1,
+        "21641429377": 1,
+        "6751076254751": 1
+      },
+      "N_plus_1_prime_certificates": {
+        "2": {
+          "n": "2",
+          "method": "trial_division",
+          "trial_bound": 1,
+          "prime": true
+        },
+        "3": {
+          "n": "3",
+          "method": "trial_division",
+          "trial_bound": 1,
+          "prime": true
+        },
+        "5": {
+          "n": "5",
+          "method": "trial_division",
+          "trial_bound": 2,
+          "prime": true
+        },
+        "11": {
+          "n": "11",
+          "method": "trial_division",
+          "trial_bound": 3,
+          "prime": true
+        },
+        "19": {
+          "n": "19",
+          "method": "trial_division",
+          "trial_bound": 4,
+          "prime": true
+        },
+        "23": {
+          "n": "23",
+          "method": "trial_division",
+          "trial_bound": 4,
+          "prime": true
+        },
+        "47": {
+          "n": "47",
+          "method": "trial_division",
+          "trial_bound": 6,
+          "prime": true
+        },
+        "71": {
+          "n": "71",
+          "method": "trial_division",
+          "trial_bound": 8,
+          "prime": true
+        },
+        "97": {
+          "n": "97",
+          "method": "trial_division",
+          "trial_bound": 9,
+          "prime": true
+        },
+        "6719": {
+          "n": "6719",
+          "method": "trial_division",
+          "trial_bound": 81,
+          "prime": true
+        },
+        "16249": {
+          "n": "16249",
+          "method": "trial_division",
+          "trial_bound": 127,
+          "prime": true
+        },
+        "8429423": {
+          "n": "8429423",
+          "method": "pocklington",
+          "F": "8429422",
+          "cofactor": "1",
+          "factors": [
+            {
+              "q": "2",
+              "exponent": 1,
+              "certificate": {
+                "n": "2",
+                "method": "trial_division",
+                "trial_bound": 1,
+                "prime": true
+              }
+            },
+            {
+              "q": "4214711",
+              "exponent": 1,
+              "certificate": {
+                "n": "4214711",
+                "method": "pocklington",
+                "F": "4214710",
+                "cofactor": "1",
+                "factors": [
+                  {
+                    "q": "2",
+                    "exponent": 1,
+                    "certificate": {
+                      "n": "2",
+                      "method": "trial_division",
+                      "trial_bound": 1,
+                      "prime": true
+                    }
+                  },
+                  {
+                    "q": "5",
+                    "exponent": 1,
+                    "certificate": {
+                      "n": "5",
+                      "method": "trial_division",
+                      "trial_bound": 2,
+                      "prime": true
+                    }
+                  },
+                  {
+                    "q": "421471",
+                    "exponent": 1,
+                    "certificate": {
+                      "n": "421471",
+                      "method": "trial_division",
+                      "trial_bound": 649,
+                      "prime": true
+                    }
+                  }
+                ],
+                "witnesses": {
+                  "2": 7,
+                  "5": 2,
+                  "421471": 2
+                }
+              }
+            }
+          ],
+          "witnesses": {
+            "2": 5,
+            "4214711": 2
+          }
+        },
+        "21641429377": {
+          "n": "21641429377",
+          "method": "pocklington",
+          "F": "1298304",
+          "cofactor": "16669",
+          "factors": [
+            {
+              "q": "2",
+              "exponent": 7,
+              "certificate": {
+                "n": "2",
+                "method": "trial_division",
+                "trial_bound": 1,
+                "prime": true
+              }
+            },
+            {
+              "q": "3",
+              "exponent": 2,
+              "certificate": {
+                "n": "3",
+                "method": "trial_division",
+                "trial_bound": 1,
+                "prime": true
+              }
+            },
+            {
+              "q": "7",
+              "exponent": 2,
+              "certificate": {
+                "n": "7",
+                "method": "trial_division",
+                "trial_bound": 2,
+                "prime": true
+              }
+            },
+            {
+              "q": "23",
+              "exponent": 1,
+              "certificate": {
+                "n": "23",
+                "method": "trial_division",
+                "trial_bound": 4,
+                "prime": true
+              }
+            }
+          ],
+          "witnesses": {
+            "2": 5,
+            "3": 2,
+            "7": 2,
+            "23": 2
+          }
+        },
+        "6751076254751": {
+          "n": "6751076254751",
+          "method": "pocklington",
+          "F": "41493250",
+          "cofactor": "162703",
+          "factors": [
+            {
+              "q": "2",
+              "exponent": 1,
+              "certificate": {
+                "n": "2",
+                "method": "trial_division",
+                "trial_bound": 1,
+                "prime": true
+              }
+            },
+            {
+              "q": "5",
+              "exponent": 3,
+              "certificate": {
+                "n": "5",
+                "method": "trial_division",
+                "trial_bound": 2,
+                "prime": true
+              }
+            },
+            {
+              "q": "269",
+              "exponent": 1,
+              "certificate": {
+                "n": "269",
+                "method": "trial_division",
+                "trial_bound": 16,
+                "prime": true
+              }
+            },
+            {
+              "q": "617",
+              "exponent": 1,
+              "certificate": {
+                "n": "617",
+                "method": "trial_division",
+                "trial_bound": 24,
+                "prime": true
+              }
+            }
+          ],
+          "witnesses": {
+            "2": 11,
+            "5": 2,
+            "269": 2,
+            "617": 2
+          }
+        }
+      },
+      "Q2": "128",
+      "Qodd": "3138205685991734164124676045709884067022957641095",
+      "Q": "401690327806941973007958533850865160578938578060160",
+      "Q_divides_N_plus_1": true,
+      "automatic_z_witness": {
+        "ring_parameter_t": 39,
+        "z": [
+          0,
+          1
+        ],
+        "norm": 1,
+        "z_to_Q2": [
+          1,
+          0
+        ],
+        "z_to_Q2_over_2": [
+          803380655613883946015917067701730321157877156120318,
+          0
+        ],
+        "gcd_norm(z^(Q2/2)-1,N)": "1"
+      },
+      "odd_product_witness": {
+        "h": [
+          "339655994504586747271855112891948279936518248563179",
+          "503769131008542234368539142671668088800100780870389"
+        ],
+        "h_norm": 1,
+        "h_to_Qodd": [
+          1,
+          0
+        ],
+        "gcd_checks": {
+          "3": {
+            "exponent": 1046068561997244721374892015236628022340985880365,
+            "gcd": "1"
+          },
+          "5": {
+            "exponent": 627641137198346832824935209141976813404591528219,
+            "gcd": "1"
+          },
+          "11": {
+            "exponent": 285291425999248560374970549609989460638450694645,
+            "gcd": "1"
+          },
+          "19": {
+            "exponent": 165168720315354429690772423458414950895945139005,
+            "gcd": "1"
+          },
+          "23": {
+            "exponent": 136443725477901485396725045465647133348824245265,
+            "gcd": "1"
+          },
+          "47": {
+            "exponent": 66770333744504982215418639270423065255807609385,
+            "gcd": "1"
+          },
+          "71": {
+            "exponent": 44200080084390622029925014728308226296097994945,
+            "gcd": "1"
+          },
+          "97": {
+            "exponent": 32352635938059115094068825213503959453844924135,
+            "gcd": "1"
+          },
+          "6719": {
+            "exponent": 467064397379332365549140652732532232031992505,
+            "gcd": "1"
+          },
+          "16249": {
+            "exponent": 193132234967797043764211708148802022710502655,
+            "gcd": "1"
+          },
+          "8429423": {
+            "exponent": 372291874069166319465125435716048900028265,
+            "gcd": "1"
+          },
+          "21641429377": {
+            "exponent": 145009168817977663108434154409591337735,
+            "gcd": "1"
+          },
+          "6751076254751": {
+            "exponent": 464845243568868654376253129827752345,
+            "gcd": "1"
+          }
+        },
+        "random_trials": 1
+      },
+      "residues": [
+        1,
+        401690327806941973007958533850865160578938578060159
+      ],
+      "M_cubed_gt_N": true,
+      "method": "Lenstra DRC (two classes)",
+      "divisors_class_plus": [
+        "1"
+      ],
+      "divisors_class_minus": [
+        "803380655613883946015917067701730321157877156120319"
+      ],
+      "proper_divisors": [],
+      "euclidean_steps": 10,
+      "quadratic_tests": 6,
+      "decision": "prime"
+    }
+  ],
+  "interpretation": "All prime factors of N lie in only two classes modulo Q because all certified orders live in one norm-one group. Factor discovery is not itself proof: every factor in the complete N+1 factorization has a recursively verified Pocklington certificate or an exact trial-division leaf. All modular order and norm-gcd witnesses are checked exactly."
+}

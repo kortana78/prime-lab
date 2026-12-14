@@ -3,6 +3,38 @@ import type { Activity } from "@/lib/types";
 export const activity: Activity[] = [
   {
     date: "2026-12-14",
+    kind: "Infrastructure",
+    title: "Session 05 research package integrated",
+    detail:
+      "Nine reports, nine datasets and twelve scripts added under research/session-05/ and scripts/session-05/. Its seven proofs (PL-P-021..027) and eight experiments (E-023..E-030) are now published records.",
+    href: "/proofs",
+  },
+  {
+    date: "2026-12-14",
+    kind: "Experiment",
+    title: "121-digit Lucas prime independently rechecked",
+    detail:
+      "V_64(77) was recomputed from the recurrence, Q rebuilt from its selected prime factors, exact norm-one orders verified with separate ring arithmetic, and DRC returned only {1,N}. DRC code cross-checked on 619 fresh random cases.",
+    href: "/experiments",
+  },
+  {
+    date: "2026-12-14",
+    kind: "Proof",
+    title: "Factor-count bound for Lucas power-of-two terms",
+    detail:
+      "PL-P-028: every prime factor of W_m has exact order 2^(m+2), so Ω(W_m) ≤ log W_m / log(2^(m+2)−1). This bounds the number of factors, not the number of prime terms.",
+    href: "/proofs",
+  },
+  {
+    date: "2026-12-14",
+    kind: "Note",
+    title: "BLS Theorem 21 access blocked",
+    detail:
+      "The AMS archive returned HTTP 403 and no mirror was found. No simplified version of Theorem 21 was substituted; the comparison is recorded as incomplete.",
+    href: "/tasks",
+  },
+  {
+    date: "2026-12-14",
     kind: "Proof",
     title: "N^(1/3) primality criterion proved (conditional on Lenstra DRC)",
     detail:

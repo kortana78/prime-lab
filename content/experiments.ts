@@ -547,6 +547,194 @@ export const experiments: Experiment[] = [
     conjectureIds: ["C-B-009"],
     status: "Completed",
   },
+  {
+    id: "E-023",
+    title: "Lenstra DRC: validation and size benchmarks",
+    programme: "A",
+    hypothesis:
+      "The reconstructed Lenstra algorithm returns exactly the divisors in a residue class for s³>n.",
+    method:
+      "Compare the Euclidean-recurrence implementation with brute-force factor-pair enumeration: exhaustive triples for n≤250, random cases up to 10 digits, and edge cases. Benchmark prime and known-factor semiprimes at 128–1024 bits.",
+    parameters: { exhaustive: "n ≤ 250", random: "500 large + 400 small", benchmarkBits: "128, 256, 512, 1024" },
+    result:
+      "1,118,433 admissible cases plus 4 edge cases, 0 mismatches. Individual DRC calls at 128–1024 bits took about 0.1–1.5 ms in the Python prototype.",
+    metrics: [
+      { label: "Validation cases", value: "1,118,433 + 4" },
+      { label: "Mismatches", value: "0" },
+      { label: "DRC call (128–1024 bits)", value: "≈0.1–1.5 ms" },
+    ],
+    runtimeMs: 0,
+    hardware: "Session 05 package; hardware not recorded",
+    reproducibility: "scripts/session-05/run_session_05.py, benchmark_lenstra_drc.py · research/session-05/lenstra-benchmark.json",
+    interpretation:
+      "The real Lenstra algorithm is now implemented and validated against a brute-force reference. Timings are a Python prototype, not a universal performance claim.",
+    conjectureIds: [],
+    status: "Completed",
+  },
+  {
+    id: "E-024",
+    title: "Lucas power-of-two sequence: gcds and prime-factor residues",
+    programme: "B",
+    hypothesis:
+      "The terms W_m=V_{2^m}(t) are pairwise coprime and every prime factor is ±1 mod 2^{m+2}.",
+    method:
+      "Iterate the Lucas recurrence for the power-of-two subsequence over several odd t, compute pairwise gcds, factor small terms, and check the residue class of each prime factor.",
+    parameters: { family: "W_m(t), t odd ≥3", checks: "gcds and factor residues" },
+    result:
+      "The package reports pairwise gcd 1 throughout and every tested prime factor in ±1 modulo 2^{m+2}, with at least one factor −1. The residue statement is now proved in PL-P-023.",
+    metrics: [
+      { label: "Pairwise gcd failures", value: "0 reported" },
+      { label: "Residue violations", value: "0 reported" },
+    ],
+    runtimeMs: 0,
+    hardware: "Session 05 package; hardware not recorded",
+    reproducibility: "scripts/session-05/lucas_v_power_two.py · research/session-05/lucas-v-power-two.json",
+    interpretation:
+      "Computational illustration of PL-P-022/023. Pairwise coprimality gives infinitely many distinct prime divisors, not infinitely many prime terms.",
+    conjectureIds: ["C-B-009"],
+    status: "Completed",
+  },
+  {
+    id: "E-025",
+    title: "Automatic 2-power witness and multi-class DRC for Lucas candidates",
+    programme: "A",
+    hypothesis:
+      "z in R_N supplies an automatic order-2^{m+2} witness, and further odd witnesses put every prime factor in a small number of CRT classes.",
+    method:
+      "Build R_N=(Z/NZ)[z]/(z²−tz+1), verify the exact 2-power order, add odd prime-power witnesses, derive the residue classes, and run DRC on Lucas candidates.",
+    parameters: { family: "N=V_{2^m}(t)", classes: "two per same-algebra sign pattern" },
+    result:
+      "The package reports valid automatic 2-power witnesses for all tested Lucas candidates and DRC decisions in the resulting classes. Same-algebra aggregation reduces the sign choices to two classes rather than four.",
+    metrics: [
+      { label: "Automatic witness failures", value: "0 reported" },
+      { label: "Classes per algebra", value: "2" },
+    ],
+    runtimeMs: 0,
+    hardware: "Session 05 package; hardware not recorded",
+    reproducibility: "scripts/session-05/lucas_v_drc_certificates.py · research/session-05/lucas-v-drc-certificates.json",
+    interpretation:
+      "Illustrates PL-P-024/026. The 2-power modulus alone is below N^(1/3) at large N; the odd part must be certified.",
+    conjectureIds: [],
+    status: "Completed",
+  },
+  {
+    id: "E-026",
+    title: "Pocklington certificates for selected digit families",
+    programme: "B",
+    hypothesis:
+      "Some centered digit-family values admit complete N−1 certificates from small factors.",
+    method:
+      "For selected values of a·10^{2k}+b·10^k+a, factor N−1 completely and verify Pocklington witnesses for each prime factor.",
+    parameters: { examples: "101, 929, 9002009, 90000200009" },
+    result: "Four digit-family values were proved prime by complete N−1 Pocklington certificates.",
+    metrics: [{ label: "Certificates", value: "4" }],
+    runtimeMs: 0,
+    hardware: "Session 05 package; hardware not recorded",
+    reproducibility: "scripts/session-05/digit_family_certificates.py · research/session-05/digit-family-certificates.json",
+    interpretation:
+      "Individual certificates only; they do not establish infinitude for a digit family.",
+    conjectureIds: ["C-B-004"],
+    status: "Completed",
+  },
+  {
+    id: "E-027",
+    title: "Five Lucas N+1 same-algebra certificates",
+    programme: "A",
+    hypothesis:
+      "Selected odd factors of N+1, certified in the same norm-one algebra as the automatic 2-power witness, prove Lucas candidates prime.",
+    method:
+      "Factor N+1, recursively Pocklington-certify selected factors, construct one odd norm-one witness, check exact order conditions, and run DRC or the direct square-root bound.",
+    parameters: { cases: "5", largestQ: "129 and 169 bits" },
+    result:
+      "Five primes proved, including 40-digit/131-bit and 51-digit/170-bit values. The two largest Q values exceed √N+1, so PL-P-027 already proves them directly; DRC returned only {1,N} as well.",
+    metrics: [
+      { label: "Certificates", value: "5" },
+      { label: "Largest digits", value: "51" },
+      { label: "Largest bits", value: "170" },
+    ],
+    runtimeMs: 0,
+    hardware: "Session 05 package; hardware not recorded",
+    reproducibility: "scripts/session-05/lucas_v_plus1_certificates.py · research/session-05/lucas-v-plus1-certificates.json",
+    interpretation:
+      "Every displayed factor has a recursive Pocklington proof or a trial-division leaf. The package's verifier checks all order conditions.",
+    conjectureIds: [],
+    status: "Completed",
+  },
+  {
+    id: "E-028",
+    title: "61-bit composite control for product-Q same-algebra DRC",
+    programme: "A",
+    hypothesis:
+      "A composite can satisfy two odd prime-power norm-one order checks in one algebra, yet DRC must still recover its factors.",
+    method:
+      "Construct N with two Pocklington-proven prime factors, certify Q=10007·10009 in one norm-one algebra, then run two-class DRC.",
+    parameters: { N: "61 bits", Q: "10007·10009" },
+    result:
+      "The composite passed the order conditions and DRC recovered both proper prime factors (1685382423191068177 as reported by the verifier).",
+    metrics: [
+      { label: "Factors recovered", value: "2" },
+      { label: "Order checks", value: "passed" },
+    ],
+    runtimeMs: 0,
+    hardware: "Session 05 package; hardware not recorded",
+    reproducibility: "scripts/session-05/norm_one_multiq_composite.py · research/session-05/norm-one-multiq-composite.json",
+    interpretation:
+      "This exercises the composite branch that session 04 could not: a passing order certificate is not a primality proof until the DRC divisor search is run.",
+    conjectureIds: [],
+    status: "Completed",
+  },
+  {
+    id: "E-029",
+    title: "Lucas primes in the strict Lenstra window, including 121 digits",
+    programme: "A",
+    hypothesis:
+      "Partial N+1 factor selection with N^(1/3)<Q<√N is enough for DRC to prove Lucas candidates prime.",
+    method:
+      "Select a partial factorization Q of N+1, recursively certify each selected prime power, verify the automatic 2-power and odd norm-one witnesses exactly, then run two-class Lenstra DRC.",
+    parameters: { cases: "4", bits: "131, 170, 250, 402", Qbits: "44, 57, 84, 134" },
+    result:
+      "Four Lucas primes proven, up to V_64(77), a 121-digit / 402-bit prime. For each case Q³>N and Q²<N, so neither N^(2/3) nor the direct square-root bound suffices; DRC is essential.",
+    metrics: [
+      { label: "Proven primes", value: "4" },
+      { label: "Largest", value: "121 digits / 402 bits" },
+      { label: "Q/N^(1/3)", value: "just above 1" },
+      {
+        label: "V_64(77), proven prime",
+        value:
+          "5379194850889025375225257592421735500099248499736697765386815105183406532850234975945250266288415825354950051985876035327",
+      },
+    ],
+    runtimeMs: 0,
+    hardware: "Session 05 package; hardware not recorded",
+    reproducibility: "scripts/session-05/lucas_v_drc_partial_certificates.py · research/session-05/lucas-v-drc-partial-certificates.json",
+    interpretation:
+      "The 121-digit certificate was independently rechecked in Session 06 with separate ring arithmetic: N recomputed as V_64(77), Q bounds verified, exact order conditions verified, and DRC returned {1,N}. The DRC code itself was cross-checked against brute force on fresh random cases.",
+    conjectureIds: [],
+    status: "Completed",
+  },
+  {
+    id: "E-030",
+    title: "Projected norm-one witness discovery",
+    programme: "A",
+    hypothesis:
+      "Projecting a random norm-one element into Q_o-torsion finds witnesses far faster than random sampling, without changing the proof conditions.",
+    method:
+      "Sample g, compute h=g^{(N+1)/Q_o}, then verify h^{Q_o}=1 and every norm-gcd condition exactly.",
+    parameters: { cases: "t=17 and t=39", rawTrials: "421 and 660", projectedTrials: "2 and 1" },
+    result:
+      "With the same deterministic seeds, witness discovery dropped from 421 to 2 trials and from 660 to 1 trial. Projection is only a discovery heuristic; the verifier still checks every exact condition.",
+    metrics: [
+      { label: "Trial reduction (case 1)", value: "421 → 2" },
+      { label: "Trial reduction (case 2)", value: "660 → 1" },
+    ],
+    runtimeMs: 0,
+    hardware: "Session 05 package; hardware not recorded",
+    reproducibility: "scripts/session-05/lucas_v_plus1_certificates.py · research/session-05/projected-norm-one-witness-search.json",
+    interpretation:
+      "For a prime candidate with (D/N)=−1 the norm-one group has order N+1, so projection lands in the required torsion subgroup. It does not weaken the certificate.",
+    conjectureIds: [],
+    status: "Completed",
+  },
 ];
 
 export const experimentsByProgramme = (id: "A" | "B" | "shared") =>

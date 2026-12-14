@@ -149,7 +149,7 @@ export default function HomePage() {
               <article key={e.id} className="border border-line p-5">
                 <div className="flex items-center justify-between">
                   <span className="font-mono text-[11px] text-signal">{e.id}</span>
-                  <span className="font-mono text-[10px] uppercase tracking-[0.1em] text-faint">{(e.runtimeMs / 1000).toFixed(1)} s</span>
+                  <span className="font-mono text-[10px] uppercase tracking-[0.1em] text-faint">{e.runtimeMs > 0 ? `${(e.runtimeMs / 1000).toFixed(1)} s` : "timing n/r"}</span>
                 </div>
                 <h3 className="mt-3 font-serif text-lg leading-snug text-paper">{e.title}</h3>
                 <dl className="mt-4 grid gap-2">

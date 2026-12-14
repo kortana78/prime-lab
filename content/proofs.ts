@@ -571,6 +571,175 @@ export const proofs: Proof[] = [
       "The condition is necessary, not sufficient. It does not establish infinitude of prime terms (C-B-009). The relation to primitive divisor theory is classical; the explicit 4n filter is this lab's derivation and no priority is claimed.",
     origin: "prime-lab",
   },
+  {
+    id: "PL-P-021",
+    title: "Prime Lucas V terms have power-of-two index",
+    area: "Recurrences",
+    programme: "B",
+    status: "Proven",
+    statement:
+      "Let t ≥ 3 and n > 1. If V_n(t) is prime, then t is odd and n is a power of two.",
+    definitions: [
+      { term: "V_n", meaning: "V_0=2, V_1=t, V_n=tV_{n−1}−V_{n−2}." },
+    ],
+    lemmas: [],
+    theorem: "Prime V_n(t) with n>1 forces t odd and n a power of two.",
+    proof:
+      "If $t$ is even then every $V_n$ is even and $V_n>2$ for $n\\ge1$, so no term is prime. Assume $t$ odd. For odd $n$, $V_n(T)$ is an odd polynomial in $T$, so $t \\mid V_n(t)$; and $V_n(t)>t$ for $n>1$ because $V_n$ is strictly increasing. Hence $V_n(t)$ is composite for odd $n>1$. By PL-P-018 a prime $V_n$ has $n$ prime or a power of two. The only odd prime index case is impossible, and the only even prime is 2, a power of two. Therefore $n$ is a power of two.",
+    verification: "E-024: the power-of-two subsequence was tested; no prime term with another index was found.",
+    references: ["Lucas (1878); Session 03 PL-P-018."],
+    gaps: "The converse is false: many power-of-two indices give composite terms.",
+    origin: "prime-lab",
+  },
+  {
+    id: "PL-P-022",
+    title: "Pairwise coprimality of the Lucas power-of-two subsequence",
+    area: "Recurrences",
+    programme: "B",
+    status: "Proven",
+    statement:
+      "Fix odd t ≥ 3 and set W_m = V_{2^m}(t) for m ≥ 1. Then gcd(W_m,W_j)=1 whenever m≠j.",
+    definitions: [{ term: "W_m", meaning: "The power-of-two subsequence of V_n(t)." }],
+    lemmas: [],
+    theorem: "The terms W_m are pairwise coprime.",
+    proof:
+      "Each $W_m$ is odd. Let $p$ be an odd prime divisor of $W_m$. Then $p \\nmid D=t^2-4$, because $t \\equiv \\pm2 \\pmod p$ would give $V_n(t) \\equiv 2(\\pm1)^n \\not\\equiv 0$. In the relevant finite field, $V_{2^m}(t)=0$ gives $\\alpha^{2^{m+1}}=-1$, hence $\\alpha^{2^{m+2}}=1$ and $\\alpha^{2^{m+1}}\\ne1$. The order of $\\alpha$ divides a power of two and is exactly $2^{m+2}$. If $p$ also divided $W_j$, the same order would have to equal $2^{j+2}$, so $m=j$. No odd prime divides two distinct terms, and 2 divides none.",
+    verification: "E-024: pairwise gcds computed for the tested range.",
+    references: ["Elementary order argument; Lucas sequence theory."],
+    gaps: "Pairwise coprimality gives infinitely many distinct prime divisors, not infinitely many prime terms.",
+    origin: "prime-lab",
+  },
+  {
+    id: "PL-P-023",
+    title: "Prime factors of W_m and the automatic 2-power order certificate",
+    area: "Recurrences",
+    programme: "B",
+    status: "Proven",
+    statement:
+      "For odd t ≥ 3, every prime factor p of W_m = V_{2^m}(t) satisfies p ≡ ±1 (mod 2^{m+2}); at least one satisfies p ≡ −1 (mod 2^{m+2}). Moreover, in R_N = (Z/NZ)[z]/(z²−tz+1), z has norm one and exact order Q = 2^{m+2}.",
+    definitions: [
+      { term: "Norm-one", meaning: "Norm(u+vz) = u² + tuv + v²." },
+    ],
+    lemmas: [
+      {
+        name: "W_m is −1 modulo Q",
+        statement: "W_m ≡ −1 (mod 2^{m+2}).",
+        proof:
+          "W_1 = t²−2 ≡ −1 (mod 8) for odd t, and W_{m+1} = W_m²−2 propagates the congruence from 2^{m+2} to 2^{m+3}.",
+      },
+    ],
+    theorem: "Every prime factor is ±1 mod Q and at least one is −1; z has exact order Q in R_N.",
+    proof:
+      "PL-P-022 gives the exact order $Q$ of $\\alpha$ modulo any $p \\mid W_m$ (with $p \\nmid D$). If the discriminant splits, the norm-one group has order $p-1$; if inert, $p+1$. Hence $Q \\mid p-1$ or $Q \\mid p+1$, i.e. $p \\equiv \\pm1 \\pmod Q$. By the lemma $W_m \\equiv -1 \\pmod Q$; since the product of the prime factors is $-1$ and each factor is $\\pm1$, an odd number of factors is $-1$, hence at least one. In $R_N$, $z^{2^m}+z^{-2^m}=V_{2^m}(t)=0$, so $z^{2^{m+1}}=-1$ and $z$ has exact order $Q$; its norm is $z\\bar z=1$.",
+    verification: "E-024/E-025: residues of prime factors checked computationally.",
+    references: ["Lucas (1878); Carmichael (1913); Session 05 package."],
+    gaps: "The congruence is necessary only. The 2-power part is small for large m; the odd part of N+1 must be certified separately.",
+    origin: "prime-lab",
+  },
+  {
+    id: "PL-P-024",
+    title: "Two-class Lenstra criterion from one norm-one algebra",
+    area: "Certificates",
+    programme: "A",
+    status: "Proven",
+    statement:
+      "Let N be odd and K | N+1 have a known complete prime-power factorization with 8 | K. Suppose that for every q^e || K there is a norm-one unit h_q in the same quadratic algebra R_N = (Z/NZ)[z]/(z²−Dz+1) whose reduction modulo every p | N has order divisible by q^e, certified by h_q^{q^e}=1 and norm-gcd conditions at q^e/q. Then every prime p | N satisfies p ≡ ±1 (mod K). If K > N^{1/3}, two Lenstra DRC searches decide primality; if K ≥ N, representatives below N are 1 and N.",
+    definitions: [
+      { term: "Same algebra", meaning: "All h_q lie in one R_N with a common D." },
+    ],
+    lemmas: [],
+    theorem: "Certified norm-one orders in one algebra give p ≡ ±1 mod K.",
+    proof:
+      "For each odd prime $p \\mid N$, the local norm-one group has order $p-1$ (split), $p+1$ (inert), or $2p$ (ramified). The certified orders for the pairwise-coprime prime powers imply $K$ divides the local group order. Since $8 \\mid K$ and $p$ is odd, $K$ cannot divide $2p$: the ramified case is excluded. Hence $K \\mid p-1$ or $K \\mid p+1$, so $p \\equiv \\pm1 \\pmod K$. The two residue classes are $1$ and $K-1$. If $N$ is composite, its least prime factor is a proper divisor in one class, and Lenstra DRC finds it.",
+    verification: "E-025/E-027/E-028: same-algebra certificates and a composite control.",
+    references: ["Lenstra (1984); Brillhart–Lehmer–Selfridge (1975), Theorems 20–21 (close precedent)."],
+    gaps: "This is an application of classical group-order reasoning and Lenstra DRC; no new general primality theorem is claimed.",
+    origin: "prime-lab",
+  },
+  {
+    id: "PL-P-025",
+    title: "A large norm-one order proves primality directly",
+    area: "Certificates",
+    programme: "A",
+    status: "Proven",
+    statement:
+      "Let N be odd and K > 2√N. Suppose K has a known complete factorization and a norm-one unit h in a quadratic algebra modulo N has order divisible by K after reduction modulo every prime p | N. Then N is prime.",
+    definitions: [],
+    lemmas: [],
+    theorem: "If a norm-one order exceeds 2√N, N is prime.",
+    proof:
+      "If $N$ were composite, choose a prime $p \\mid N$ with $p \\le \\sqrt N$. The local norm-one group has order $p-1$, $p+1$ or $2p$, hence at most $2p \\le 2\\sqrt N < K$. It cannot contain an element whose order is divisible by $K$. Contradiction.",
+    verification: "E-027: the two largest Lucas certificates also satisfy this direct bound.",
+    references: ["Classical Lucas/N+1 group-order reasoning."],
+    gaps: "The order hypothesis must be checked exactly (h^K=1 and norm-gcd conditions for every q | K).",
+    origin: "prime-lab",
+  },
+  {
+    id: "PL-P-026",
+    title: "Automatic N+1 order for Lucas power-of-two terms",
+    area: "Certificates",
+    programme: "A",
+    status: "Proven",
+    statement:
+      "Let t ≥ 3 be odd, N = V_{2^m}(t), m ≥ 1, and K_2 = 2^{m+2}. In R_N = (Z/NZ)[z]/(z²−tz+1), z has norm one and exact order K_2. If an additional norm-one element h certifies an odd factor Q_o of N+1 (complete factorization and order witnesses for every prime power in Q_o), then K = K_2Q_o divides the local norm-one group order modulo every p | N, so every p | N is ±1 modulo K. If K > N^{1/3}, Lenstra DRC in those two classes decides N; if K > 2√N, PL-P-025 proves N prime.",
+    definitions: [],
+    lemmas: [],
+    theorem: "The Lucas recurrence supplies the 2-power part of an N+1 order certificate automatically.",
+    proof:
+      "The recurrence gives $V_{2^m}(t)=z^{2^m}+z^{-2^m}=0$, so $z^{2^{m+1}}=-1$, $z^{2^{m+2}}=1$, and the order is exactly $K_2$; Norm(z)=1. The odd witnesses certify $Q_o$ in the same norm-one group. Since $\\gcd(K_2,Q_o)=1$, the local group order is divisible by $K$. As $8 \\mid K$, the ramified case is excluded, so the local order is $p-1$ or $p+1$ and $p \\equiv \\pm1 \\pmod K$. Apply DRC or the size bound.",
+    verification: "E-027/E-029: certificates up to 402 bits.",
+    references: ["Session 05 package; Lucas sequence theory."],
+    gaps: "The odd part Q_o must be discovered and proved; this is the bottleneck at larger indices.",
+    origin: "prime-lab",
+  },
+  {
+    id: "PL-P-027",
+    title: "Square-root order bound excluding ramification",
+    area: "Certificates",
+    programme: "A",
+    status: "Proven",
+    statement:
+      "Under the hypotheses of PL-P-025, suppose additionally that 8 | K. Then the ramified local group of order 2p is impossible, so every local norm-one group has order p−1 or p+1. Hence K > √N + 1 implies N prime.",
+    definitions: [],
+    lemmas: [],
+    theorem: "With 8 | K, the direct bound improves to K > √N + 1.",
+    proof:
+      "If $p \\mid N$ is odd, the ramified norm-one group has order $2p$, whose 2-adic valuation is exactly one; it cannot contain an element of order divisible by 8. Thus the local algebra is split or inert, with norm-one subgroup of order $p-1$ or $p+1$. If $N$ were composite, a prime $p \\le \\sqrt N$ would have an element of order at most $p+1 \\le \\sqrt N+1$, contradicting $K>\\sqrt N+1$.",
+    verification: "E-027: the largest cases satisfy this bound and DRC independently.",
+    references: ["Session 05 package."],
+    gaps: "Still classical group-order reasoning; no priority claim.",
+    origin: "prime-lab",
+  },
+  {
+    id: "PL-P-028",
+    title: "Factor-count bound for Lucas power-of-two terms",
+    area: "Recurrences",
+    programme: "B",
+    status: "Proven",
+    statement:
+      "Let t ≥ 3 be odd, m ≥ 1, Q = 2^{m+2} and W_m = V_{2^m}(t). Every prime divisor p of W_m is primitive with ord_p(α) = Q, hence p ≡ ±1 (mod Q) and p ≥ Q−1. Consequently the number of prime factors of W_m, counted with multiplicity, is at most log W_m / log(Q−1).",
+    definitions: [
+      { term: "W_m", meaning: "The power-of-two Lucas subsequence V_{2^m}(t)." },
+      { term: "Ω(n)", meaning: "The number of prime factors counted with multiplicity." },
+    ],
+    lemmas: [
+      {
+        name: "No odd prime dividing D divides W_m",
+        statement: "If p is odd and p | t²−4, then W_m ≡ ±2 (mod p), so p ∤ W_m.",
+        proof:
+          "Modulo p, α = ±1, hence V_n = α^n+α^{−n} = (±1)^n+(±1)^{−n} = ±2. Since p is odd, p does not divide W_m. Also W_m is odd because t is odd.",
+      },
+    ],
+    theorem: "Ω(W_m) ≤ log W_m / log(Q−1).",
+    proof:
+      "By PL-P-022 and PL-P-023 every prime divisor $p$ of $W_m$ has exact order $Q$, hence $p \\equiv \\pm1 \\pmod Q$ and $p \\ge Q-1$. By the lemma there are no other prime divisors (no factor 2, no odd factor of $D$). Writing $W_m=\\prod p_i^{e_i}$ with all $p_i \\ge Q-1$ gives $W_m \\ge (Q-1)^{\\sum e_i}$, so $\\Omega(W_m)=\\sum e_i \\le \\log W_m/\\log(Q-1)$.",
+    verification:
+      "E-024/E-025 checked the residue classes computationally; for m=6, t=77 the bound is far above the actual factor count and only constrains the shape of a factorization.",
+    references: ["Session 05 package; Lucas (1878); Carmichael (1913)."],
+    gaps:
+      "This bounds the number of factors; it proves neither a lower bound beyond 1 nor infinitude of prime terms. The primitive-divisor existence itself is Carmichael's theorem, not re-proved here.",
+    origin: "prime-lab",
+  },
 ];
 
 export const proofsByProgramme = (id: "A" | "B" | "shared") => proofs.filter((p) => p.programme === id);

@@ -1,0 +1,50 @@
+{
+  "experiment": "E-030",
+  "title": "Projected norm-one witness discovery",
+  "formula": "h = g^((N+1)/Q_odd) in the norm-one group of the inert quadratic algebra",
+  "mathematical_basis": [
+    "For prime N=V_(2^m)(t), t odd, the identity (t^2-4) U_(2^m)^2 = N^2-4 = -4 mod N and N=-1 mod 8 imply the Legendre symbol (t^2-4 over N) is -1.",
+    "The norm-one subgroup of F_(N^2)^* has order N+1.",
+    "If Q_odd divides N+1, exponentiation by (N+1)/Q_odd maps any norm-one g into the Q_odd-torsion subgroup.",
+    "The projection does not prove exact order by itself: h^Q=1 and every gcd(N,Norm(h^(Q/q)-1))=1 condition is still checked exactly."
+  ],
+  "fixed_seed_trial_counts": [
+    {
+      "t": 17,
+      "m": 5,
+      "index": 32,
+      "old_raw_sampling_trials": 421,
+      "projected_trials": 2
+    },
+    {
+      "t": 39,
+      "m": 5,
+      "index": 32,
+      "old_raw_sampling_trials": 660,
+      "projected_trials": 1
+    }
+  ],
+  "additional_partial_factor_cases": [
+    {
+      "t": 17,
+      "m": 5,
+      "projected_trials": 1
+    },
+    {
+      "t": 39,
+      "m": 5,
+      "projected_trials": 1
+    },
+    {
+      "t": 15,
+      "m": 6,
+      "projected_trials": 1
+    },
+    {
+      "t": 77,
+      "m": 6,
+      "projected_trials": 2
+    }
+  ],
+  "interpretation": "The projection is a witness-discovery optimization, not a relaxation of the certificate. The reported trial counts are finite deterministic-seed experiments, not an asymptotic probability guarantee."
+}

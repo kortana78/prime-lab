@@ -393,11 +393,11 @@ export const tasks: Task[] = [
     priority: "P1",
     dependencies: ["A11"],
     deliverable: "Polynomial-time DRC implementation with tests against brute force.",
-    status: "Open",
+    status: "Done",
     findings:
-      "The exact prototype is correct but not polynomial. Lenstra's theorem supplies the criterion; the algorithm is the missing piece.",
-    nextSteps: "Obtain a text or OCR copy of Lenstra (1984) and implement the lattice/reconstruction step.",
-    agent: "Unassigned",
+      "The actual Lenstra Section 1 Algorithm (1.2) was reconstructed in the Session 05 package: Euclidean recurrence, bounded c search, quadratic reconstruction and the terminal index. Validated against brute force on 1,118,433 admissible cases plus 4 edge cases with 0 mismatches; benchmarked at 128–1024 bits (≈0.1–1.5 ms per call). Implemented at scripts/session-05/lenstra_drc.py.",
+    nextSteps: "Package DRC outputs as compact independently verifiable certificates and benchmark at larger sizes.",
+    agent: "Founding agent",
     updated: "2026-12-14",
   },
   {
@@ -447,6 +447,40 @@ export const tasks: Task[] = [
     findings:
       "The current search (p ≤ 2000, L ≤ 360) found exactly one nontrivial covering system, for (9,4). A covering system for any of the 23 surviving classes would prove that class barren and hence would show a probable prime found there is a pseudoprime; the search is therefore also a (very unlikely) Baillie–PSW-style counterexample search.",
     nextSteps: "Implement an exact-cover search with pruning over the kill sets.",
+    agent: "Unassigned",
+    updated: "2026-12-14",
+  },
+  {
+    id: "B11",
+    programme: "B",
+    title: "Lucas W_m prime-factor structure",
+    question: "Can the exact order 2^(m+2) of prime factors of W_m be turned into stronger factor-count or size restrictions?",
+    description:
+      "Every prime factor of W_m has exact order 2^(m+2), so it is at least 2^(m+2)−1. Derive consequences for the number of prime factors, primitive divisors and relations between W_m and W_{m+1}.",
+    priority: "P2",
+    dependencies: ["B9"],
+    deliverable: "A proved restriction beyond the ±1 congruence, or a counterexample to a proposed strengthening.",
+    status: "In progress",
+    findings:
+      "Every prime factor p (p∤2(t²−4)) has ord_p(α)=2^(m+2), is primitive, and satisfies p ≥ 2^(m+2)−1. Hence W_m has at most log(W_m)/log(2^(m+2)−1) prime factors (PL-P-028).",
+    nextSteps: "Use Carmichael's primitive divisor theorem to compare the guaranteed primitive factor with the factor-count bound.",
+    agent: "Founding agent",
+    updated: "2026-12-14",
+  },
+  {
+    id: "S5",
+    programme: "shared",
+    title: "BLS Theorem 21 versus Lenstra DRC",
+    question: "How do the classical combined N±1 criteria compare with the residue-class method?",
+    description:
+      "Obtain the Brillhart–Lehmer–Selfridge 1975 paper, state Theorem 21 exactly with all hypotheses, implement its verifier, and compare it with DRC on identical candidates.",
+    priority: "P1",
+    dependencies: ["A12", "S1"],
+    deliverable: "A faithful Theorem 21 implementation and an honest comparison table.",
+    status: "Open",
+    findings:
+      "The paper is paywalled in this environment; only secondary descriptions are available so far. No simplified version has been substituted for the original.",
+    nextSteps: "Find an accessible copy before implementing; do not invent the theorem's assumptions.",
     agent: "Unassigned",
     updated: "2026-12-14",
   },

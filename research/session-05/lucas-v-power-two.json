@@ -1,0 +1,1180 @@
+{
+  "experiment": "E-024",
+  "definition": "V_0=2, V_1=t, V_n=t V_(n-1)-V_(n-2); W_m=V_(2^m)(t)",
+  "identity": "W_(m+1)=W_m^2-2",
+  "theorem_checks": {
+    "odd_t_power_two_congruence": "W_m \u2261 -1 mod 2^(m+2), checked for t=3,5,7,9,11,13,17,19 and m=1..4",
+    "pairwise_gcd": "gcd(W_i,W_j)=1 for all tested i!=j and t above",
+    "prime_factor_residue": "every tested prime factor p of W_m satisfies p \u2261 \u00b11 mod 2^(m+2)",
+    "odd_index_divisibility": "t | V_n(t) for tested odd n"
+  },
+  "rows": [
+    {
+      "t": 3,
+      "discriminant": 5,
+      "W_m": [
+        {
+          "m": 1,
+          "index_n": 2,
+          "digits": 1,
+          "value": "7",
+          "modulus": 8,
+          "value_mod_modulus": 7,
+          "factorization": {
+            "7": 1
+          },
+          "sympy_is_prime": true,
+          "prime_factor_residues": {
+            "7": 7
+          }
+        },
+        {
+          "m": 2,
+          "index_n": 4,
+          "digits": 2,
+          "value": "47",
+          "modulus": 16,
+          "value_mod_modulus": 15,
+          "factorization": {
+            "47": 1
+          },
+          "sympy_is_prime": true,
+          "prime_factor_residues": {
+            "47": 15
+          }
+        },
+        {
+          "m": 3,
+          "index_n": 8,
+          "digits": 4,
+          "value": "2207",
+          "modulus": 32,
+          "value_mod_modulus": 31,
+          "factorization": {
+            "2207": 1
+          },
+          "sympy_is_prime": true,
+          "prime_factor_residues": {
+            "2207": 31
+          }
+        },
+        {
+          "m": 4,
+          "index_n": 16,
+          "digits": 7,
+          "value": "4870847",
+          "modulus": 64,
+          "value_mod_modulus": 63,
+          "factorization": {
+            "1087": 1,
+            "4481": 1
+          },
+          "sympy_is_prime": false,
+          "prime_factor_residues": {
+            "1087": 63,
+            "4481": 1
+          }
+        }
+      ],
+      "pairwise_gcds": [
+        {
+          "m1": 1,
+          "m2": 2,
+          "gcd": 1
+        },
+        {
+          "m1": 1,
+          "m2": 3,
+          "gcd": 1
+        },
+        {
+          "m1": 1,
+          "m2": 4,
+          "gcd": 1
+        },
+        {
+          "m1": 2,
+          "m2": 3,
+          "gcd": 1
+        },
+        {
+          "m1": 2,
+          "m2": 4,
+          "gcd": 1
+        },
+        {
+          "m1": 3,
+          "m2": 4,
+          "gcd": 1
+        }
+      ],
+      "odd_index_divisibility_samples": [
+        {
+          "n": 3,
+          "V_n": "18",
+          "V_n_over_t": "6"
+        },
+        {
+          "n": 5,
+          "V_n": "123",
+          "V_n_over_t": "41"
+        },
+        {
+          "n": 7,
+          "V_n": "843",
+          "V_n_over_t": "281"
+        },
+        {
+          "n": 9,
+          "V_n": "5778",
+          "V_n_over_t": "1926"
+        },
+        {
+          "n": 11,
+          "V_n": "39603",
+          "V_n_over_t": "13201"
+        },
+        {
+          "n": 13,
+          "V_n": "271443",
+          "V_n_over_t": "90481"
+        },
+        {
+          "n": 15,
+          "V_n": "1860498",
+          "V_n_over_t": "620166"
+        },
+        {
+          "n": 17,
+          "V_n": "12752043",
+          "V_n_over_t": "4250681"
+        }
+      ]
+    },
+    {
+      "t": 5,
+      "discriminant": 21,
+      "W_m": [
+        {
+          "m": 1,
+          "index_n": 2,
+          "digits": 2,
+          "value": "23",
+          "modulus": 8,
+          "value_mod_modulus": 7,
+          "factorization": {
+            "23": 1
+          },
+          "sympy_is_prime": true,
+          "prime_factor_residues": {
+            "23": 7
+          }
+        },
+        {
+          "m": 2,
+          "index_n": 4,
+          "digits": 3,
+          "value": "527",
+          "modulus": 16,
+          "value_mod_modulus": 15,
+          "factorization": {
+            "17": 1,
+            "31": 1
+          },
+          "sympy_is_prime": false,
+          "prime_factor_residues": {
+            "17": 1,
+            "31": 15
+          }
+        },
+        {
+          "m": 3,
+          "index_n": 8,
+          "digits": 6,
+          "value": "277727",
+          "modulus": 32,
+          "value_mod_modulus": 31,
+          "factorization": {
+            "193": 1,
+            "1439": 1
+          },
+          "sympy_is_prime": false,
+          "prime_factor_residues": {
+            "193": 1,
+            "1439": 31
+          }
+        },
+        {
+          "m": 4,
+          "index_n": 16,
+          "digits": 11,
+          "value": "77132286527",
+          "modulus": 64,
+          "value_mod_modulus": 63,
+          "factorization": {
+            "77132286527": 1
+          },
+          "sympy_is_prime": true,
+          "prime_factor_residues": {
+            "77132286527": 63
+          }
+        }
+      ],
+      "pairwise_gcds": [
+        {
+          "m1": 1,
+          "m2": 2,
+          "gcd": 1
+        },
+        {
+          "m1": 1,
+          "m2": 3,
+          "gcd": 1
+        },
+        {
+          "m1": 1,
+          "m2": 4,
+          "gcd": 1
+        },
+        {
+          "m1": 2,
+          "m2": 3,
+          "gcd": 1
+        },
+        {
+          "m1": 2,
+          "m2": 4,
+          "gcd": 1
+        },
+        {
+          "m1": 3,
+          "m2": 4,
+          "gcd": 1
+        }
+      ],
+      "odd_index_divisibility_samples": [
+        {
+          "n": 3,
+          "V_n": "110",
+          "V_n_over_t": "22"
+        },
+        {
+          "n": 5,
+          "V_n": "2525",
+          "V_n_over_t": "505"
+        },
+        {
+          "n": 7,
+          "V_n": "57965",
+          "V_n_over_t": "11593"
+        },
+        {
+          "n": 9,
+          "V_n": "1330670",
+          "V_n_over_t": "266134"
+        },
+        {
+          "n": 11,
+          "V_n": "30547445",
+          "V_n_over_t": "6109489"
+        },
+        {
+          "n": 13,
+          "V_n": "701260565",
+          "V_n_over_t": "140252113"
+        },
+        {
+          "n": 15,
+          "V_n": "16098445550",
+          "V_n_over_t": "3219689110"
+        },
+        {
+          "n": 17,
+          "V_n": "369562987085",
+          "V_n_over_t": "73912597417"
+        }
+      ]
+    },
+    {
+      "t": 7,
+      "discriminant": 45,
+      "W_m": [
+        {
+          "m": 1,
+          "index_n": 2,
+          "digits": 2,
+          "value": "47",
+          "modulus": 8,
+          "value_mod_modulus": 7,
+          "factorization": {
+            "47": 1
+          },
+          "sympy_is_prime": true,
+          "prime_factor_residues": {
+            "47": 7
+          }
+        },
+        {
+          "m": 2,
+          "index_n": 4,
+          "digits": 4,
+          "value": "2207",
+          "modulus": 16,
+          "value_mod_modulus": 15,
+          "factorization": {
+            "2207": 1
+          },
+          "sympy_is_prime": true,
+          "prime_factor_residues": {
+            "2207": 15
+          }
+        },
+        {
+          "m": 3,
+          "index_n": 8,
+          "digits": 7,
+          "value": "4870847",
+          "modulus": 32,
+          "value_mod_modulus": 31,
+          "factorization": {
+            "1087": 1,
+            "4481": 1
+          },
+          "sympy_is_prime": false,
+          "prime_factor_residues": {
+            "1087": 31,
+            "4481": 1
+          }
+        },
+        {
+          "m": 4,
+          "index_n": 16,
+          "digits": 14,
+          "value": "23725150497407",
+          "modulus": 64,
+          "value_mod_modulus": 63,
+          "factorization": {
+            "127": 1,
+            "186812208641": 1
+          },
+          "sympy_is_prime": false,
+          "prime_factor_residues": {
+            "127": 63,
+            "186812208641": 1
+          }
+        }
+      ],
+      "pairwise_gcds": [
+        {
+          "m1": 1,
+          "m2": 2,
+          "gcd": 1
+        },
+        {
+          "m1": 1,
+          "m2": 3,
+          "gcd": 1
+        },
+        {
+          "m1": 1,
+          "m2": 4,
+          "gcd": 1
+        },
+        {
+          "m1": 2,
+          "m2": 3,
+          "gcd": 1
+        },
+        {
+          "m1": 2,
+          "m2": 4,
+          "gcd": 1
+        },
+        {
+          "m1": 3,
+          "m2": 4,
+          "gcd": 1
+        }
+      ],
+      "odd_index_divisibility_samples": [
+        {
+          "n": 3,
+          "V_n": "322",
+          "V_n_over_t": "46"
+        },
+        {
+          "n": 5,
+          "V_n": "15127",
+          "V_n_over_t": "2161"
+        },
+        {
+          "n": 7,
+          "V_n": "710647",
+          "V_n_over_t": "101521"
+        },
+        {
+          "n": 9,
+          "V_n": "33385282",
+          "V_n_over_t": "4769326"
+        },
+        {
+          "n": 11,
+          "V_n": "1568397607",
+          "V_n_over_t": "224056801"
+        },
+        {
+          "n": 13,
+          "V_n": "73681302247",
+          "V_n_over_t": "10525900321"
+        },
+        {
+          "n": 15,
+          "V_n": "3461452808002",
+          "V_n_over_t": "494493258286"
+        },
+        {
+          "n": 17,
+          "V_n": "162614600673847",
+          "V_n_over_t": "23230657239121"
+        }
+      ]
+    },
+    {
+      "t": 9,
+      "discriminant": 77,
+      "W_m": [
+        {
+          "m": 1,
+          "index_n": 2,
+          "digits": 2,
+          "value": "79",
+          "modulus": 8,
+          "value_mod_modulus": 7,
+          "factorization": {
+            "79": 1
+          },
+          "sympy_is_prime": true,
+          "prime_factor_residues": {
+            "79": 7
+          }
+        },
+        {
+          "m": 2,
+          "index_n": 4,
+          "digits": 4,
+          "value": "6239",
+          "modulus": 16,
+          "value_mod_modulus": 15,
+          "factorization": {
+            "17": 1,
+            "367": 1
+          },
+          "sympy_is_prime": false,
+          "prime_factor_residues": {
+            "17": 1,
+            "367": 15
+          }
+        },
+        {
+          "m": 3,
+          "index_n": 8,
+          "digits": 8,
+          "value": "38925119",
+          "modulus": 32,
+          "value_mod_modulus": 31,
+          "factorization": {
+            "31": 1,
+            "127": 1,
+            "9887": 1
+          },
+          "sympy_is_prime": false,
+          "prime_factor_residues": {
+            "31": 31,
+            "127": 31,
+            "9887": 31
+          }
+        },
+        {
+          "m": 4,
+          "index_n": 16,
+          "digits": 16,
+          "value": "1515164889164159",
+          "modulus": 64,
+          "value_mod_modulus": 63,
+          "factorization": {
+            "1217": 1,
+            "1244999908927": 1
+          },
+          "sympy_is_prime": false,
+          "prime_factor_residues": {
+            "1217": 1,
+            "1244999908927": 63
+          }
+        }
+      ],
+      "pairwise_gcds": [
+        {
+          "m1": 1,
+          "m2": 2,
+          "gcd": 1
+        },
+        {
+          "m1": 1,
+          "m2": 3,
+          "gcd": 1
+        },
+        {
+          "m1": 1,
+          "m2": 4,
+          "gcd": 1
+        },
+        {
+          "m1": 2,
+          "m2": 3,
+          "gcd": 1
+        },
+        {
+          "m1": 2,
+          "m2": 4,
+          "gcd": 1
+        },
+        {
+          "m1": 3,
+          "m2": 4,
+          "gcd": 1
+        }
+      ],
+      "odd_index_divisibility_samples": [
+        {
+          "n": 3,
+          "V_n": "702",
+          "V_n_over_t": "78"
+        },
+        {
+          "n": 5,
+          "V_n": "55449",
+          "V_n_over_t": "6161"
+        },
+        {
+          "n": 7,
+          "V_n": "4379769",
+          "V_n_over_t": "486641"
+        },
+        {
+          "n": 9,
+          "V_n": "345946302",
+          "V_n_over_t": "38438478"
+        },
+        {
+          "n": 11,
+          "V_n": "27325378089",
+          "V_n_over_t": "3036153121"
+        },
+        {
+          "n": 13,
+          "V_n": "2158358922729",
+          "V_n_over_t": "239817658081"
+        },
+        {
+          "n": 15,
+          "V_n": "170483029517502",
+          "V_n_over_t": "18942558835278"
+        },
+        {
+          "n": 17,
+          "V_n": "13466000972959929",
+          "V_n_over_t": "1496222330328881"
+        }
+      ]
+    },
+    {
+      "t": 11,
+      "discriminant": 117,
+      "W_m": [
+        {
+          "m": 1,
+          "index_n": 2,
+          "digits": 3,
+          "value": "119",
+          "modulus": 8,
+          "value_mod_modulus": 7,
+          "factorization": {
+            "7": 1,
+            "17": 1
+          },
+          "sympy_is_prime": false,
+          "prime_factor_residues": {
+            "7": 7,
+            "17": 1
+          }
+        },
+        {
+          "m": 2,
+          "index_n": 4,
+          "digits": 5,
+          "value": "14159",
+          "modulus": 16,
+          "value_mod_modulus": 15,
+          "factorization": {
+            "14159": 1
+          },
+          "sympy_is_prime": true,
+          "prime_factor_residues": {
+            "14159": 15
+          }
+        },
+        {
+          "m": 3,
+          "index_n": 8,
+          "digits": 9,
+          "value": "200477279",
+          "modulus": 32,
+          "value_mod_modulus": 31,
+          "factorization": {
+            "31": 1,
+            "1567": 1,
+            "4127": 1
+          },
+          "sympy_is_prime": false,
+          "prime_factor_residues": {
+            "31": 31,
+            "1567": 31,
+            "4127": 31
+          }
+        },
+        {
+          "m": 4,
+          "index_n": 16,
+          "digits": 17,
+          "value": "40191139395243839",
+          "modulus": 64,
+          "value_mod_modulus": 63,
+          "factorization": {
+            "257": 1,
+            "19457": 1,
+            "8037506111": 1
+          },
+          "sympy_is_prime": false,
+          "prime_factor_residues": {
+            "257": 1,
+            "19457": 1,
+            "8037506111": 63
+          }
+        }
+      ],
+      "pairwise_gcds": [
+        {
+          "m1": 1,
+          "m2": 2,
+          "gcd": 1
+        },
+        {
+          "m1": 1,
+          "m2": 3,
+          "gcd": 1
+        },
+        {
+          "m1": 1,
+          "m2": 4,
+          "gcd": 1
+        },
+        {
+          "m1": 2,
+          "m2": 3,
+          "gcd": 1
+        },
+        {
+          "m1": 2,
+          "m2": 4,
+          "gcd": 1
+        },
+        {
+          "m1": 3,
+          "m2": 4,
+          "gcd": 1
+        }
+      ],
+      "odd_index_divisibility_samples": [
+        {
+          "n": 3,
+          "V_n": "1298",
+          "V_n_over_t": "118"
+        },
+        {
+          "n": 5,
+          "V_n": "154451",
+          "V_n_over_t": "14041"
+        },
+        {
+          "n": 7,
+          "V_n": "18378371",
+          "V_n_over_t": "1670761"
+        },
+        {
+          "n": 9,
+          "V_n": "2186871698",
+          "V_n_over_t": "198806518"
+        },
+        {
+          "n": 11,
+          "V_n": "260219353691",
+          "V_n_over_t": "23656304881"
+        },
+        {
+          "n": 13,
+          "V_n": "30963916217531",
+          "V_n_over_t": "2814901474321"
+        },
+        {
+          "n": 15,
+          "V_n": "3684445810532498",
+          "V_n_over_t": "334949619139318"
+        },
+        {
+          "n": 17,
+          "V_n": "438418087537149731",
+          "V_n_over_t": "39856189776104521"
+        }
+      ]
+    },
+    {
+      "t": 13,
+      "discriminant": 165,
+      "W_m": [
+        {
+          "m": 1,
+          "index_n": 2,
+          "digits": 3,
+          "value": "167",
+          "modulus": 8,
+          "value_mod_modulus": 7,
+          "factorization": {
+            "167": 1
+          },
+          "sympy_is_prime": true,
+          "prime_factor_residues": {
+            "167": 7
+          }
+        },
+        {
+          "m": 2,
+          "index_n": 4,
+          "digits": 5,
+          "value": "27887",
+          "modulus": 16,
+          "value_mod_modulus": 15,
+          "factorization": {
+            "79": 1,
+            "353": 1
+          },
+          "sympy_is_prime": false,
+          "prime_factor_residues": {
+            "79": 15,
+            "353": 1
+          }
+        },
+        {
+          "m": 3,
+          "index_n": 8,
+          "digits": 9,
+          "value": "777684767",
+          "modulus": 32,
+          "value_mod_modulus": 31,
+          "factorization": {
+            "777684767": 1
+          },
+          "sympy_is_prime": true,
+          "prime_factor_residues": {
+            "777684767": 31
+          }
+        },
+        {
+          "m": 4,
+          "index_n": 16,
+          "digits": 18,
+          "value": "604793596823844287",
+          "modulus": 64,
+          "value_mod_modulus": 63,
+          "factorization": {
+            "257": 1,
+            "2353282477913791": 1
+          },
+          "sympy_is_prime": false,
+          "prime_factor_residues": {
+            "257": 1,
+            "2353282477913791": 63
+          }
+        }
+      ],
+      "pairwise_gcds": [
+        {
+          "m1": 1,
+          "m2": 2,
+          "gcd": 1
+        },
+        {
+          "m1": 1,
+          "m2": 3,
+          "gcd": 1
+        },
+        {
+          "m1": 1,
+          "m2": 4,
+          "gcd": 1
+        },
+        {
+          "m1": 2,
+          "m2": 3,
+          "gcd": 1
+        },
+        {
+          "m1": 2,
+          "m2": 4,
+          "gcd": 1
+        },
+        {
+          "m1": 3,
+          "m2": 4,
+          "gcd": 1
+        }
+      ],
+      "odd_index_divisibility_samples": [
+        {
+          "n": 3,
+          "V_n": "2158",
+          "V_n_over_t": "166"
+        },
+        {
+          "n": 5,
+          "V_n": "360373",
+          "V_n_over_t": "27721"
+        },
+        {
+          "n": 7,
+          "V_n": "60180133",
+          "V_n_over_t": "4629241"
+        },
+        {
+          "n": 9,
+          "V_n": "10049721838",
+          "V_n_over_t": "773055526"
+        },
+        {
+          "n": 11,
+          "V_n": "1678243366813",
+          "V_n_over_t": "129095643601"
+        },
+        {
+          "n": 13,
+          "V_n": "280256592535933",
+          "V_n_over_t": "21558199425841"
+        },
+        {
+          "n": 15,
+          "V_n": "46801172710133998",
+          "V_n_over_t": "3600090208471846"
+        },
+        {
+          "n": 17,
+          "V_n": "7815515585999841733",
+          "V_n_over_t": "601193506615372441"
+        }
+      ]
+    },
+    {
+      "t": 17,
+      "discriminant": 285,
+      "W_m": [
+        {
+          "m": 1,
+          "index_n": 2,
+          "digits": 3,
+          "value": "287",
+          "modulus": 8,
+          "value_mod_modulus": 7,
+          "factorization": {
+            "7": 1,
+            "41": 1
+          },
+          "sympy_is_prime": false,
+          "prime_factor_residues": {
+            "7": 7,
+            "41": 1
+          }
+        },
+        {
+          "m": 2,
+          "index_n": 4,
+          "digits": 5,
+          "value": "82367",
+          "modulus": 16,
+          "value_mod_modulus": 15,
+          "factorization": {
+            "31": 1,
+            "2657": 1
+          },
+          "sympy_is_prime": false,
+          "prime_factor_residues": {
+            "31": 15,
+            "2657": 1
+          }
+        },
+        {
+          "m": 3,
+          "index_n": 8,
+          "digits": 10,
+          "value": "6784322687",
+          "modulus": 32,
+          "value_mod_modulus": 31,
+          "factorization": {
+            "97": 1,
+            "13249": 1,
+            "5279": 1
+          },
+          "sympy_is_prime": false,
+          "prime_factor_residues": {
+            "97": 1,
+            "13249": 1,
+            "5279": 31
+          }
+        },
+        {
+          "m": 4,
+          "index_n": 16,
+          "digits": 20,
+          "value": "46027034321342899967",
+          "modulus": 64,
+          "value_mod_modulus": 63,
+          "factorization": {
+            "769": 1,
+            "35008447": 1,
+            "1709675969": 1
+          },
+          "sympy_is_prime": false,
+          "prime_factor_residues": {
+            "769": 1,
+            "35008447": 63,
+            "1709675969": 1
+          }
+        }
+      ],
+      "pairwise_gcds": [
+        {
+          "m1": 1,
+          "m2": 2,
+          "gcd": 1
+        },
+        {
+          "m1": 1,
+          "m2": 3,
+          "gcd": 1
+        },
+        {
+          "m1": 1,
+          "m2": 4,
+          "gcd": 1
+        },
+        {
+          "m1": 2,
+          "m2": 3,
+          "gcd": 1
+        },
+        {
+          "m1": 2,
+          "m2": 4,
+          "gcd": 1
+        },
+        {
+          "m1": 3,
+          "m2": 4,
+          "gcd": 1
+        }
+      ],
+      "odd_index_divisibility_samples": [
+        {
+          "n": 3,
+          "V_n": "4862",
+          "V_n_over_t": "286"
+        },
+        {
+          "n": 5,
+          "V_n": "1395377",
+          "V_n_over_t": "82081"
+        },
+        {
+          "n": 7,
+          "V_n": "400468337",
+          "V_n_over_t": "23556961"
+        },
+        {
+          "n": 9,
+          "V_n": "114933017342",
+          "V_n_over_t": "6760765726"
+        },
+        {
+          "n": 11,
+          "V_n": "32985375508817",
+          "V_n_over_t": "1940316206401"
+        },
+        {
+          "n": 13,
+          "V_n": "9466687838013137",
+          "V_n_over_t": "556863990471361"
+        },
+        {
+          "n": 15,
+          "V_n": "2716906424134261502",
+          "V_n_over_t": "159818024949074206"
+        },
+        {
+          "n": 17,
+          "V_n": "779742677038695037937",
+          "V_n_over_t": "45867216296393825761"
+        }
+      ]
+    },
+    {
+      "t": 19,
+      "discriminant": 357,
+      "W_m": [
+        {
+          "m": 1,
+          "index_n": 2,
+          "digits": 3,
+          "value": "359",
+          "modulus": 8,
+          "value_mod_modulus": 7,
+          "factorization": {
+            "359": 1
+          },
+          "sympy_is_prime": true,
+          "prime_factor_residues": {
+            "359": 7
+          }
+        },
+        {
+          "m": 2,
+          "index_n": 4,
+          "digits": 6,
+          "value": "128879",
+          "modulus": 16,
+          "value_mod_modulus": 15,
+          "factorization": {
+            "128879": 1
+          },
+          "sympy_is_prime": true,
+          "prime_factor_residues": {
+            "128879": 15
+          }
+        },
+        {
+          "m": 3,
+          "index_n": 8,
+          "digits": 11,
+          "value": "16609796639",
+          "modulus": 32,
+          "value_mod_modulus": 31,
+          "factorization": {
+            "223": 1,
+            "74483393": 1
+          },
+          "sympy_is_prime": false,
+          "prime_factor_residues": {
+            "223": 31,
+            "74483393": 1
+          }
+        },
+        {
+          "m": 4,
+          "index_n": 16,
+          "digits": 21,
+          "value": "275885344388935696319",
+          "modulus": 64,
+          "value_mod_modulus": 63,
+          "factorization": {
+            "275885344388935696319": 1
+          },
+          "sympy_is_prime": true,
+          "prime_factor_residues": {
+            "275885344388935696319": 63
+          }
+        }
+      ],
+      "pairwise_gcds": [
+        {
+          "m1": 1,
+          "m2": 2,
+          "gcd": 1
+        },
+        {
+          "m1": 1,
+          "m2": 3,
+          "gcd": 1
+        },
+        {
+          "m1": 1,
+          "m2": 4,
+          "gcd": 1
+        },
+        {
+          "m1": 2,
+          "m2": 3,
+          "gcd": 1
+        },
+        {
+          "m1": 2,
+          "m2": 4,
+          "gcd": 1
+        },
+        {
+          "m1": 3,
+          "m2": 4,
+          "gcd": 1
+        }
+      ],
+      "odd_index_divisibility_samples": [
+        {
+          "n": 3,
+          "V_n": "6802",
+          "V_n_over_t": "358"
+        },
+        {
+          "n": 5,
+          "V_n": "2441899",
+          "V_n_over_t": "128521"
+        },
+        {
+          "n": 7,
+          "V_n": "876634939",
+          "V_n_over_t": "46138681"
+        },
+        {
+          "n": 9,
+          "V_n": "314709501202",
+          "V_n_over_t": "16563657958"
+        },
+        {
+          "n": 11,
+          "V_n": "112979834296579",
+          "V_n_over_t": "5946307068241"
+        },
+        {
+          "n": 13,
+          "V_n": "40559445802970659",
+          "V_n_over_t": "2134707673840561"
+        },
+        {
+          "n": 15,
+          "V_n": "14560728063432170002",
+          "V_n_over_t": "766354108601693158"
+        },
+        {
+          "n": 17,
+          "V_n": "5227260815326346060059",
+          "V_n_over_t": "275118990280334003161"
+        }
+      ]
+    }
+  ],
+  "status_note": "Finite factorisations are experimental examples; theorem proofs are in programme-b.md."
+}

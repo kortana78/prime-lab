@@ -1,0 +1,114 @@
+{
+  "bound": 10000000,
+  "runtimeMs": 3887,
+  "rows": [
+    {
+      "m": 6,
+      "t": 221,
+      "bits": 499,
+      "digits": 151,
+      "Fbits": 2,
+      "Qbits": 126,
+      "Mbits": 127,
+      "N13bits": 167,
+      "passesN13": false,
+      "probablePrime": true
+    },
+    {
+      "m": 6,
+      "t": 237,
+      "bits": 505,
+      "digits": 152,
+      "Fbits": 10,
+      "Qbits": 115,
+      "Mbits": 125,
+      "N13bits": 169,
+      "passesN13": false,
+      "probablePrime": true
+    },
+    {
+      "m": 6,
+      "t": 243,
+      "bits": 508,
+      "digits": 153,
+      "Fbits": 2,
+      "Qbits": 121,
+      "Mbits": 122,
+      "N13bits": 170,
+      "passesN13": false,
+      "probablePrime": true
+    },
+    {
+      "m": 6,
+      "t": 247,
+      "bits": 509,
+      "digits": 154,
+      "Fbits": 2,
+      "Qbits": 76,
+      "Mbits": 77,
+      "N13bits": 170,
+      "passesN13": false,
+      "probablePrime": true
+    },
+    {
+      "m": 6,
+      "t": 275,
+      "bits": 519,
+      "digits": 157,
+      "Fbits": 2,
+      "Qbits": 86,
+      "Mbits": 87,
+      "N13bits": 173,
+      "passesN13": false,
+      "probablePrime": true
+    },
+    {
+      "m": 6,
+      "t": 301,
+      "bits": 527,
+      "digits": 159,
+      "Fbits": 15,
+      "Qbits": 92,
+      "Mbits": 106,
+      "N13bits": 176,
+      "passesN13": false,
+      "probablePrime": true
+    },
+    {
+      "m": 6,
+      "t": 315,
+      "bits": 532,
+      "digits": 160,
+      "Fbits": 32,
+      "Qbits": 101,
+      "Mbits": 132,
+      "N13bits": 178,
+      "passesN13": false,
+      "probablePrime": true
+    },
+    {
+      "m": 6,
+      "t": 499,
+      "bits": 574,
+      "digits": 173,
+      "Fbits": 2,
+      "Qbits": 86,
+      "Mbits": 87,
+      "N13bits": 192,
+      "passesN13": false,
+      "probablePrime": true
+    },
+    {
+      "m": 7,
+      "t": 69,
+      "bits": 782,
+      "digits": 236,
+      "Fbits": 11,
+      "Qbits": 72,
+      "Mbits": 83,
+      "N13bits": 261,
+      "passesN13": false,
+      "probablePrime": true
+    }
+  ]
+}

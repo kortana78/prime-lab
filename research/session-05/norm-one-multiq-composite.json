@@ -1,0 +1,44 @@
+{
+  "experiment": "E-028",
+  "N": "1685382423191068177",
+  "N_bits": 61,
+  "Q": 100160063,
+  "Q_bits": 27,
+  "Q_factorization": {
+    "10007": 1,
+    "10009": 1
+  },
+  "ring_parameter_t": 3,
+  "discriminant": 5,
+  "p_plus": "600960379",
+  "p_minus": "2804481763",
+  "factor_primality": "Both factors and q factors proved prime by exact trial division.",
+  "local_splitting": {
+    "p_plus": "split; group order p_plus-1 divisible by Q",
+    "p_minus": "inert; group order p_minus+1 divisible by Q"
+  },
+  "h": [
+    "74985605789070049",
+    "264386208722675280"
+  ],
+  "norm_h": 1,
+  "h_pow_Q": [
+    "1",
+    "0"
+  ],
+  "gcd_norm_h_Q_over_q_minus_1": {
+    "10007": "1",
+    "10009": "1"
+  },
+  "drc_plus": [
+    "1",
+    "600960379"
+  ],
+  "drc_minus": [
+    "2804481763",
+    "1685382423191068177"
+  ],
+  "euclidean_steps": 10,
+  "quadratic_tests": 6,
+  "interpretation": "This composite satisfies a product-Q norm-one order certificate in one quadratic algebra; the two-class Lenstra search recovers both factors."
+}

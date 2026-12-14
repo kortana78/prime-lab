@@ -1,0 +1,130 @@
+{
+  "algorithm": "Lenstra 1984, Section 1, Algorithm (1.2)",
+  "note": "SymPy is used only for benchmark input generation; DRC itself is standard-library only.",
+  "rows": [
+    {
+      "target_bits": 128,
+      "actual_bits": 128,
+      "kind": "prime / residue 1",
+      "s_bits": 44,
+      "s_cubed_gt_n": true,
+      "divisors": [
+        "1"
+      ],
+      "euclidean_steps": 37,
+      "candidate_values": 37,
+      "quadratic_tests": 36,
+      "runtime_ms": 0.133
+    },
+    {
+      "target_bits": 128,
+      "actual_bits": 127,
+      "kind": "semiprime / known smaller factor residue",
+      "p": "2311316450602217321",
+      "q": "37273959583001525173",
+      "s_bits": 44,
+      "s_cubed_gt_n": true,
+      "residue": 2271528709993,
+      "divisors": [
+        "2311316450602217321"
+      ],
+      "euclidean_steps": 25,
+      "candidate_values": 24,
+      "quadratic_tests": 23,
+      "runtime_ms": 0.085
+    },
+    {
+      "target_bits": 256,
+      "actual_bits": 256,
+      "kind": "prime / residue 1",
+      "s_bits": 87,
+      "s_cubed_gt_n": true,
+      "divisors": [
+        "1"
+      ],
+      "euclidean_steps": 59,
+      "candidate_values": 58,
+      "quadratic_tests": 57,
+      "runtime_ms": 0.561
+    },
+    {
+      "target_bits": 256,
+      "actual_bits": 255,
+      "kind": "semiprime / known smaller factor residue",
+      "p": "44975527392412694576423361207287531309",
+      "q": "706775454136823400249766233135437004493",
+      "s_bits": 86,
+      "s_cubed_gt_n": true,
+      "residue": 18627366263751930561808173,
+      "divisors": [
+        "44975527392412694576423361207287531309"
+      ],
+      "euclidean_steps": 45,
+      "candidate_values": 48,
+      "quadratic_tests": 47,
+      "runtime_ms": 0.681
+    },
+    {
+      "target_bits": 512,
+      "actual_bits": 512,
+      "kind": "prime / residue 1",
+      "s_bits": 172,
+      "s_cubed_gt_n": true,
+      "divisors": [
+        "1"
+      ],
+      "euclidean_steps": 117,
+      "candidate_values": 121,
+      "quadratic_tests": 120,
+      "runtime_ms": 0.877
+    },
+    {
+      "target_bits": 512,
+      "actual_bits": 511,
+      "kind": "semiprime / known smaller factor residue",
+      "p": "15331220640550489753946697920464620238635391334875882648915941156780617552411",
+      "q": "238141473362892838427811142893810665243541829457811634969200396433928875616549",
+      "s_bits": 172,
+      "s_cubed_gt_n": true,
+      "residue": 2696560807728342709741316912015610294597677590303259,
+      "divisors": [
+        "15331220640550489753946697920464620238635391334875882648915941156780617552411"
+      ],
+      "euclidean_steps": 101,
+      "candidate_values": 100,
+      "quadratic_tests": 99,
+      "runtime_ms": 0.447
+    },
+    {
+      "target_bits": 1024,
+      "actual_bits": 1024,
+      "kind": "prime / residue 1",
+      "s_bits": 343,
+      "s_cubed_gt_n": true,
+      "divisors": [
+        "1"
+      ],
+      "euclidean_steps": 195,
+      "candidate_values": 195,
+      "quadratic_tests": 194,
+      "runtime_ms": 1.643
+    },
+    {
+      "target_bits": 1024,
+      "actual_bits": 1023,
+      "kind": "semiprime / known smaller factor residue",
+      "p": "1748429620218478423757699958928009459780223090338153702252829929463555457598284223278148347039528790430412398751963923204026002851124454923133735958560007",
+      "q": "27881599460952758656840328871850656126952857178494572624766332599416649766408581663981437718645663564035659141357161239854501427792885635893866795752013461",
+      "s_bits": 342,
+      "s_cubed_gt_n": true,
+      "residue": 3976852727999133098474109942217034535697557512321985092658083206448137380777774652986264630198646684935,
+      "divisors": [
+        "1748429620218478423757699958928009459780223090338153702252829929463555457598284223278148347039528790430412398751963923204026002851124454923133735958560007"
+      ],
+      "euclidean_steps": 201,
+      "candidate_values": 219,
+      "quadratic_tests": 218,
+      "runtime_ms": 3.687
+    }
+  ]
+}
