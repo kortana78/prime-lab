@@ -23,7 +23,7 @@ export default function HomePage() {
           <div>
             <div className="flex items-center gap-3">
               <span className="h-2 w-2 rounded-full bg-signal" />
-              <Label>Independent mathematical research · est. 2026</Label>
+              <Label>est. 2026</Label>
             </div>
             <h1 className="mt-8 max-w-3xl font-serif text-[2.7rem] leading-[1.02] tracking-tight text-paper sm:text-6xl lg:text-[4.4rem]">
               Can We Construct Primes <em className="text-signal">Without Searching</em> for Them?
