@@ -1,5 +1,18 @@
 # Research changelog
 
+## 2026-12-14 · Session 03
+
+- Added `scripts/run-research-session-3.mjs` and raw output `research/session-03/experiments.json`.
+- E-016 · Combined N−1/N+1 certificate at N^(2/3): 5/5 synthetic numbers proven where M < N, 0/270 false certificates, structured N up to 2210 bits.
+- E-017 · Strong Lucas validated; 0 prime false negatives below 10^5; 0 Baillie–PSW survivors below 10^6.
+- E-018 · Discriminant character: 0 new barren classes, 0 violations in 756 factor checks.
+- E-019 · Cunningham chains: 4322 safe primes below 10^6; longest chain of 6 recursively certified.
+- E-020 · Lucas V_n: exponent theorem confirmed, 0 violations; V_{2^m}(4) = Lucas–Lehmer term exactly.
+- New proofs: PL-P-016 (N^(2/3) certificate), PL-P-017 (divisor restriction), PL-P-018 (V_n exponent theorem).
+- New conjectures: C-S-001 (infinitely many safe primes), C-B-009 (infinitely many prime V_n).
+- Tasks: A9 and S1 completed; A11 added.
+- The N^(1/2) threshold remains unproven; the exact failed inequality is recorded.
+
 ## 2026-12-14 · Session 02
 
 - Added `scripts/run-research-session-2.mjs` and raw output `research/session-02/experiment-results.json`.

@@ -370,6 +370,134 @@ export const experiments: Experiment[] = [
     conjectureIds: [],
     status: "Completed",
   },
+  {
+    id: "E-016",
+    title: "Combined N−1/N+1 certificate at the N^(2/3) threshold",
+    programme: "A",
+    hypothesis:
+      "Using an odd prime power Q | N+1 together with F− | N−1 proves primality once F−Q reaches N^(2/3), below the earlier N threshold.",
+    method:
+      "Implement Pocklington witnesses, Lucas N+1 witnesses in R=(Z/NZ)[t]/(t²−Dt+1), and the new N^(2/3) criterion. Test structured N=c·2^n+1, synthetic CRT numbers N≡1 mod F−, N≡−1 mod Q with only F− and Q disclosed, and composites.",
+    parameters: {
+      structured: "3·2^n+1, 191 to 2210 bits",
+      synthetic: "5 CRT pairs with F−,Q ≈ 10^5",
+      composites: "270",
+    },
+    result:
+      "All four structured numbers were proven. For the synthetic numbers, a verifier knowing only F− and Q had F−Q ≥ N^(2/3) but F−Q < N in all five cases; all five were proven by the new criterion, which the old one could not apply. No composite produced a certificate.",
+    metrics: [
+      { label: "Structured proven", value: "4 / 4" },
+      { label: "Synthetic pass N^(2/3)", value: "5 / 5" },
+      { label: "Synthetic pass N", value: "0 / 5" },
+      { label: "Composite false certificates", value: "0 / 270" },
+    ],
+    runtimeMs: 14610,
+    hardware: HW,
+    reproducibility: "node scripts/run-research-session-3.mjs · raw: research/session-03/experiments.json",
+    interpretation:
+      "The threshold improvement is real but modest: N^(2/3) instead of N. It does not change the billion-digit cost model, because the dominant cost is still the exponentiation of length log N. It does sharpen where a combined certificate can be applied.",
+    conjectureIds: [],
+    status: "Completed",
+  },
+  {
+    id: "E-017",
+    title: "Strong Lucas test: validation and Baillie–PSW evidence below 10^6",
+    programme: "A",
+    hypothesis:
+      "A correctly implemented strong Lucas test never rejects a prime, and no composite below 10^6 survives base-2 strong MR plus strong Lucas.",
+    method:
+      "Implement pair-doubling for U_n, V_n, Q^n with Selfridge parameter selection, validate against an iterative Lucas recurrence, then cross-check against a sieve to 10^6.",
+    parameters: { limit: "10^6", bases: "base-2 strong MR plus strong Lucas (Selfridge)" },
+    result:
+      "The U/V implementation matched the iterative recurrence for n ≤ 30. Zero primes below 10^5 failed the Lucas test. 12 Lucas pseudoprimes occur below 10^5 (5459, 5777, ...). Of 34 base-2 strong pseudoprimes below 10^6 (after the small-prime prefilter), none passed the Lucas stage; there were zero Baillie–PSW survivors. None of the 16 Carmichael numbers below 10^5 passed Lucas.",
+    metrics: [
+      { label: "Prime false negatives", value: "0" },
+      { label: "Lucas pseudoprimes < 10^5", value: "12" },
+      { label: "BPSW survivors < 10^6", value: "0" },
+      { label: "Carmichael passing Lucas", value: "0 / 16" },
+    ],
+    runtimeMs: 3473,
+    hardware: HW,
+    reproducibility: "node scripts/run-research-session-3.mjs · raw: research/session-03/experiments.json",
+    interpretation:
+      "Bounded evidence for C-A-001, not a proof. The base-2 strong pseudoprime count differs from E-012's 46 because this run keeps the small-prime prefilter (34 survive it); the pure strong count remains 46.",
+    conjectureIds: ["C-A-001"],
+    status: "Completed",
+  },
+  {
+    id: "E-018",
+    title: "Discriminant divisor restrictions and self-character for centered palindromes",
+    programme: "B",
+    hypothesis:
+      "Every prime divisor p of P(a,b,k) satisfies (Δ/p)=1, and applying this with p=P proves extra classes barren.",
+    method:
+      "For all 90 classes compute Δ=b²−4a², the orbit of 10^k mod 4|Δ|, the Jacobi character at every residue, and validate against small prime factors and actual probable primes.",
+    parameters: { classes: "90", modulus: "4|Δ|", factorsChecked: "p ≤ 10000, k ≤ 8" },
+    result:
+      "The character was −1 or 0 at every k for 14 classes, all already known barren; it added 0 new barren classes. No probable prime violated the character (0 of 23+), and 756 small prime-factor checks had 0 violations.",
+    metrics: [
+      { label: "Self-character barren", value: "14 / 90" },
+      { label: "New beyond session 02", value: "0" },
+      { label: "Prime-value violations", value: "0" },
+      { label: "Factor checks / violations", value: "756 / 0" },
+    ],
+    runtimeMs: 205,
+    hardware: HW,
+    reproducibility: "node scripts/run-research-session-3.mjs · raw: research/session-03/experiments.json",
+    interpretation:
+      "The quadratic character is a genuine but already-saturated obstruction for this family. It is exact and useful as a sieve, not as a source of new barren classes.",
+    conjectureIds: ["C-B-004"],
+    status: "Completed",
+  },
+  {
+    id: "E-019",
+    title: "Cunningham chains: structure, admissibility and recursive certificates",
+    programme: "B",
+    hypothesis:
+      "Safe-prime chains are a prime-generating structure whose certificates reduce recursively to the previous term, with exact local admissibility conditions.",
+    method:
+      "Sieve to 10^6, count safe primes and maximal chains, prove the mod-6 residue restriction, compute admissibility fractions for lengths 2–5, and certify the longest chain term by term.",
+    parameters: { limit: "10^6", chainLengths: "2–5", q: "3,5,7,11,13" },
+    result:
+      "4322 safe primes (p>3) below 10^6, 0 residue violations. Maximal chain counts by length: 3486 (2), 359 (3), 33 (4), 3 (5), 1 (6). The longest starts at 89: 89, 179, 359, 719, 1439, 2879, and every term was proven by an N−1 certificate. Admissibility fraction for length 2 is 0.0989.",
+    metrics: [
+      { label: "Safe primes ≤ 10^6", value: "4322" },
+      { label: "Longest chain", value: "6 terms from 89" },
+      { label: "Chain certificates", value: "6 / 6 proven" },
+      { label: "Length-2 admissibility", value: "0.0989" },
+    ],
+    runtimeMs: 64,
+    hardware: HW,
+    reproducibility: "node scripts/run-research-session-3.mjs · raw: research/session-03/experiments.json",
+    interpretation:
+      "This is the cleanest generate-and-certify structure found: each extension N=2p+1 has N−1 fully factored once p is proven. Infinitude of safe primes is open and is a special case of Schinzel's hypothesis H.",
+    conjectureIds: ["C-S-001"],
+    status: "Completed",
+  },
+  {
+    id: "E-020",
+    title: "Lucas V_n families: exponent theorem and the Lucas–Lehmer identity",
+    programme: "B",
+    hypothesis:
+      "The Lucas V sequence satisfies V_a | V_ab for odd b, so prime terms require prime or power-of-two indices; t=4 recovers Lucas–Lehmer.",
+    method:
+      "Iterate V_n = tV_{n−1}−V_{n−2} for t=3,5,7,9,11 to n=120, apply MR, check the exponent restriction, and compare V_{2^m}(4) with LL terms.",
+    parameters: { t: "3,5,7,9,11", n: "≤ 120" },
+    result:
+      "No exponent violations. Prime indices: t=3: 0,1,2,4,8; t=5: 0,1,2,16; t=7: 0,1,2,4; t=9: 0,2; t=11: 0,1,4. The identity V_{2^m}(4)=s_m held exactly for m ≤ 6.",
+    metrics: [
+      { label: "Exponent violations", value: "0" },
+      { label: "LL identity", value: "exact for m ≤ 6" },
+      { label: "Families tested", value: "5" },
+    ],
+    runtimeMs: 75,
+    hardware: HW,
+    reproducibility: "node scripts/run-research-session-3.mjs · raw: research/session-03/experiments.json",
+    interpretation:
+      "The Mersenne test is the t=4, n=2^m slice of a general Lucas family. The exponent theorem is a genuine structural restriction but leaves infinitude completely open.",
+    conjectureIds: ["C-B-009"],
+    status: "Completed",
+  },
 ];
 
 export const experimentsByProgramme = (id: "A" | "B" | "shared") =>

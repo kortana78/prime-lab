@@ -31,6 +31,10 @@ export const conjectures: Conjecture[] = [
         date: "2026-12-14",
         note: "Base-2 pseudoprime baselines computed: 245 Fermat and 46 strong pseudoprimes below 10^6 (E-012); smallest strong pseudoprimes 2047 and 1373653 (E-003).",
       },
+      {
+        date: "2026-12-14",
+        note: "Strong Lucas stage implemented and validated: 0 prime false negatives below 10^5, and 0 Baillie–PSW survivors below 10^6 (E-017). Still bounded evidence.",
+      },
     ],
     origin: "established",
     references: [
@@ -182,6 +186,10 @@ export const conjectures: Conjecture[] = [
         date: "2026-12-14",
         note: "E-014 proved exactly 67 classes barren; the 67 classes with no observed probable prime were exactly those, and 23 classes survive with at least one probable prime. The conjecture is now restricted to the 23.",
       },
+      {
+        date: "2026-12-14",
+        note: "E-018 tested the discriminant character (Δ/P): it added no new barren class and was never violated at an actual probable prime. The surviving classes remain unobstructed by this character.",
+      },
     ],
     origin: "prime-lab",
     references: ["Own construction; the heuristic is the standard Bateman–Horn-type model."],
@@ -295,6 +303,63 @@ export const conjectures: Conjecture[] = [
     history: [{ date: "2026-12-14", note: "Registered from the E-014 covering search." }],
     origin: "prime-lab",
     references: ["Own construction; covering-systems terminology follows Erdős."],
+  },
+  {
+    id: "C-S-001",
+    title: "Infinitely many safe primes",
+    statement:
+      "There are infinitely many primes p such that 2p+1 is also prime (equivalently, infinitely many Cunningham chains of length 2).",
+    programme: "shared",
+    definitions: [
+      "p is a Sophie Germain prime and 2p+1 is a safe prime.",
+      "For p > 3 both primes exist only when p ≡ 5 (mod 6) (proved in the E-019 record).",
+      "The local admissibility fraction for q = 3,5,7,11,13 is 0.0989.",
+    ],
+    examples: [
+      "p = 5, 11, 23, 29, 41, 53, 83, 89, ... with 2p+1 prime.",
+      "4322 safe primes with p > 3 below 10^6 (E-019); the chain from 89 reaches 2879, all certified.",
+    ],
+    counterexamples: ["None; the conjecture concerns infinitude and cannot be refuted by a gap."],
+    proofAttempts: [
+      {
+        date: "2026-12-14",
+        approach: "Admissibility sieve and recursive N−1 certificates.",
+        outcome:
+          "Certificates prove individual members (6/6 in the longest chain), but no infinitude proof exists. This is a special case of Schinzel's hypothesis H.",
+      },
+    ],
+    status: "Under investigation",
+    history: [{ date: "2026-12-14", note: "Registered from the Cunningham-chain experiment." }],
+    origin: "established",
+    references: ["Special case of Schinzel (1958), Hypothesis H."],
+  },
+  {
+    id: "C-B-009",
+    title: "Infinitely many prime Lucas V terms",
+    statement:
+      "For every odd t ≥ 3 there are infinitely many n such that V_n(t) = α^n+α^{−n} is prime, where α+α^{−1}=t.",
+    programme: "B",
+    definitions: [
+      "V_0=2, V_1=t, V_n=tV_{n−1}−V_{n−2}.",
+      "If V_n is prime and n>1 then n is prime or a power of 2 (PL-P-018).",
+    ],
+    examples: [
+      "t=3: n = 2, 4, 8 give 7, 47, 2207 (probable primes).",
+      "t=5: n = 2, 16; t=7: n = 2, 4; t=11: n = 2, 4 (E-020).",
+    ],
+    counterexamples: ["None known; t=4 has no odd prime terms at all, which is why t is required odd."],
+    proofAttempts: [
+      {
+        date: "2026-12-14",
+        approach: "Exponent restriction and computation to n ≤ 120.",
+        outcome:
+          "The exponent restriction is proved, but it leaves infinitely many candidates and does not provide a density. Open.",
+      },
+    ],
+    status: "New",
+    history: [{ date: "2026-12-14", note: "Registered from the V_n family experiment." }],
+    origin: "prime-lab",
+    references: ["Lucas sequences (Lucas, 1878); no infinitude result is known."],
   },
 ];
 

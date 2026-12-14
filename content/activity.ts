@@ -4,6 +4,46 @@ export const activity: Activity[] = [
   {
     date: "2026-12-14",
     kind: "Proof",
+    title: "N^(2/3) combined primality certificate proved",
+    detail:
+      "PL-P-016: with F− | N−1, Q=q^e | N+1 an odd prime power and witnesses for both, F−Q ≥ N^(2/3) implies N is prime. It improves the earlier L > N threshold; N^(1/2) remains open.",
+    href: "/proofs",
+  },
+  {
+    date: "2026-12-14",
+    kind: "Experiment",
+    title: "E-016: synthetic primes proven where the old threshold fails",
+    detail:
+      "Five numbers with F−Q ≥ N^(2/3) but F−Q < N were all certified; 0 of 270 composites produced a false certificate.",
+    href: "/experiments",
+  },
+  {
+    date: "2026-12-14",
+    kind: "Experiment",
+    title: "E-017: strong Lucas validated; no BPSW survivor below 10^6",
+    detail:
+      "Zero prime false negatives below 10^5, 12 Lucas pseudoprimes, and 0 composites passing base-2 strong MR plus strong Lucas.",
+    href: "/experiments",
+  },
+  {
+    date: "2026-12-14",
+    kind: "Experiment",
+    title: "E-018/E-019/E-020: characters, Cunningham chains and Lucas V families",
+    detail:
+      "Discriminant character added no new barren class (0 violations); 4322 safe primes with a 6-term recursively certified chain; V_n exponent theorem confirmed with the Lucas–Lehmer identity.",
+    href: "/experiments",
+  },
+  {
+    date: "2026-12-14",
+    kind: "Conjecture",
+    title: "C-S-001 and C-B-009 registered",
+    detail:
+      "Infinitely many safe primes (a case of Schinzel H) and infinitely many prime Lucas V terms. Both carry evidence and an explicit next attack.",
+    href: "/conjectures",
+  },
+  {
+    date: "2026-12-14",
+    kind: "Proof",
     title: "Lean 4 core check passed for four formal lemmas",
     detail:
       "research/formal/PrimeLab.lean compiles with Lean 4.15: proper-divisor certificate, conditional repdigit non-primality, 33 not prime, and 11 divides four-digit palindromes. Mathlib is not installed; no Mathlib result is claimed.",

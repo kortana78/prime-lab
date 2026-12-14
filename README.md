@@ -30,6 +30,7 @@ npm start          # serve the production build
 npm run typecheck  # tsc --noEmit
 npm run experiments
 npm run research   # session 02 experiments (E-013..E-015)
+npm run research3  # session 03 experiments (E-016..E-020)
 ```
 
 The experiment script is dependency-free Node (18+). It re-runs all recorded experiments and rewrites `research/experiment-results.json` and `research/experiment-summary.md`.
@@ -48,16 +49,17 @@ app/
   api/export/route.ts      JSON / Markdown export for every record type
 components/                UI primitives, KaTeX renderer, record layout
 content/                   Research records (typed)
-  programmes.ts            Programme metadata and long-form notes A1, A3, A5, A6, B1–B8
-  tasks.ts                 24 tasks
-  conjectures.ts           10 conjectures
-  experiments.ts           15 experiment records
-  proofs.ts                15 proof records
+  programmes.ts            Programme metadata and long-form notes A1, A3, A5, A6, A7, B1–B9
+  tasks.ts                 25 tasks
+  conjectures.ts           12 conjectures
+  experiments.ts           20 experiment records
+  proofs.ts                18 proof records
   library.ts               32 library entries
   activity.ts              Research activity feed
 lib/types.ts               Record schema
 scripts/run-experiments.mjs        Reproducible suite E-001..E-012
 scripts/run-research-session-2.mjs Reproducible suite E-013..E-015
+scripts/run-research-session-3.mjs Reproducible suite E-016..E-020
 research/                  Generated experiment output, session notes and Lean file
 ```
 

@@ -191,6 +191,18 @@ export const programmes: ProgrammeMeta[] = [
           "The conclusion for the billion-digit ambition is the same one reached in B6: smooth-shift structure makes a proof verifiable, but it does not make the search cheap. A cheaper certificate would have to reduce the exponentiation length or the number of required exponentiations, not merely the constant in the verifier.",
         ],
       },
+      {
+        id: "A7",
+        title: "The N^(2/3) certificate: derivation, scope and limit",
+        body: [
+          "Session 02 proved that if F− | N−1 and F+ | N+1 are certified orders, then lcm(F−,F+) > N implies N prime, but also that this is dominated by the single-side tests. The natural next question was whether the p²−1 bound can be sharpened. It can, when F+ is an odd prime power Q.",
+          "The sharper proof is as follows (PL-P-016). For any prime p | N, the witnesses give F− | p−1 and Q | ord_p(h). The norm-one group modulo p has order p−1, p or p+1, so Q | p²−1; since Q is an odd prime power, p ≡ ±1 mod Q. If N were a prime power p^e, then p^e ≡ −1 mod Q forces p ≡ −1 and e odd; for e ≥ 3 we get F−Q ≤ p²−1 < N^(2/3), and e = 2 is impossible. Otherwise choose a prime factor r ≡ −1 mod Q and set s = N/r. Then s ≡ 1 mod F− and mod Q, so s ≡ 1 mod M = F−Q and s ≥ M+1. Hence r < N/M, while F− ≤ r−1 and Q ≤ r+1 give M ≤ r²−1. Combining, M³ < N². Therefore M ≥ N^(2/3) forces N prime.",
+          "The threshold moved from N to N^(2/3), a genuine improvement of the elementary method. It did not move to N^(1/2): the argument uses only M ≤ r² and r < N/M, and these are consistent with M near N^(1/2). A further improvement needs a new constraint linking r, s and the two order conditions. That is registered as task A11.",
+          "The scope is also narrower than the session-02 criterion: Q must be an odd prime power for the step p ≡ ±1 mod Q. If N+1 has several prime powers, one chooses the largest. If only a general composite F+ is known, the old N threshold still applies.",
+          "E-016 tests the difference directly. For five CRT-constructed primes N ≡ 1 mod F−, N ≡ −1 mod Q, a verifier who is told only F− and Q has M ≥ N^(2/3) but M < N; all five were proven by the new criterion, which the old one cannot apply. All four structured N = 3·2^n+1 up to 2210 bits were proven, and none of 270 composites produced a certificate.",
+          "What this changes for the long-term objective is small but real: combined certificates can now be applied when each side is only partially factored, as long as the product is large enough. What it does not change is the per-candidate exponentiation cost. The billion-digit bottleneck is not the threshold; it is the length of the exponentiation chain.",
+        ],
+      },
     ],
   },
   {
@@ -423,6 +435,17 @@ export const programmes: ProgrammeMeta[] = [
           "Nonconstructive prime-representing formulas exist (Mills, Wright): there are real constants A such that floor(A^{3^n}) is prime for every n. These are existence theorems whose constants are defined using the primes themselves. They are not generation methods and give no insight into primality.",
           "For structured families the proven infinitude results are sparse: Dirichlet for linear polynomials, and trivial recurrences. For degree ≥ 2 polynomials, exponential families and digit families, infinitude is open (Bunyakovsky, Landau, Mersenne, Fermat, palindromes). CLASS I is impossible for nonconstant polynomials (PL-P-002) and for nonconstant digit families (PL-P-010). The realistic target is CLASS II with a certificate per member.",
           "What would count as a breakthrough: a proven CLASS II family with a closed form, plus a deterministic certificate for each member that is cheaper than searching for it. No such family is known. The smooth-shift families achieve the certificate half (E-009, E-013), not the infinitude half.",
+        ],
+      },
+      {
+        id: "B9",
+        title: "Divisor characters, covering systems and two recurrence families",
+        body: [
+          "For P(y) = a y²+b y+a and Δ = b²−4a², any odd prime p ∤ 2aΔ dividing P(10^k) satisfies (Δ/p)=1, because (2a·10^k+b)² ≡ Δ (mod p) (PL-P-017). This is a classic quadratic-residue restriction, now recorded per class. In E-018, 756 small prime factors were checked and none violated it. Applying the same character to the value itself, (Δ/P)=−1 proves P composite. Fourteen classes had character −1 at every k, but all were already known barren; no new class was proved barren and no actual probable prime violated the character.",
+          "The obstruction picture for centered palindromes is therefore: 67 classes proven barren by last-digit, mod-3, algebraic factorisation, a common factor 7, or the {7,11,13} covering system; 23 survive; the quadratic character adds no new exclusion. Whether the 23 contain infinitely many primes is C-B-004, still open.",
+          "Cunningham chains give the cleanest generate-and-certify structure. A safe prime is N = 2p+1 with p prime. Then N−1 = 2p is fully factored as soon as p is proven, so a Pocklington witness proves N. The residue restriction p ≡ 5 mod 6 (for p > 3) is elementary: p ≡ 1 mod 6 makes 2p+1 divisible by 3. E-019 found 4322 safe primes below 10^6, maximal chain counts 3486, 359, 33, 3, 1 for lengths 2..6, and certified the six terms of the chain 89 → 179 → 359 → 719 → 1439 → 2879 recursively. The admissibility fraction for length 2 is 0.0989; infinitude is C-S-001, a case of Schinzel's hypothesis H.",
+          "Lucas V sequences are the second family: V_0=2, V_1=t, V_n=tV_{n−1}−V_{n−2}. For odd b, V_a | V_ab, so a prime V_n with n>1 forces n prime or a power of 2 (PL-P-018). E-020 confirmed this for t = 3,5,7,9,11 up to n=120 with no violations. For t=4 the subsequence V_{2^m} is exactly the Lucas–Lehmer sequence, which makes the Mersenne test a special case. The theorem is a genuine exponent restriction, but it says nothing about how many prime terms exist; C-B-009 records that open question.",
+          "The shared lesson is that structural theorems buy restrictions and certificates, not infinitude. The two families with the most structure (Cunningham chains and V_{2^m}) are exactly the ones tied to deterministic primality proofs, and exactly the ones where the remaining question is a deep distribution problem.",
         ],
       },
     ],

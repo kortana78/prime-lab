@@ -6,14 +6,14 @@ Updated 2026-12-14. Every register is versioned in Git. Website records are the 
 
 | Register | Location | Count |
 |---|---|---|
-| Task register | `content/tasks.ts` · `/tasks` | 24 |
-| Experiment register | `content/experiments.ts` · `/experiments` | 15 |
-| Conjecture register | `content/conjectures.ts` · `/conjectures` | 10 |
-| Proof register | `content/proofs.ts` · `/proofs` | 15 |
+| Task register | `content/tasks.ts` · `/tasks` | 25 |
+| Experiment register | `content/experiments.ts` · `/experiments` | 20 |
+| Conjecture register | `content/conjectures.ts` · `/conjectures` | 12 |
+| Proof register | `content/proofs.ts` · `/proofs` | 18 |
 | Counterexample register | `research/counterexamples/README.md` | see entry |
 | Literature register | `content/library.ts` · `/library` | 32 |
 | Research changelog | `research/CHANGELOG.md` | running |
-| Raw experiment data | `research/experiment-results.json`, `research/session-02/experiment-results.json` | 12 + 3 records |
+| Raw experiment data | `research/experiment-results.json`, `research/session-02/`, `research/session-03/` | 12 + 3 + 5 records |
 | Formal verification | `research/formal/PrimeLab.lean` | compiles, Lean 4.15 core |
 
 ## Stable identifiers
@@ -40,7 +40,8 @@ Updated 2026-12-14. Every register is versioned in Git. Website records are the 
 
 ## Current summary
 
-- 8 proof records are fully proven, plus 6 new proven records this session (14 proven total), and 1 explicit proof attempt that does not close.
+- 17 proof records are fully proven and 1 is an explicit attempt that does not close.
 - 67 of 90 centered-palindrome digit classes are proven barren; 23 survive with probable primes.
-- 15 of 15 structured primes certified in E-013; 0 false certificates on composites.
+- The combined N−1/N+1 certificate threshold is proved at N^(2/3) (PL-P-016), improved from N.
+- 0 Baillie–PSW survivors below 10^6 (bounded evidence, not proof).
 - No energy claim (no meter), and no claim of a billion-digit prime.

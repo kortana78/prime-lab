@@ -314,7 +314,7 @@ export const proofs: Proof[] = [
       "In the spirit of Brillhart–Lehmer–Selfridge (1975) and Pocklington (1914); the exact formulation and proof are this lab's.",
     ],
     gaps:
-      "The combined threshold is dominated by single-side tests: if L > N then max(F⁻,F⁺) > √N. If F⁻ > √N, Pocklington already proves primality; if F⁺ > √N, the N+1 argument gives p ≥ F⁺−1 > √N−1. Thus the combination adds no asymptotic power, only a boundary case. A sharper inequality than p²−1 ≥ L is needed; this is the exact unresolved step.",
+      "The combined threshold is dominated by single-side tests: if L > N then max(F⁻,F⁺) > √N. If F⁻ > √N, Pocklington already proves primality; if F⁺ > √N, the N+1 argument gives p ≥ F⁺−1 > √N−1. Thus the combination adds no asymptotic power, only a boundary case. A sharper inequality than p²−1 ≥ L is needed; PL-P-016 obtains one when F⁺ is an odd prime power, lowering the threshold to N^(2/3).",
     origin: "prime-lab",
   },
   {
@@ -395,6 +395,107 @@ export const proofs: Proof[] = [
     references: ["Mullin (1963); the argument is Euclid's."],
     gaps:
       "This is a trivial CLASS II construction: it proves infinitely many primes are generated, but it has no closed form, no size control and no cheap certificate for the n-th term. It sharpens the classification rather than solving a hard problem.",
+    origin: "established",
+  },
+  {
+    id: "PL-P-016",
+    title: "Combined N−1 and N+1 certificate at the N^(2/3) threshold",
+    area: "Certificates",
+    programme: "A",
+    status: "Proven",
+    statement:
+      "Let N > 1 be odd, F⁻ | N−1, and Q = q^e | N+1 with q an odd prime and gcd(F⁻,Q) = 1. Suppose (i) a is a unit mod N with a^{N−1} ≡ 1 and gcd(a^{(N−1)/q'}−1, N) = 1 for every prime q' | F⁻; and (ii) h is a norm-one unit in R_N = (Z/NZ)[t]/(t²−Dt+1) with h^Q = 1 and gcd(Norm(h^{Q/q}−1), N) = 1. If F⁻Q ≥ N^{2/3}, then N is prime.",
+    definitions: [
+      { term: "Certified order", meaning: "The exponent conditions above prove F⁻ | ord_N(a) and Q | ord_N(h) by order lifting." },
+      { term: "Norm-one", meaning: "Norm(u+vt) = u² + Duv + v²; a norm-one element is a unit with inverse its conjugate." },
+    ],
+    lemmas: [
+      {
+        name: "Order lifting",
+        statement: "If x^m = 1 and x^{m/q} ≠ 1 for every prime q | F (F | m), then F | ord(x).",
+        proof: "For q^e || F, the second condition forces v_q(ord(x)) = v_q(m) ≥ e.",
+      },
+      {
+        name: "Square roots of 1 modulo an odd prime power",
+        statement: "If Q is an odd prime power and x² ≡ 1 (mod Q), then x ≡ ±1 (mod Q).",
+        proof: "Q | (x−1)(x+1) and gcd(x−1,x+1) divides 2, which is coprime to Q; hence Q divides one factor.",
+      },
+    ],
+    theorem:
+      "Under the hypotheses, every prime divisor p of N is greater than √N, so N is prime.",
+    proof:
+      "Let $p$ be a prime divisor of $N$. The two witnesses give $F^- \\mid p-1$ and $Q \\mid \\operatorname{ord}_p(h)$. The norm-one unit group $G_p$ of $R_p$ has order $p-1$, $p$ or $p+1$ (split, ramified or inert), so $Q \\mid p(p-1)(p+1)$. Since $Q \\mid N+1$, $\\gcd(Q,N)=1$, hence $\\gcd(Q,p)=1$ and $Q \\mid p^2-1$. By the second lemma $p \\equiv \\pm 1 \\pmod Q$.\n\nIf $N = p^e$ is a prime power: $p^e \\equiv -1 \\pmod Q$. If $p \\equiv 1$ then $p^e \\equiv 1$, contradiction; so $p \\equiv -1$ and $e$ is odd. If $e \\ge 3$, then $M := F^-Q \\le (p-1)(p+1) = p^2-1 < p^2 \\le p^{2e/3} = N^{2/3}$, contradiction. If $e=2$, then $p^2 \\equiv 1$ but $N = p^2 \\equiv -1 \\pmod Q$, so $Q \\mid 2$, impossible.\n\nOtherwise $N$ is composite with at least two distinct prime factors. Choose a prime $r \\mid N$ with $r \\equiv -1 \\pmod Q$; one exists because the product of the residues of all prime factors, with multiplicity, is $N \\equiv -1$, and each residue is $\\pm1$. Let $s = N/r > 1$. Then $s \\equiv 1 \\pmod Q$ and $s \\equiv 1 \\pmod{F^-}$, hence $s \\equiv 1 \\pmod M$ and $s \\ge M+1$. Therefore $r \\le N/s < N/M$. Also $F^- \\le r-1$ and $Q \\le r+1$, so $M \\le (r-1)(r+1) = r^2-1 < r^2 < (N/M)^2$. Hence $M^3 < N^2$, i.e. $M < N^{2/3}$, contradiction.",
+    verification:
+      "E-016: five synthetic CRT numbers with M ≥ N^(2/3) but M < N were all proven by this criterion and failed the old M > N test; 270 composites produced zero false certificates; structured N = 3·2^n+1 up to 2210 bits were certified.",
+    references: [
+      "Own derivation. Related to Brillhart–Lehmer–Selfridge (1975); no priority claim is made for the underlying idea.",
+    ],
+    gaps:
+      "The threshold is not known to be optimal. The method stops at N^(2/3) because it uses only M ≤ r² and r < N/M; reaching N^(1/2) would need a genuinely new constraint on the two factors. The Q must be an odd prime power for the ±1 step; for general F⁺ only the weaker L > N criterion of PL-P-012 applies.",
+    origin: "prime-lab",
+  },
+  {
+    id: "PL-P-017",
+    title: "Discriminant divisor restriction for quadratic digit families",
+    area: "Digit families",
+    programme: "B",
+    status: "Proven",
+    statement:
+      "Let P(y) = a y²+b y+a with a > 0 and Δ = b²−4a². If p is an odd prime with p ∤ 2aΔ and p | P(10^k), then (Δ/p) = 1. Consequently p lies in an explicit union of residue classes modulo 4|Δ|. If P(10^k) is itself prime and P(10^k) ∤ 2aΔ, then (Δ/P(10^k)) = 1.",
+    definitions: [
+      { term: "(Δ/p)", meaning: "The Legendre symbol, 1 for a nonzero square, −1 for a non-square, 0 for p | Δ." },
+    ],
+    lemmas: [
+      {
+        name: "Periodicity of the Jacobi symbol",
+        statement: "For odd n coprime to Δ, (Δ/n) depends only on n mod 4|Δ|.",
+        proof: "Quadratic reciprocity expresses (Δ/n) through n modulo 4 and the primes dividing Δ.",
+      },
+    ],
+    theorem:
+      "Every prime divisor of P(10^k) that does not divide 2aΔ lies in the residue classes r mod 4|Δ| with (Δ/r)=1.",
+    proof:
+      "We have $(2a\\cdot10^k+b)^2 = 4a(a\\cdot10^{2k}+b\\cdot10^k)+b^2 = 4aP(10^k)+\\Delta$. If $p \\mid P(10^k)$ and $p \\nmid 2a$, then $\\Delta$ is a non-zero square modulo $p$, so $(\\Delta/p)=1$. The lemma turns this into a condition on $p$ modulo $4|\\Delta|$. Taking $p=P(10^k)$ gives the last sentence.",
+    verification:
+      "E-018: 756 small prime factors checked across all 90 centered palindrome classes, 0 violations; 0 violations of the character at an actual probable prime.",
+    references: ["Classical quadratic-residue restriction; the application to centered palindromes is this lab's."],
+    gaps:
+      "The restriction is necessary, not sufficient. It never proves a family barren unless the whole value orbit stays outside the allowed classes, and E-018 found no such class beyond those already known.",
+    origin: "prime-lab",
+  },
+  {
+    id: "PL-P-018",
+    title: "Prime Lucas V_n terms have prime or power-of-two index",
+    area: "Recurrences",
+    programme: "B",
+    status: "Proven",
+    statement:
+      "Let t ≥ 3, V_0 = 2, V_1 = t, V_n = tV_{n−1}−V_{n−2}. If V_n is prime and n > 1, then n is prime or a power of 2.",
+    definitions: [
+      { term: "V_n", meaning: "The Lucas sequence of the second kind: V_n = α^n+α^{−n}, where α+α^{−1}=t." },
+    ],
+    lemmas: [
+      {
+        name: "Divisibility for odd quotient",
+        statement: "For odd m, V_a divides V_{am}.",
+        proof:
+          "With x = α^a, x^m+x^{−m} = (x+x^{−1})(x^{m−1}−x^{m−3}+\\cdots+x^{−(m−1)}). The second factor is a symmetric algebraic integer, hence an integer.",
+      },
+      {
+        name: "Composite indices with an odd quotient",
+        statement: "If n > 1 is neither prime nor a power of 2, then n = ab with a > 1 and b > 1 odd.",
+        proof:
+          "Write n = 2^s m with m odd. If s ≥ 1 and m > 1, take a = 2^s, b = m. If s = 0, n is odd and composite: if n has at least two prime factors take a = q, b = n/q; if n = q^e with e ≥ 2 take a = q, b = q^{e−1}.",
+      },
+    ],
+    theorem: "Prime V_n with n > 1 forces n prime or a power of 2.",
+    proof:
+      "If $n = ab$ with $a>1$ and $b>1$ odd, the first lemma gives $V_a \\mid V_n$ with $1 < V_a < V_n$ (t ≥ 3 makes $V$ strictly increasing), so $V_n$ is composite. By the second lemma this covers every $n>1$ that is neither prime nor a power of 2.",
+    verification:
+      "E-020: for t = 3,5,7,9,11 and n ≤ 120, every prime V_n had n prime or a power of 2; 0 violations. Also V_{2^m}(4) equals the Lucas–Lehmer term s_m for m ≤ 6.",
+    references: ["Classical Lucas-sequence divisibility (Lucas, 1878)."],
+    gaps:
+      "The converse is false: many prime or power-of-two indices give composite V_n. The theorem says nothing about infinitude of prime terms.",
     origin: "established",
   },
 ];

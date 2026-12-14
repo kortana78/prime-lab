@@ -9,7 +9,8 @@
     "start": "next start",
     "typecheck": "tsc --noEmit",
     "experiments": "node scripts/run-experiments.mjs",
-    "research": "node scripts/run-research-session-2.mjs"
+    "research": "node scripts/run-research-session-2.mjs",
+    "research3": "node scripts/run-research-session-3.mjs"
   },
   "dependencies": {
     "katex": "^0.16.11",
