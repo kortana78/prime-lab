@@ -49,7 +49,7 @@ components/                UI primitives, KaTeX renderer, record layout
 content/                   Research records (typed)
   programmes.ts            Programme metadata and long-form notes A1, A3, A5, B1–B6
   tasks.ts                 20 tasks
-  conjectures.ts           8 conjectures
+  conjectures.ts           9 conjectures
   experiments.ts           12 experiment records
   proofs.ts                9 proof records
   library.ts               32 library entries

@@ -83,7 +83,7 @@ export const activity: Activity[] = [
   {
     date: "2026-12-14",
     kind: "Conjecture",
-    title: "8 conjectures registered with explicit statuses",
+    title: "9 conjectures registered with explicit statuses",
     detail:
       "Including Baillie–PSW (computationally supported), infinitude of palindromic primes and of n²+1 primes (open), and the centered-palindrome class conjecture (computationally supported only).",
     href: "/conjectures",

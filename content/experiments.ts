@@ -213,7 +213,7 @@ export const experiments: Experiment[] = [
       { label: "Candidates", value: "14930" },
       { label: "MR passes", value: "135" },
       { label: "Proven primes", value: "135" },
-      { label: "Largest example", value: "46-digit certified prime (c=17, n=147)" },
+      { label: "Example (certified)", value: "46-digit prime (c=17, n=147)" },
     ],
     runtimeMs: 61437,
     hardware: HW,
